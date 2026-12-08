@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Starline Real Estate//PropTech Calendar v3.0//BG
+METHOD:PUBLISH
+NAME:Starline Real Estate — Огледи
+X-WR-CALNAME:Starline Real Estate — Огледи
+BEGIN:VEVENT
+UID:4ee7fd54-5c69-40f4-86fa-152f42881ed0
+SEQUENCE:0
+DTSTAMP:20261208T203820Z
+DTSTART:20261209T110000Z
+DTEND:20261209T120000Z
+SUMMARY:Оглед на имот [SL-10003] — Тристаен лукс
+ озен апартамент в затворен комплекс до Д
+ окторски паметник\, София
+LOCATION:гр. София\, Докторски паметник\, Докт
+ орски паметник\, център София
+DESCRIPTION:Оферта: http://localhost:37431/imoti/sl-10003-tristaen-l
+ uksozen-apartament-v-zatvoren-kompleks-do-doktorski-pa\nКонсултан
+ т: Елена Владимирова (+359 888 701 002)
+URL;VALUE=URI:http://localhost:37431/imoti/sl-10003-tristaen-luksozen-apar
+ tament-v-zatvoren-kompleks-do-doktorski-pa
+END:VEVENT
+END:VCALENDAR

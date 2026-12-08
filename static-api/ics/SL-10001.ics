@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Starline Real Estate//PropTech Calendar v3.0//BG
+METHOD:PUBLISH
+NAME:Starline Real Estate — Огледи
+X-WR-CALNAME:Starline Real Estate — Огледи
+BEGIN:VEVENT
+UID:b710d15d-f7f7-4bb4-9709-516de9caa83f
+SEQUENCE:0
+DTSTAMP:20261208T203815Z
+DTSTART:20261209T110000Z
+DTEND:20261209T120000Z
+SUMMARY:Оглед на имот [SL-10001] — Панорамен чет
+ иристаен пентхаус с фронтална морска па
+ норама в кв. Бриз\, Варна
+LOCATION:гр. Варна\, Бриз\, кв. Бриз\, до Морска
+ та градина\, Варна
+DESCRIPTION:Оферта: http://localhost:37431/imoti/sl-10001-panoramen-
+ chetiristaen-penthaus-s-frontalna-morska-panorama-v-kv\nКонсултан
+ т: Александър Николов (+359 888 701 001)
+URL;VALUE=URI:http://localhost:37431/imoti/sl-10001-panoramen-chetiristaen
+ -penthaus-s-frontalna-morska-panorama-v-kv
+END:VEVENT
+END:VCALENDAR

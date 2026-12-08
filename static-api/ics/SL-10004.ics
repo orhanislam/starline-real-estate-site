@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Starline Real Estate//PropTech Calendar v3.0//BG
+METHOD:PUBLISH
+NAME:Starline Real Estate — Огледи
+X-WR-CALNAME:Starline Real Estate — Огледи
+BEGIN:VEVENT
+UID:eaf8e76f-0e6a-4964-9136-2c2a392e3d2b
+SEQUENCE:0
+DTSTAMP:20261208T203822Z
+DTSTART:20261209T110000Z
+DTEND:20261209T120000Z
+SUMMARY:Оглед на имот [SL-10004] — Двустаен бути
+ ков апартамент до Морската градина в кв. 
+ Чайка\, Варна
+LOCATION:гр. Варна\, Чайка\, кв. Чайка\, до Морс
+ ката градина\, Варна
+DESCRIPTION:Оферта: http://localhost:37431/imoti/sl-10004-dvustaen-b
+ utikov-apartament-do-morskata-gradina-v-kv-chayka-varn\nКонсултан
+ т: Калоян Димитров (+359 888 701 003)
+URL;VALUE=URI:http://localhost:37431/imoti/sl-10004-dvustaen-butikov-apart
+ ament-do-morskata-gradina-v-kv-chayka-varn
+END:VEVENT
+END:VCALENDAR

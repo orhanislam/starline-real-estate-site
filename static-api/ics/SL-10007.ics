@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Starline Real Estate//PropTech Calendar v3.0//BG
+METHOD:PUBLISH
+NAME:Starline Real Estate — Огледи
+X-WR-CALNAME:Starline Real Estate — Огледи
+BEGIN:VEVENT
+UID:701805c5-2f3d-4b5a-a1dd-b9f5b10d1875
+SEQUENCE:0
+DTSTAMP:20261208T203827Z
+DTSTART:20261209T110000Z
+DTEND:20261209T120000Z
+SUMMARY:Оглед на имот [SL-10007] — Урегулиран па
+ норамен парцел (УПИ) с морска гледка в м-т
+  Траката\, Варна
+LOCATION:гр. Варна\, Траката\, м-т Траката\, пан
+ орамна улица\, Варна
+DESCRIPTION:Оферта: http://localhost:37431/imoti/sl-10007-ureguliran
+ -panoramen-partsel-upi-s-morska-gledka-v-m-t-trakata-v\nКонсултан
+ т: Александър Николов (+359 888 701 001)
+URL;VALUE=URI:http://localhost:37431/imoti/sl-10007-ureguliran-panoramen-p
+ artsel-upi-s-morska-gledka-v-m-t-trakata-v
+END:VEVENT
+END:VCALENDAR
