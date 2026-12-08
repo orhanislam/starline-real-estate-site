@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Офлайн режим | Starline Real Estate</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: radial-gradient(circle at 50% 20%, #13213c 0%, #070c18 70%);
+        color: #faf8f4;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      .card {
+        max-width: 520px;
+        width: 100%;
+        border-radius: 28px;
+        background: rgba(13, 22, 41, 0.92);
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        padding: 40px 32px;
+        text-align: center;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      }
+      .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(212, 175, 55, 0.5);
+        color: #f6e299;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 28px;
+        line-height: 1.25;
+        margin-bottom: 12px;
+        color: #ffffff;
+      }
+      p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #cbd5e1;
+        margin-bottom: 24px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 26px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #c69d33, #f6e299, #b98f27);
+        color: #070c18;
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <span class="badge">STARLINE REAL ESTATE • ОФЛАЙН</span>
+      <h1>Временна липса на интернет връзка</h1>
+      <p>
+        В момента устройството Ви няма активна мрежова връзка (например при оглед на обект или подземен гараж). Веднага щом връзката се възстанови, страницата ще се зареди автоматично.
+      </p>
+      <button type="button" class="btn" onclick="window.location.reload()">
+        Опитай отново
+      </button>
+    </main>
+  </body>
+</html>

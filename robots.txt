@@ -1,0 +1,14 @@
+User-Agent: *
+Allow: /
+Allow: /api/feed.xml
+Allow: /api/blog/rss.xml
+Allow: /api/og
+Disallow: /admin/
+Disallow: /api/
+Disallow: /ljubimi
+Disallow: /sravni
+Disallow: /uploads/cv/
+Disallow: /uploads/private-docs/
+
+Host: https://orhanislam.github.io/starline-real-estate-site
+Sitemap: https://orhanislam.github.io/starline-real-estate-site/sitemap.xml

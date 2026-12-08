@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" fill="none">
+  <defs>
+    <linearGradient id="goldPrimary" x1="100" y1="30" x2="540" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A67C27" />
+      <stop offset="22%" stop-color="#F6E299" />
+      <stop offset="45%" stop-color="#D4AF37" />
+      <stop offset="68%" stop-color="#FFF2B8" />
+      <stop offset="85%" stop-color="#C59B32" />
+      <stop offset="100%" stop-color="#8F6819" />
+    </linearGradient>
+    <linearGradient id="goldArc" x1="115" y1="158" x2="475" y2="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9E7622" />
+      <stop offset="32%" stop-color="#FCE9A6" />
+      <stop offset="58%" stop-color="#D4AF37" />
+      <stop offset="82%" stop-color="#FFF5C8" />
+      <stop offset="100%" stop-color="#B98E2D" />
+    </linearGradient>
+    <radialGradient id="starFlare" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="28%" stop-color="#FFF2B2" stop-opacity="0.9" />
+      <stop offset="65%" stop-color="#D4AF37" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Sweeping Rooftop Shooting-Star Outer & Inner Path -->
+  <path
+    d="M112 158 C188 104, 272 86, 355 86 L372 85 L395 22 L416 83 L474 86 L434 116 L464 168 C414 118, 354 98, 292 100 C228 102, 165 124, 112 158 Z"
+    fill="url(#goldArc)"
+  />
+  <!-- Star Hollow Cutout Effect using Dual-Path Craftsmanship -->
+  <path
+    d="M362 93 L395 45 L409 91 L452 93 L421 116 L440 147 C414 122, 386 105, 352 97 Z"
+    fill="#070C18"
+    opacity="0.92"
+  />
+  <!-- Secondary Slender Upper Trail -->
+  <path
+    d="M286 89 C316 84, 344 82, 370 83 L366 89 C342 88, 315 89, 286 89 Z"
+    fill="url(#goldPrimary)"
+  />
+
+  <!-- 4-Pane Luxury Window -->
+  <g fill="url(#goldPrimary)">
+    <rect x="303" y="114" width="14" height="13" rx="1.5" />
+    <rect x="321" y="114" width="14" height="13" rx="1.5" />
+    <rect x="303" y="131" width="14" height="13" rx="1.5" />
+    <rect x="321" y="131" width="14" height="13" rx="1.5" />
+  </g>
+
+  <!-- Signature Starburst Sparkle on Right Star Tip -->
+  <circle cx="468" cy="87" r="24" fill="url(#starFlare)" />
+  <path d="M468 28 L470 85 L532 87 L470 89 L468 144 L466 89 L420 87 L466 85 Z" fill="#FFF7D1" opacity="0.95" />
+
+  <!-- STARLINE Serif Wordmark -->
+  <text
+    x="320"
+    y="232"
+    text-anchor="middle"
+    font-family="'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif"
+    font-size="84"
+    font-weight="600"
+    letter-spacing="5"
+    fill="url(#goldPrimary)"
+  >STARLINE</text>
+
+  <!-- Tapered Side Rules + REAL ESTATE Subtitle -->
+  <polygon points="48,266 164,264.2 164,267.8" fill="url(#goldPrimary)" />
+  <text
+    x="324"
+    y="273"
+    text-anchor="middle"
+    font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif"
+    font-size="21"
+    font-weight="600"
+    letter-spacing="11"
+    fill="url(#goldPrimary)"
+  >REAL ESTATE</text>
+  <polygon points="592,266 476,264.2 476,267.8" fill="url(#goldPrimary)" />
+</svg>
