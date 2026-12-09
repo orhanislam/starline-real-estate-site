@@ -5,9 +5,9 @@ METHOD:PUBLISH
 NAME:Starline Real Estate — Огледи
 X-WR-CALNAME:Starline Real Estate — Огледи
 BEGIN:VEVENT
-UID:909ee17f-8727-408b-abad-83ff1696b517
+UID:8b49e165-09fe-4724-9bdc-c8e61757d091
 SEQUENCE:0
-DTSTAMP:20261209T174818Z
+DTSTAMP:20261209T180152Z
 DTSTART:20261210T110000Z
 DTEND:20261210T120000Z
 SUMMARY:Оглед на имот [SL-10007] — Урегулиран па
@@ -15,10 +15,10 @@ SUMMARY:Оглед на имот [SL-10007] — Урегулиран па
   Траката\, Варна
 LOCATION:гр. Варна\, Траката\, м-т Траката\, пан
  орамна улица\, Варна
-DESCRIPTION:Оферта: http://localhost:45587/imoti/sl-10007-ureguliran
+DESCRIPTION:Оферта: http://localhost:39443/imoti/sl-10007-ureguliran
  -panoramen-partsel-upi-s-morska-gledka-v-m-t-trakata-v\nКонсултан
  т: Александър Николов (+359 888 701 001)
-URL;VALUE=URI:http://localhost:45587/imoti/sl-10007-ureguliran-panoramen-p
+URL;VALUE=URI:http://localhost:39443/imoti/sl-10007-ureguliran-panoramen-p
  artsel-upi-s-morska-gledka-v-m-t-trakata-v
 END:VEVENT
 END:VCALENDAR

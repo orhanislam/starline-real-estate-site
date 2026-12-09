@@ -5,9 +5,9 @@ METHOD:PUBLISH
 NAME:Starline Real Estate — Огледи
 X-WR-CALNAME:Starline Real Estate — Огледи
 BEGIN:VEVENT
-UID:4df63c9b-a0f0-445c-a1a7-f346af50fefe
+UID:f8b5ee82-ad15-491e-8ca4-52735d40732b
 SEQUENCE:0
-DTSTAMP:20261209T174819Z
+DTSTAMP:20261209T180153Z
 DTSTART:20261210T110000Z
 DTEND:20261210T120000Z
 SUMMARY:Оглед на имот [SL-10008] — Представителе
@@ -15,10 +15,10 @@ SUMMARY:Оглед на имот [SL-10008] — Представителе
   Лозенец\, София
 LOCATION:гр. София\, Лозенец\, бул. Витоша & кв. 
  Лозенец\, София
-DESCRIPTION:Оферта: http://localhost:45587/imoti/sl-10008-predstavit
+DESCRIPTION:Оферта: http://localhost:39443/imoti/sl-10008-predstavit
  elen-ofis-klas-a-pod-naem-na-bul-vitosha-i-kv-lozenets\nКонсултан
  т: Елена Владимирова (+359 888 701 002)
-URL;VALUE=URI:http://localhost:45587/imoti/sl-10008-predstavitelen-ofis-kl
+URL;VALUE=URI:http://localhost:39443/imoti/sl-10008-predstavitelen-ofis-kl
  as-a-pod-naem-na-bul-vitosha-i-kv-lozenets
 END:VEVENT
 END:VCALENDAR

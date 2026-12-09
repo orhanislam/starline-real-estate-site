@@ -5,9 +5,9 @@ METHOD:PUBLISH
 NAME:Starline Real Estate — Огледи
 X-WR-CALNAME:Starline Real Estate — Огледи
 BEGIN:VEVENT
-UID:3a81646f-bfc9-4416-aff4-8644348af32b
+UID:2ff7199a-2f84-4556-8e58-f0af87f66158
 SEQUENCE:0
-DTSTAMP:20261209T174821Z
+DTSTAMP:20261209T180155Z
 DTSTART:20261210T110000Z
 DTEND:20261210T120000Z
 SUMMARY:Оглед на имот [SL-10009] — Средиземномор
@@ -15,10 +15,10 @@ SUMMARY:Оглед на имот [SL-10009] — Средиземномор
  арбея (Испания)
 LOCATION:Марбея (Marbella)\, Nueva Andalucía\, Nueva Andalucía\, G
  olf Valley\, Marbella\, Spain
-DESCRIPTION:Оферта: http://localhost:45587/imoti/sl-10009-sredizemno
+DESCRIPTION:Оферта: http://localhost:39443/imoti/sl-10009-sredizemno
  morska-vila-s-infiniti-baseyn-v-nueva-andaluc-a-marbey\nКонсултан
  т: Десислава Маринова (+359 888 701 006)
-URL;VALUE=URI:http://localhost:45587/imoti/sl-10009-sredizemnomorska-vila-
+URL;VALUE=URI:http://localhost:39443/imoti/sl-10009-sredizemnomorska-vila-
  s-infiniti-baseyn-v-nueva-andaluc-a-marbey
 END:VEVENT
 END:VCALENDAR
