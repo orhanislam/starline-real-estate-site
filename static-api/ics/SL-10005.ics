@@ -5,20 +5,20 @@ METHOD:PUBLISH
 NAME:Starline Real Estate — Огледи
 X-WR-CALNAME:Starline Real Estate — Огледи
 BEGIN:VEVENT
-UID:62ec0116-a0eb-42d3-a8a7-4c27610b1885
+UID:2553b2d5-da5a-47c2-ac0c-593eedaa2328
 SEQUENCE:0
-DTSTAMP:20261208T203823Z
-DTSTART:20261209T110000Z
-DTEND:20261209T120000Z
+DTSTAMP:20261209T174815Z
+DTSTART:20261210T110000Z
+DTEND:20261210T120000Z
 SUMMARY:Оглед на имот [SL-10005] — Дизайнерски т
  ристаен апартамент ПОД НАЕМ на първа лин
  ия до Морската градина\, Лазур
 LOCATION:гр. Бургас\, Лазур\, кв. Лазур\, Морска
   градина\, Бургас
-DESCRIPTION:Оферта: http://localhost:37431/imoti/sl-10005-dizaynersk
+DESCRIPTION:Оферта: http://localhost:45587/imoti/sl-10005-dizaynersk
  i-tristaen-apartament-pod-naem-na-parva-liniya-do-mors\nКонсултан
  т: Виктория Стоянова (+359 888 701 004)
-URL;VALUE=URI:http://localhost:37431/imoti/sl-10005-dizaynerski-tristaen-a
+URL;VALUE=URI:http://localhost:45587/imoti/sl-10005-dizaynerski-tristaen-a
  partament-pod-naem-na-parva-liniya-do-mors
 END:VEVENT
 END:VCALENDAR
