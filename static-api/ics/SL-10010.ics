@@ -5,20 +5,20 @@ METHOD:PUBLISH
 NAME:Starline Real Estate — Огледи
 X-WR-CALNAME:Starline Real Estate — Огледи
 BEGIN:VEVENT
-UID:6bc8599c-18e2-4764-bd96-666f067ff69d
+UID:f4a39cbf-6ba9-490c-ae2a-26b0f25e1e64
 SEQUENCE:0
-DTSTAMP:20261210T104553Z
-DTSTART:20261211T110000Z
-DTEND:20261211T120000Z
+DTSTAMP:20261214T001658Z
+DTSTART:20261215T110000Z
+DTEND:20261215T120000Z
 SUMMARY:Оглед на имот [SL-10010] — Морски мезоне
  т на първа линия плаж в Касандра\, Халкид
  ики (Гърция)
 LOCATION:Касандра\, Халкидики\, Сани\, Сани\, К
  асандра\, Халкидики\, Гърция
-DESCRIPTION:Оферта: http://localhost:41367/imoti/sl-10010-morski-mez
+DESCRIPTION:Оферта: http://localhost:37069/imoti/sl-10010-morski-mez
  onet-na-parva-liniya-plazh-v-kasandra-halkidiki-gartsi\nКонсултан
  т: Десислава Маринова (+359 888 701 006)
-URL;VALUE=URI:http://localhost:41367/imoti/sl-10010-morski-mezonet-na-parv
+URL;VALUE=URI:http://localhost:37069/imoti/sl-10010-morski-mezonet-na-parv
  a-liniya-plazh-v-kasandra-halkidiki-gartsi
 END:VEVENT
 END:VCALENDAR

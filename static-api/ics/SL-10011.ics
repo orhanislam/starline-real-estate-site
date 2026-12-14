@@ -5,20 +5,20 @@ METHOD:PUBLISH
 NAME:Starline Real Estate — Огледи
 X-WR-CALNAME:Starline Real Estate — Огледи
 BEGIN:VEVENT
-UID:61467df3-9c12-41a1-b090-4b05f91c23e7
+UID:3bc628b9-e8b4-4e71-810f-4c1addb72eaa
 SEQUENCE:0
-DTSTAMP:20261210T104554Z
-DTSTART:20261211T110000Z
-DTEND:20261211T120000Z
+DTSTAMP:20261214T001659Z
+DTSTART:20261215T110000Z
+DTEND:20261215T120000Z
 SUMMARY:Оглед на имот [SL-10011] — Инвестиционен
   апартамент с панорама към яхтеното прис
  танище в Dubai Marina (ОАЕ)
 LOCATION:Дубай (Dubai)\, Dubai Marina\, Dubai Marina Waterfront\, Dub
  ai\, UAE
-DESCRIPTION:Оферта: http://localhost:41367/imoti/sl-10011-investitsi
+DESCRIPTION:Оферта: http://localhost:37069/imoti/sl-10011-investitsi
  onen-apartament-s-panorama-kam-yahtenoto-pristanishte\nКонсултан
  т: Десислава Маринова (+359 888 701 006)
-URL;VALUE=URI:http://localhost:41367/imoti/sl-10011-investitsionen-apartam
+URL;VALUE=URI:http://localhost:37069/imoti/sl-10011-investitsionen-apartam
  ent-s-panorama-kam-yahtenoto-pristanishte
 END:VEVENT
 END:VCALENDAR
