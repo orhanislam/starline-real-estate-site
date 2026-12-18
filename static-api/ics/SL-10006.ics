@@ -5,20 +5,21 @@ METHOD:PUBLISH
 NAME:Starline Real Estate — Огледи
 X-WR-CALNAME:Starline Real Estate — Огледи
 BEGIN:VEVENT
-UID:4f2dd053-b55a-4532-b088-1f4326797804
+UID:86bfa85b-4818-4b9c-a059-20b0f238fdaf
 SEQUENCE:0
-DTSTAMP:20261214T001651Z
-DTSTART:20261215T110000Z
-DTEND:20261215T120000Z
+DTSTAMP:20261218T083435Z
+DTSTART:20261219T110000Z
+DTEND:20261219T120000Z
 SUMMARY:Оглед на имот [SL-10006] — Самостоятелна
   семейна къща с панорама към Пловдив и Ро
  допите в с. Марково
 LOCATION:с. Марково\, Панорамен път\, с. Марков
  о\, Родопска яка\, обл. Пловдив
-DESCRIPTION:Оферта: http://localhost:37069/imoti/sl-10006-samostoyat
- elna-semeyna-kashta-s-panorama-kam-plovdiv-i-rodopite\nКонсултан
- т: Мартин Георгиев (+359 888 701 005)
-URL;VALUE=URI:http://localhost:37069/imoti/sl-10006-samostoyatelna-semeyna
- -kashta-s-panorama-kam-plovdiv-i-rodopite
+DESCRIPTION:Оферта: https://orhanislam.github.io/starline-real-estat
+ e-site/imoti/sl-10006-samostoyatelna-semeyna-kashta-s-panorama-kam-plovdiv
+ -i-rodopite\nКонсултант: Мартин Георгиев (+359 888
+  701 005)
+URL;VALUE=URI:https://orhanislam.github.io/starline-real-estate-site/imoti
+ /sl-10006-samostoyatelna-semeyna-kashta-s-panorama-kam-plovdiv-i-rodopite
 END:VEVENT
 END:VCALENDAR

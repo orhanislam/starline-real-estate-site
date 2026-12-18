@@ -5,20 +5,21 @@ METHOD:PUBLISH
 NAME:Starline Real Estate — Огледи
 X-WR-CALNAME:Starline Real Estate — Огледи
 BEGIN:VEVENT
-UID:dea9cb01-bc20-4e93-994a-87c2aee2ed3a
+UID:5a59c553-65f2-4f70-9bdc-2ff5cfeafe56
 SEQUENCE:0
-DTSTAMP:20261214T001701Z
-DTSTART:20261215T110000Z
-DTEND:20261215T120000Z
+DTSTAMP:20261218T083443Z
+DTSTART:20261219T110000Z
+DTEND:20261219T120000Z
 SUMMARY:Оглед на имот [SL-10012] — Бутиков морск
  и апартамент с тераса над Двореца в Балч
  ик
 LOCATION:гр. Балчик\, Двореца\, Двореца\, Ботан
  ическа градина\, Балчик
-DESCRIPTION:Оферта: http://localhost:37069/imoti/sl-10012-butikov-mo
- rski-apartament-s-terasa-nad-dvoretsa-v-balchik\nКонсултант: К
- алоян Димитров (+359 888 701 003)
-URL;VALUE=URI:http://localhost:37069/imoti/sl-10012-butikov-morski-apartam
- ent-s-terasa-nad-dvoretsa-v-balchik
+DESCRIPTION:Оферта: https://orhanislam.github.io/starline-real-estat
+ e-site/imoti/sl-10012-butikov-morski-apartament-s-terasa-nad-dvoretsa-v-ba
+ lchik\nКонсултант: Калоян Димитров (+359 888 701 0
+ 03)
+URL;VALUE=URI:https://orhanislam.github.io/starline-real-estate-site/imoti
+ /sl-10012-butikov-morski-apartament-s-terasa-nad-dvoretsa-v-balchik
 END:VEVENT
 END:VCALENDAR

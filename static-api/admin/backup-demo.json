@@ -1,6 +1,6 @@
 {
   "schemaVersion": "starline-demo-backup-v1",
-  "exportedAt": "2026-12-14T00:16:41.486Z",
+  "exportedAt": "2026-12-18T08:34:26.814Z",
   "mode": "STATIC_GITHUB_PAGES_DEMO",
   "data": {
     "settings": [
@@ -45,12 +45,12 @@
         "announcementBarActive": false,
         "autoApproveReviews": false,
         "cookieBannerEnabled": true,
-        "updatedAt": "2026-12-13T21:16:04.392Z"
+        "updatedAt": "2026-12-18T08:31:50.495Z"
       }
     ],
     "properties": [
       {
-        "id": "cmxm9nanq00bzj6c9hfl3k9a6",
+        "id": "cmxsqc2qk00bzj61zgc96m4a9",
         "refCode": "SL-10011",
         "slug": "sl-10011-investitsionen-apartament-s-panorama-kam-yahtenoto-pristanishte",
         "title": "Инвестиционен апартамент с панорама към яхтеното пристанище в Dubai Marina (ОАЕ)",
@@ -84,9 +84,9 @@
         "isTop": false,
         "isAbroad": true,
         "country": "ОАЕ",
-        "regionId": "cmxm9na410099j6c9cal471l6",
-        "cityId": "cmxm9na4b009bj6c9ldlluceu",
-        "districtId": "cmxm9na4j009dj6c94i10dwxe",
+        "regionId": "cmxsqc1wj0099j61zf8aa7o59",
+        "cityId": "cmxsqc1xw009bj61zojxmr1oq",
+        "districtId": "cmxsqc1y5009dj61zqnyxw62q",
         "addressText": "Dubai Marina Waterfront, Dubai, UAE",
         "lat": 25.0805,
         "lng": 55.1403,
@@ -102,18 +102,14 @@
         "thumbHash": null,
         "translationsJson": "{\"en\":{\"title\":\"High-Yield Waterfront Apartment Overlooking the Yacht Harbour in Dubai Marina (UAE)\",\"subtitle\":\"0% personal rental income tax • 42nd-floor infinity pool & 24/7 concierge\",\"description\":\"Turnkey luxury apartment with full yacht marina panorama in the heart of Dubai Marina, UAE.\\n\\nFloor-to-ceiling glass, designer furnishings, sky infinity pool on the 42nd floor, resident fitness club, 24/7 concierge, and tax-free net rental returns.\"},\"de\":{\"title\":\"Renditestarkes Apartment mit Yachthafen-Panorama in Dubai Marina (VAE)\",\"subtitle\":\"0% Einkommensteuer auf Mieteinnahmen • Infinity-Pool im 42. Stock & 24/7 Concierge\",\"description\":\"Schlüsselfertiges Luxusapartment mit direktem Blick auf den Yachthafen in Dubai Marina.\\n\\nVoll möbliert, Infinity-Pool auf der 42. Etage, 24/7 Concierge-Service und attraktive steuerfreie Mietrendite.\"},\"ru\":{\"title\":\"Инвестиционные апартаменты с панорамой на яхтенную марину в Dubai Marina (ОАЭ)\",\"subtitle\":\"0% налог на арендный доход • Инфинити-бассейн на 42 этаже и консьерж 24/7\",\"description\":\"Полностью укомплектованные видовые апартаменты в самом центре Dubai Marina.\\n\\nПанорамные окна в пол с видом на яхты, бассейн на 42-м этаже, круглосуточный консьерж и высокий чистый доход от аренды.\"}}",
         "priceHistoryJson": null,
-        "viewsCount": 30,
-        "mandateType": "STANDARD",
-        "exclusiveUntil": null,
-        "agreedCommissionPct": 3,
-        "keyInOffice": false,
-        "brokerId": "cmxm9na7m009yj6c90gqp5zbg",
-        "createdAt": "2026-12-13T19:58:06.518Z",
-        "updatedAt": "2026-12-13T19:58:43.466Z",
+        "viewsCount": 15,
+        "brokerId": "cmxsqc220009yj61zyf0ae1yn",
+        "createdAt": "2026-12-18T08:31:53.563Z",
+        "updatedAt": "2026-12-18T08:31:53.563Z",
         "images": [
           {
-            "id": "cmxm9o36i00c0j60cpnmks54l",
-            "propertyId": "cmxm9nanq00bzj6c9hfl3k9a6",
+            "id": "cmxsqc2qy00c0j61ztxt7zuu7",
+            "propertyId": "cmxsqc2qk00bzj61zgc96m4a9",
             "url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -121,11 +117,11 @@
             "isCover": true,
             "hasWatermark": false,
             "sortOrder": 0,
-            "createdAt": "2026-12-13T19:58:43.482Z"
+            "createdAt": "2026-12-18T08:31:53.578Z"
           },
           {
-            "id": "cmxm9o36i00c1j60c3s7x52o6",
-            "propertyId": "cmxm9nanq00bzj6c9hfl3k9a6",
+            "id": "cmxsqc2qy00c1j61zg7detchj",
+            "propertyId": "cmxsqc2qk00bzj61zgc96m4a9",
             "url": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -133,11 +129,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 1,
-            "createdAt": "2026-12-13T19:58:43.482Z"
+            "createdAt": "2026-12-18T08:31:53.578Z"
           },
           {
-            "id": "cmxm9o36i00c2j60ch5fqidlo",
-            "propertyId": "cmxm9nanq00bzj6c9hfl3k9a6",
+            "id": "cmxsqc2qy00c2j61zawigmsjb",
+            "propertyId": "cmxsqc2qk00bzj61zgc96m4a9",
             "url": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -145,11 +141,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 2,
-            "createdAt": "2026-12-13T19:58:43.482Z"
+            "createdAt": "2026-12-18T08:31:53.578Z"
           }
         ],
         "region": {
-          "id": "cmxm9na410099j6c9cal471l6",
+          "id": "cmxsqc1wj0099j61zf8aa7o59",
           "name": "ОАЕ — Дубай",
           "slug": "oae-dubay",
           "country": "ОАЕ",
@@ -158,26 +154,26 @@
           "sortOrder": 52
         },
         "city": {
-          "id": "cmxm9na4b009bj6c9ldlluceu",
+          "id": "cmxsqc1xw009bj61zojxmr1oq",
           "name": "Дубай (Dubai)",
           "slug": "dubay-dubai",
-          "regionId": "cmxm9na410099j6c9cal471l6",
+          "regionId": "cmxsqc1wj0099j61zf8aa7o59",
           "sortOrder": 0
         },
         "district": {
-          "id": "cmxm9na4j009dj6c94i10dwxe",
+          "id": "cmxsqc1y5009dj61zqnyxw62q",
           "name": "Dubai Marina",
           "slug": "dubai-marina",
-          "cityId": "cmxm9na4b009bj6c9ldlluceu",
+          "cityId": "cmxsqc1xw009bj61zojxmr1oq",
           "sortOrder": 0
         },
         "broker": {
-          "id": "cmxm9na7m009yj6c90gqp5zbg",
+          "id": "cmxsqc220009yj61zyf0ae1yn",
           "slug": "desislava-marinova",
           "name": "Десислава Маринова",
           "roleTitle": "Директор Международни Пазари (Испания, Гърция, Дубай)",
           "department": "Международни пазари",
-          "officeId": "cmxm9na5d009jj6c9jcf1axmd",
+          "officeId": "cmxsqc1z9009jj61zufcvdwl8",
           "phone": "+359 888 701 006",
           "viber": "+359888701006",
           "whatsapp": "359888701006",
@@ -195,15 +191,15 @@
           "faqJson": "[{\"question\":\"Какво включва пълното обслужване от Starline Real Estate?\",\"answer\":\"Обслужването ни включва прецизен пазарен анализ, договаряне на цена, пълна юридическа проверка на историята на собствеността за вещни тежести, изготвяне на предварителен договор и пълно съдействие до нотариално изповядване и въвод във владение.\"},{\"question\":\"Как се гарантира правната сигурност на документацията?\",\"answer\":\"Нашите юристи по вещно право проверяват веригата на собственост 10 години назад, строителните книжа, кадастралните схеми и удостоверението за липса на тежести преди подписване.\"},{\"question\":\"Възможен ли е дистанционен LIVE видео оглед на имота?\",\"answer\":\"Разбира се. Можете да заявите LIVE оглед директно през бутона на всяка обява и ще Ви покажем имота в реално време чрез Viber или WhatsApp.\"}]",
           "sortOrder": 6,
           "isActive": true,
-          "createdAt": "2026-12-13T19:58:05.938Z",
-          "updatedAt": "2026-12-13T19:58:42.755Z"
+          "createdAt": "2026-12-18T08:31:52.680Z",
+          "updatedAt": "2026-12-18T08:31:52.680Z"
         },
         "amenities": [
           {
-            "propertyId": "cmxm9nanq00bzj6c9hfl3k9a6",
-            "amenityId": "cmxm9n9500010j6c9dc3f8b2a",
+            "propertyId": "cmxsqc2qk00bzj61zgc96m4a9",
+            "amenityId": "cmxsqc0o20010j61z91fwcarr",
             "amenity": {
-              "id": "cmxm9n9500010j6c9dc3f8b2a",
+              "id": "cmxsqc0o20010j61z91fwcarr",
               "name": "Обзаведен",
               "slug": "obzaveden",
               "category": "APARTMENT",
@@ -211,10 +207,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nanq00bzj6c9hfl3k9a6",
-            "amenityId": "cmxm9n9560011j6c9wfg50dny",
+            "propertyId": "cmxsqc2qk00bzj61zgc96m4a9",
+            "amenityId": "cmxsqc0ob0011j61zygd1lak3",
             "amenity": {
-              "id": "cmxm9n9560011j6c9wfg50dny",
+              "id": "cmxsqc0ob0011j61zygd1lak3",
               "name": "Асансьор",
               "slug": "asansyor",
               "category": "APARTMENT",
@@ -222,21 +218,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nanq00bzj6c9hfl3k9a6",
-            "amenityId": "cmxm9n97l0019j6c95y58fmb6",
+            "propertyId": "cmxsqc2qk00bzj61zgc96m4a9",
+            "amenityId": "cmxsqc0pa0015j61zjrmrdgb5",
             "amenity": {
-              "id": "cmxm9n97l0019j6c95y58fmb6",
-              "name": "Басейн",
-              "slug": "baseyn",
-              "category": "HOUSE",
-              "sortOrder": 10
-            }
-          },
-          {
-            "propertyId": "cmxm9nanq00bzj6c9hfl3k9a6",
-            "amenityId": "cmxm9n95x0015j6c9qrtkr3r2",
-            "amenity": {
-              "id": "cmxm9n95x0015j6c9qrtkr3r2",
+              "id": "cmxsqc0pa0015j61zjrmrdgb5",
               "name": "Морска панорама",
               "slug": "morska-panorama",
               "category": "APARTMENT",
@@ -244,10 +229,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nanq00bzj6c9hfl3k9a6",
-            "amenityId": "cmxm9n9640016j6c9ma6sf3jx",
+            "propertyId": "cmxsqc2qk00bzj61zgc96m4a9",
+            "amenityId": "cmxsqc0pi0016j61z6qir0wt3",
             "amenity": {
-              "id": "cmxm9n9640016j6c9ma6sf3jx",
+              "id": "cmxsqc0pi0016j61z6qir0wt3",
               "name": "Контролиран достъп",
               "slug": "kontroliran-dostap",
               "category": "APARTMENT",
@@ -255,10 +240,21 @@
             }
           },
           {
-            "propertyId": "cmxm9nanq00bzj6c9hfl3k9a6",
-            "amenityId": "cmxm9n99s001lj6c98ra0n4l0",
+            "propertyId": "cmxsqc2qk00bzj61zgc96m4a9",
+            "amenityId": "cmxsqc0r60019j61zspmna8v1",
             "amenity": {
-              "id": "cmxm9n99s001lj6c98ra0n4l0",
+              "id": "cmxsqc0r60019j61zspmna8v1",
+              "name": "Басейн",
+              "slug": "baseyn",
+              "category": "HOUSE",
+              "sortOrder": 10
+            }
+          },
+          {
+            "propertyId": "cmxsqc2qk00bzj61zgc96m4a9",
+            "amenityId": "cmxsqc0uq001lj61zguyp0749",
+            "amenity": {
+              "id": "cmxsqc0uq001lj61zguyp0749",
               "name": "Висок наемен потенциал",
               "slug": "visok-naemen-potentsial",
               "category": "GENERAL",
@@ -275,7 +271,7 @@
         "investmentScore": 91
       },
       {
-        "id": "cmxm9namb00bpj6c9hn7xqq6t",
+        "id": "cmxsqc2md00bpj61z5oidscuv",
         "refCode": "SL-10009",
         "slug": "sl-10009-sredizemnomorska-vila-s-infiniti-baseyn-v-nueva-andaluc-a-marbey",
         "title": "Средиземноморска вила с инфинити басейн в Nueva Andalucía, Марбея (Испания)",
@@ -309,9 +305,9 @@
         "isTop": true,
         "isAbroad": true,
         "country": "Испания",
-        "regionId": "cmxm9na0n008fj6c9r4akh3bo",
-        "cityId": "cmxm9na0v008hj6c9av8md9ey",
-        "districtId": "cmxm9na1i008nj6c9cbku5gl4",
+        "regionId": "cmxsqc1rr008fj61zh7zca1k3",
+        "cityId": "cmxsqc1s0008hj61zocsop1fl",
+        "districtId": "cmxsqc1sr008nj61zj7vwd9u2",
         "addressText": "Nueva Andalucía, Golf Valley, Marbella, Spain",
         "lat": 36.5098,
         "lng": -4.9592,
@@ -327,18 +323,14 @@
         "thumbHash": null,
         "translationsJson": "{\"en\":{\"title\":\"Mediterranean Villa with Infinity Pool in Nueva Andalucía, Marbella (Spain)\",\"subtitle\":\"South-facing sea & Golf Valley views • Full legal representation in Spain\",\"description\":\"Contemporary Andalusian-modern luxury villa in Marbella's prestigious Golf Valley, Nueva Andalucía.\\n\\nSeamless indoor-outdoor living terraces, infinity saltwater pool, 4 en-suite bedrooms, private garage, and complete Spanish NIE & notary assistance through Starline International.\"},\"de\":{\"title\":\"Mediterrane Luxusvilla mit Infinity-Pool in Nueva Andalucía, Marbella (Spanien)\",\"subtitle\":\"Südausrichtung zum Meer & Golf Valley • Komplette Rechtsbegleitung in Spanien\",\"description\":\"Exklusive moderne Villa im begehrten Golf Valley von Nueva Andalucía, Marbella.\\n\\nWeitläufige Sonnenterrassen, Infinity-Pool, 4 Schlafzimmer mit Bad en suite sowie vollständige rechtliche Abwicklung vor Ort.\"},\"ru\":{\"title\":\"Средиземноморская вилла с инфинити-бассейном в Nueva Andalucía, Марбелья (Испания)\",\"subtitle\":\"Южная ориентация с видом на море и гольф-поля • Полное сопровождение в Испании\",\"description\":\"Роскошная современная вилла в престижной Долине Гольфа Nueva Andalucía в Марбелье.\\n\\nПросторные видовые террасы, панорамный бассейн, 4 спальни со своими ванными и полное оформление NIE и сделки.\"}}",
         "priceHistoryJson": null,
-        "viewsCount": 30,
-        "mandateType": "STANDARD",
-        "exclusiveUntil": null,
-        "agreedCommissionPct": 3,
-        "keyInOffice": false,
-        "brokerId": "cmxm9na7m009yj6c90gqp5zbg",
-        "createdAt": "2026-12-13T19:58:06.467Z",
-        "updatedAt": "2026-12-13T19:58:43.391Z",
+        "viewsCount": 15,
+        "brokerId": "cmxsqc220009yj61zyf0ae1yn",
+        "createdAt": "2026-12-18T08:31:53.413Z",
+        "updatedAt": "2026-12-18T08:31:53.413Z",
         "images": [
           {
-            "id": "cmxm9o34g00bqj60cbt1es3y6",
-            "propertyId": "cmxm9namb00bpj6c9hn7xqq6t",
+            "id": "cmxsqc2mp00bqj61zmlaqk9r1",
+            "propertyId": "cmxsqc2md00bpj61z5oidscuv",
             "url": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -346,11 +338,11 @@
             "isCover": true,
             "hasWatermark": false,
             "sortOrder": 0,
-            "createdAt": "2026-12-13T19:58:43.409Z"
+            "createdAt": "2026-12-18T08:31:53.426Z"
           },
           {
-            "id": "cmxm9o34g00brj60clbsb9io7",
-            "propertyId": "cmxm9namb00bpj6c9hn7xqq6t",
+            "id": "cmxsqc2mp00brj61zv5bezpg3",
+            "propertyId": "cmxsqc2md00bpj61z5oidscuv",
             "url": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -358,11 +350,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 1,
-            "createdAt": "2026-12-13T19:58:43.409Z"
+            "createdAt": "2026-12-18T08:31:53.426Z"
           },
           {
-            "id": "cmxm9o34g00bsj60ckud7iocq",
-            "propertyId": "cmxm9namb00bpj6c9hn7xqq6t",
+            "id": "cmxsqc2mp00bsj61zpy8a4g5x",
+            "propertyId": "cmxsqc2md00bpj61z5oidscuv",
             "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -370,11 +362,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 2,
-            "createdAt": "2026-12-13T19:58:43.409Z"
+            "createdAt": "2026-12-18T08:31:53.426Z"
           }
         ],
         "region": {
-          "id": "cmxm9na0n008fj6c9r4akh3bo",
+          "id": "cmxsqc1rr008fj61zh7zca1k3",
           "name": "Испания — Коста дел Сол",
           "slug": "ispaniya-kosta-del-sol",
           "country": "Испания",
@@ -383,26 +375,26 @@
           "sortOrder": 50
         },
         "city": {
-          "id": "cmxm9na0v008hj6c9av8md9ey",
+          "id": "cmxsqc1s0008hj61zocsop1fl",
           "name": "Марбея (Marbella)",
           "slug": "marbeya-marbella",
-          "regionId": "cmxm9na0n008fj6c9r4akh3bo",
+          "regionId": "cmxsqc1rr008fj61zh7zca1k3",
           "sortOrder": 0
         },
         "district": {
-          "id": "cmxm9na1i008nj6c9cbku5gl4",
+          "id": "cmxsqc1sr008nj61zj7vwd9u2",
           "name": "Nueva Andalucía",
           "slug": "nueva-andaluc-a",
-          "cityId": "cmxm9na0v008hj6c9av8md9ey",
+          "cityId": "cmxsqc1s0008hj61zocsop1fl",
           "sortOrder": 2
         },
         "broker": {
-          "id": "cmxm9na7m009yj6c90gqp5zbg",
+          "id": "cmxsqc220009yj61zyf0ae1yn",
           "slug": "desislava-marinova",
           "name": "Десислава Маринова",
           "roleTitle": "Директор Международни Пазари (Испания, Гърция, Дубай)",
           "department": "Международни пазари",
-          "officeId": "cmxm9na5d009jj6c9jcf1axmd",
+          "officeId": "cmxsqc1z9009jj61zufcvdwl8",
           "phone": "+359 888 701 006",
           "viber": "+359888701006",
           "whatsapp": "359888701006",
@@ -420,37 +412,15 @@
           "faqJson": "[{\"question\":\"Какво включва пълното обслужване от Starline Real Estate?\",\"answer\":\"Обслужването ни включва прецизен пазарен анализ, договаряне на цена, пълна юридическа проверка на историята на собствеността за вещни тежести, изготвяне на предварителен договор и пълно съдействие до нотариално изповядване и въвод във владение.\"},{\"question\":\"Как се гарантира правната сигурност на документацията?\",\"answer\":\"Нашите юристи по вещно право проверяват веригата на собственост 10 години назад, строителните книжа, кадастралните схеми и удостоверението за липса на тежести преди подписване.\"},{\"question\":\"Възможен ли е дистанционен LIVE видео оглед на имота?\",\"answer\":\"Разбира се. Можете да заявите LIVE оглед директно през бутона на всяка обява и ще Ви покажем имота в реално време чрез Viber или WhatsApp.\"}]",
           "sortOrder": 6,
           "isActive": true,
-          "createdAt": "2026-12-13T19:58:05.938Z",
-          "updatedAt": "2026-12-13T19:58:42.755Z"
+          "createdAt": "2026-12-18T08:31:52.680Z",
+          "updatedAt": "2026-12-18T08:31:52.680Z"
         },
         "amenities": [
           {
-            "propertyId": "cmxm9namb00bpj6c9hn7xqq6t",
-            "amenityId": "cmxm9n97l0019j6c95y58fmb6",
+            "propertyId": "cmxsqc2md00bpj61z5oidscuv",
+            "amenityId": "cmxsqc0ok0012j61zde6q3i1y",
             "amenity": {
-              "id": "cmxm9n97l0019j6c95y58fmb6",
-              "name": "Басейн",
-              "slug": "baseyn",
-              "category": "HOUSE",
-              "sortOrder": 10
-            }
-          },
-          {
-            "propertyId": "cmxm9namb00bpj6c9hn7xqq6t",
-            "amenityId": "cmxm9n97s001aj6c9xxs9qvlw",
-            "amenity": {
-              "id": "cmxm9n97s001aj6c9xxs9qvlw",
-              "name": "Озеленен двор",
-              "slug": "ozelenen-dvor",
-              "category": "HOUSE",
-              "sortOrder": 11
-            }
-          },
-          {
-            "propertyId": "cmxm9namb00bpj6c9hn7xqq6t",
-            "amenityId": "cmxm9n95c0012j6c9kkh16juy",
-            "amenity": {
-              "id": "cmxm9n95c0012j6c9kkh16juy",
+              "id": "cmxsqc0ok0012j61zde6q3i1y",
               "name": "Гараж",
               "slug": "garazh",
               "category": "APARTMENT",
@@ -458,21 +428,10 @@
             }
           },
           {
-            "propertyId": "cmxm9namb00bpj6c9hn7xqq6t",
-            "amenityId": "cmxm9n99y001mj6c90e5o8zqk",
+            "propertyId": "cmxsqc2md00bpj61z5oidscuv",
+            "amenityId": "cmxsqc0pr0017j61zscba30s8",
             "amenity": {
-              "id": "cmxm9n99y001mj6c90e5o8zqk",
-              "name": "Смарт дом система",
-              "slug": "smart-dom-sistema",
-              "category": "GENERAL",
-              "sortOrder": 23
-            }
-          },
-          {
-            "propertyId": "cmxm9namb00bpj6c9hn7xqq6t",
-            "amenityId": "cmxm9n9780017j6c9uci3oe2q",
-            "amenity": {
-              "id": "cmxm9n9780017j6c9uci3oe2q",
+              "id": "cmxsqc0pr0017j61zscba30s8",
               "name": "Южно изложение",
               "slug": "yuzhno-izlozhenie",
               "category": "APARTMENT",
@@ -480,14 +439,47 @@
             }
           },
           {
-            "propertyId": "cmxm9namb00bpj6c9hn7xqq6t",
-            "amenityId": "cmxm9n99l001kj6c9j4x8rl9a",
+            "propertyId": "cmxsqc2md00bpj61z5oidscuv",
+            "amenityId": "cmxsqc0r60019j61zspmna8v1",
             "amenity": {
-              "id": "cmxm9n99l001kj6c9j4x8rl9a",
+              "id": "cmxsqc0r60019j61zspmna8v1",
+              "name": "Басейн",
+              "slug": "baseyn",
+              "category": "HOUSE",
+              "sortOrder": 10
+            }
+          },
+          {
+            "propertyId": "cmxsqc2md00bpj61z5oidscuv",
+            "amenityId": "cmxsqc0sb001aj61zbtbtj22y",
+            "amenity": {
+              "id": "cmxsqc0sb001aj61zbtbtj22y",
+              "name": "Озеленен двор",
+              "slug": "ozelenen-dvor",
+              "category": "HOUSE",
+              "sortOrder": 11
+            }
+          },
+          {
+            "propertyId": "cmxsqc2md00bpj61z5oidscuv",
+            "amenityId": "cmxsqc0ui001kj61zberb4amr",
+            "amenity": {
+              "id": "cmxsqc0ui001kj61zberb4amr",
               "name": "Проверена собственост без тежести",
               "slug": "proverena-sobstvenost-bez-tezhesti",
               "category": "GENERAL",
               "sortOrder": 21
+            }
+          },
+          {
+            "propertyId": "cmxsqc2md00bpj61z5oidscuv",
+            "amenityId": "cmxsqc0ux001mj61z3ausvkoh",
+            "amenity": {
+              "id": "cmxsqc0ux001mj61z3ausvkoh",
+              "name": "Смарт дом система",
+              "slug": "smart-dom-sistema",
+              "category": "GENERAL",
+              "sortOrder": 23
             }
           }
         ],
@@ -500,7 +492,7 @@
         "investmentScore": 76
       },
       {
-        "id": "cmxm9nair00b0j6c96knfcks9",
+        "id": "cmxsqc2hh00b0j61zejixuil5",
         "refCode": "SL-10004",
         "slug": "sl-10004-dvustaen-butikov-apartament-do-morskata-gradina-v-kv-chayka-varn",
         "title": "Двустаен бутиков апартамент до Морската градина в кв. Чайка, Варна",
@@ -534,9 +526,9 @@
         "isTop": true,
         "isAbroad": false,
         "country": "България",
-        "regionId": "cmxm9n9dl002mj6c9z72zgsjd",
-        "cityId": "cmxm9n9ds002oj6c95iqvvaw9",
-        "districtId": "cmxm9n9eh002wj6c9u28vxyad",
+        "regionId": "cmxsqc0zf002mj61zu0vx368w",
+        "cityId": "cmxsqc0zn002oj61zgug3azhg",
+        "districtId": "cmxsqc10i002wj61z4xnxb88r",
         "addressText": "кв. Чайка, до Морската градина, Варна",
         "lat": 43.2138,
         "lng": 27.9395,
@@ -552,18 +544,14 @@
         "thumbHash": null,
         "translationsJson": "{\"en\":{\"title\":\"One-Bedroom Boutique Apartment Next to the Sea Garden in Chaika, Varna\",\"subtitle\":\"Zero-markup stage payments • Proven builder • Regular room proportions\",\"description\":\"Prime investment and lifestyle opportunity in a boutique residential building steps from Varna's Sea Garden in Chaika.\\n\\nVentilated natural stone facade, silent elevator, regular rectangular room layouts, southeast exposure, and transparent zero-markup milestone payments tied directly to construction stages.\"},\"de\":{\"title\":\"Boutique-2-Zimmer-Wohnung direkt am Meeresgarten in Tschaika, Warna\",\"subtitle\":\"Ratenzahlung ohne Aufpreis nach Baufortschritt • Renommierter Bauträger • Top-Grundriss\",\"description\":\"Erstklassige Neubauwohnung wenige Gehminuten vom Meeresgarten im begehrten Viertel Tschaika, Warna.\\n\\nHinterlüftete Natursteinfassade, optimaler Grundriss, Südost-Ausrichtung und direkte aufpreisfreie Zahlung nach Bauabschnitten.\"},\"ru\":{\"title\":\"Двухкомнатная квартира в новом клубном доме у Морского сада, кв. Чайка, Варна\",\"subtitle\":\"Поэтапная оплата без удорожания • Надёжный застройщик • Правильная планировка\",\"description\":\"Превосходное предложение для жизни и инвестиций рядом с Морским садом в квартале Чайка, Варна.\\n\\nВентилируемый каменный фасад, правильные формы комнат, юго-восточная ориентация и поэтапная оплата без удорожания.\"}}",
         "priceHistoryJson": null,
-        "viewsCount": 30,
-        "mandateType": "STANDARD",
-        "exclusiveUntil": null,
-        "agreedCommissionPct": 3,
-        "keyInOffice": false,
-        "brokerId": "cmxm9na6q009sj6c99nwxfvsp",
-        "createdAt": "2026-12-13T19:58:06.339Z",
-        "updatedAt": "2026-12-13T19:58:43.204Z",
+        "viewsCount": 15,
+        "brokerId": "cmxsqc215009sj61z1qb2h8ug",
+        "createdAt": "2026-12-18T08:31:53.237Z",
+        "updatedAt": "2026-12-18T08:31:53.237Z",
         "images": [
           {
-            "id": "cmxm9o2z800b1j60cfdxlexz9",
-            "propertyId": "cmxm9nair00b0j6c96knfcks9",
+            "id": "cmxsqc2ht00b1j61z5gnbp205",
+            "propertyId": "cmxsqc2hh00b0j61zejixuil5",
             "url": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -571,11 +559,11 @@
             "isCover": true,
             "hasWatermark": false,
             "sortOrder": 0,
-            "createdAt": "2026-12-13T19:58:43.221Z"
+            "createdAt": "2026-12-18T08:31:53.250Z"
           },
           {
-            "id": "cmxm9o2z900b2j60cg03d4i91",
-            "propertyId": "cmxm9nair00b0j6c96knfcks9",
+            "id": "cmxsqc2ht00b2j61zpwc215u3",
+            "propertyId": "cmxsqc2hh00b0j61zejixuil5",
             "url": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -583,11 +571,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 1,
-            "createdAt": "2026-12-13T19:58:43.221Z"
+            "createdAt": "2026-12-18T08:31:53.250Z"
           },
           {
-            "id": "cmxm9o2z900b3j60cq4z9m9ww",
-            "propertyId": "cmxm9nair00b0j6c96knfcks9",
+            "id": "cmxsqc2hu00b3j61zd7q9cru4",
+            "propertyId": "cmxsqc2hh00b0j61zejixuil5",
             "url": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -595,11 +583,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 2,
-            "createdAt": "2026-12-13T19:58:43.221Z"
+            "createdAt": "2026-12-18T08:31:53.250Z"
           }
         ],
         "region": {
-          "id": "cmxm9n9dl002mj6c9z72zgsjd",
+          "id": "cmxsqc0zf002mj61zu0vx368w",
           "name": "Варна, област",
           "slug": "varna-oblast",
           "country": "България",
@@ -608,26 +596,26 @@
           "sortOrder": 2
         },
         "city": {
-          "id": "cmxm9n9ds002oj6c95iqvvaw9",
+          "id": "cmxsqc0zn002oj61zgug3azhg",
           "name": "гр. Варна",
           "slug": "gr-varna",
-          "regionId": "cmxm9n9dl002mj6c9z72zgsjd",
+          "regionId": "cmxsqc0zf002mj61zu0vx368w",
           "sortOrder": 0
         },
         "district": {
-          "id": "cmxm9n9eh002wj6c9u28vxyad",
+          "id": "cmxsqc10i002wj61z4xnxb88r",
           "name": "Чайка",
           "slug": "chayka",
-          "cityId": "cmxm9n9ds002oj6c95iqvvaw9",
+          "cityId": "cmxsqc0zn002oj61zgug3azhg",
           "sortOrder": 3
         },
         "broker": {
-          "id": "cmxm9na6q009sj6c99nwxfvsp",
+          "id": "cmxsqc215009sj61z1qb2h8ug",
           "slug": "kaloyan-dimitrov",
           "name": "Калоян Димитров",
           "roleTitle": "Топ Брокер — Ново Строителство и Инвестиции",
           "department": "Топ брокери",
-          "officeId": "cmxm9na55009ij6c9vuu5r4am",
+          "officeId": "cmxsqc1z0009ij61zai1kjqfp",
           "phone": "+359 888 701 003",
           "viber": "+359888701003",
           "whatsapp": "359888701003",
@@ -645,15 +633,15 @@
           "faqJson": "[{\"question\":\"Какво включва пълното обслужване от Starline Real Estate?\",\"answer\":\"Обслужването ни включва прецизен пазарен анализ, договаряне на цена, пълна юридическа проверка на историята на собствеността за вещни тежести, изготвяне на предварителен договор и пълно съдействие до нотариално изповядване и въвод във владение.\"},{\"question\":\"Как се гарантира правната сигурност на документацията?\",\"answer\":\"Нашите юристи по вещно право проверяват веригата на собственост 10 години назад, строителните книжа, кадастралните схеми и удостоверението за липса на тежести преди подписване.\"},{\"question\":\"Възможен ли е дистанционен LIVE видео оглед на имота?\",\"answer\":\"Разбира се. Можете да заявите LIVE оглед директно през бутона на всяка обява и ще Ви покажем имота в реално време чрез Viber или WhatsApp.\"}]",
           "sortOrder": 3,
           "isActive": true,
-          "createdAt": "2026-12-13T19:58:05.906Z",
-          "updatedAt": "2026-12-13T19:58:42.732Z"
+          "createdAt": "2026-12-18T08:31:52.649Z",
+          "updatedAt": "2026-12-18T08:31:52.649Z"
         },
         "amenities": [
           {
-            "propertyId": "cmxm9nair00b0j6c96knfcks9",
-            "amenityId": "cmxm9n9560011j6c9wfg50dny",
+            "propertyId": "cmxsqc2hh00b0j61zejixuil5",
+            "amenityId": "cmxsqc0ob0011j61zygd1lak3",
             "amenity": {
-              "id": "cmxm9n9560011j6c9wfg50dny",
+              "id": "cmxsqc0ob0011j61zygd1lak3",
               "name": "Асансьор",
               "slug": "asansyor",
               "category": "APARTMENT",
@@ -661,10 +649,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nair00b0j6c96knfcks9",
-            "amenityId": "cmxm9n95j0013j6c9de8ujdu7",
+            "propertyId": "cmxsqc2hh00b0j61zejixuil5",
+            "amenityId": "cmxsqc0ot0013j61zgqfm551y",
             "amenity": {
-              "id": "cmxm9n95j0013j6c9de8ujdu7",
+              "id": "cmxsqc0ot0013j61zgqfm551y",
               "name": "Паркомясто",
               "slug": "parkomyasto",
               "category": "APARTMENT",
@@ -672,10 +660,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nair00b0j6c96knfcks9",
-            "amenityId": "cmxm9n9640016j6c9ma6sf3jx",
+            "propertyId": "cmxsqc2hh00b0j61zejixuil5",
+            "amenityId": "cmxsqc0pi0016j61z6qir0wt3",
             "amenity": {
-              "id": "cmxm9n9640016j6c9ma6sf3jx",
+              "id": "cmxsqc0pi0016j61z6qir0wt3",
               "name": "Контролиран достъп",
               "slug": "kontroliran-dostap",
               "category": "APARTMENT",
@@ -683,10 +671,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nair00b0j6c96knfcks9",
-            "amenityId": "cmxm9n9780017j6c9uci3oe2q",
+            "propertyId": "cmxsqc2hh00b0j61zejixuil5",
+            "amenityId": "cmxsqc0pr0017j61zscba30s8",
             "amenity": {
-              "id": "cmxm9n9780017j6c9uci3oe2q",
+              "id": "cmxsqc0pr0017j61zscba30s8",
               "name": "Южно изложение",
               "slug": "yuzhno-izlozhenie",
               "category": "APARTMENT",
@@ -694,25 +682,25 @@
             }
           },
           {
-            "propertyId": "cmxm9nair00b0j6c96knfcks9",
-            "amenityId": "cmxm9n99s001lj6c98ra0n4l0",
+            "propertyId": "cmxsqc2hh00b0j61zejixuil5",
+            "amenityId": "cmxsqc0ui001kj61zberb4amr",
             "amenity": {
-              "id": "cmxm9n99s001lj6c98ra0n4l0",
-              "name": "Висок наемен потенциал",
-              "slug": "visok-naemen-potentsial",
-              "category": "GENERAL",
-              "sortOrder": 22
-            }
-          },
-          {
-            "propertyId": "cmxm9nair00b0j6c96knfcks9",
-            "amenityId": "cmxm9n99l001kj6c9j4x8rl9a",
-            "amenity": {
-              "id": "cmxm9n99l001kj6c9j4x8rl9a",
+              "id": "cmxsqc0ui001kj61zberb4amr",
               "name": "Проверена собственост без тежести",
               "slug": "proverena-sobstvenost-bez-tezhesti",
               "category": "GENERAL",
               "sortOrder": 21
+            }
+          },
+          {
+            "propertyId": "cmxsqc2hh00b0j61zejixuil5",
+            "amenityId": "cmxsqc0uq001lj61zguyp0749",
+            "amenity": {
+              "id": "cmxsqc0uq001lj61zguyp0749",
+              "name": "Висок наемен потенциал",
+              "slug": "visok-naemen-potentsial",
+              "category": "GENERAL",
+              "sortOrder": 22
             }
           }
         ],
@@ -725,7 +713,7 @@
         "investmentScore": 66
       },
       {
-        "id": "cmxm9nai100avj6c9m5x0sake",
+        "id": "cmxsqc2gj00avj61zy5vp9780",
         "refCode": "SL-10003",
         "slug": "sl-10003-tristaen-luksozen-apartament-v-zatvoren-kompleks-do-doktorski-pa",
         "title": "Тристаен луксозен апартамент в затворен комплекс до Докторски паметник, София",
@@ -759,9 +747,9 @@
         "isTop": false,
         "isAbroad": false,
         "country": "България",
-        "regionId": "cmxm9n9a5001nj6c9jvn3r0be",
-        "cityId": "cmxm9n9ad001pj6c9sldlt8fq",
-        "districtId": "cmxm9n9cb0029j6c958thqwd9",
+        "regionId": "cmxsqc0v4001nj61z1ehw6wv8",
+        "cityId": "cmxsqc0vd001pj61zk7u5xeme",
+        "districtId": "cmxsqc0xv0029j61ze21q3sqb",
         "addressText": "Докторски паметник, център София",
         "lat": 42.6942,
         "lng": 23.3364,
@@ -777,18 +765,14 @@
         "thumbHash": null,
         "translationsJson": "{\"en\":{\"title\":\"Two-Bedroom Luxury Apartment in Gated Complex near Doctor's Garden, Sofia\",\"subtitle\":\"High ceilings • South-facing • Underground parking space & 24/7 concierge security\",\"description\":\"Prestigious urban residence steps from Doctor's Garden and Oborishte in central Sofia.\\n\\nFinished with natural oak chevron parquet, custom Italian cabinetry, quiet south courtyard orientation, controlled access, and dedicated underground parking.\"},\"de\":{\"title\":\"Exklusive 3-Zimmer-Wohnung in Wohnanlage nahe Doktorgarten & Oborischte, Sofia\",\"subtitle\":\"Hohe Decken • Südausrichtung • Tiefgaragenstellplatz & 24/7 Sicherheitsdienst\",\"description\":\"Elegante Stadtwohnung in einer der begehrtesten Adressen im Zentrum von Sofia.\\n\\nEdles Eichenparkett, maßgefertigte Einbauküche, ruhige Südlage, kontrollierter Zugang und eigener Tiefgaragenstellplatz.\"},\"ru\":{\"title\":\"Трёхкомнатная квартира в закрытом комплексе у Докторского памятника и Обориште\",\"subtitle\":\"Высокие потолки • Южная сторона • Подземный паркинг и круглосуточная охрана 24/7\",\"description\":\"Элегантные городские апартаменты в самом престижном дипломатическом районе центра Софии.\\n\\nНатуральный дубовый паркет, итальянская меблировка, тихий внутренний двор и подземное паркоместо.\"}}",
         "priceHistoryJson": null,
-        "viewsCount": 30,
-        "mandateType": "STANDARD",
-        "exclusiveUntil": null,
-        "agreedCommissionPct": 3,
-        "keyInOffice": false,
-        "brokerId": "cmxm9na6h009qj6c9838b4tnj",
-        "createdAt": "2026-12-13T19:58:06.313Z",
-        "updatedAt": "2026-12-13T19:58:43.168Z",
+        "viewsCount": 15,
+        "brokerId": "cmxsqc20t009qj61zj3mkbw8p",
+        "createdAt": "2026-12-18T08:31:53.203Z",
+        "updatedAt": "2026-12-18T08:31:53.203Z",
         "images": [
           {
-            "id": "cmxm9o2y700awj60c57sgcl6p",
-            "propertyId": "cmxm9nai100avj6c9m5x0sake",
+            "id": "cmxsqc2gv00awj61z2aesvy5g",
+            "propertyId": "cmxsqc2gj00avj61zy5vp9780",
             "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -796,11 +780,11 @@
             "isCover": true,
             "hasWatermark": false,
             "sortOrder": 0,
-            "createdAt": "2026-12-13T19:58:43.183Z"
+            "createdAt": "2026-12-18T08:31:53.216Z"
           },
           {
-            "id": "cmxm9o2y700axj60ckry34jew",
-            "propertyId": "cmxm9nai100avj6c9m5x0sake",
+            "id": "cmxsqc2gv00axj61zpjbau2vi",
+            "propertyId": "cmxsqc2gj00avj61zy5vp9780",
             "url": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -808,11 +792,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 1,
-            "createdAt": "2026-12-13T19:58:43.183Z"
+            "createdAt": "2026-12-18T08:31:53.216Z"
           },
           {
-            "id": "cmxm9o2y700ayj60cfszcrcb8",
-            "propertyId": "cmxm9nai100avj6c9m5x0sake",
+            "id": "cmxsqc2gv00ayj61zl499xi4g",
+            "propertyId": "cmxsqc2gj00avj61zy5vp9780",
             "url": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -820,11 +804,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 2,
-            "createdAt": "2026-12-13T19:58:43.183Z"
+            "createdAt": "2026-12-18T08:31:53.216Z"
           }
         ],
         "region": {
-          "id": "cmxm9n9a5001nj6c9jvn3r0be",
+          "id": "cmxsqc0v4001nj61z1ehw6wv8",
           "name": "София, област",
           "slug": "sofiya-oblast",
           "country": "България",
@@ -833,26 +817,26 @@
           "sortOrder": 1
         },
         "city": {
-          "id": "cmxm9n9ad001pj6c9sldlt8fq",
+          "id": "cmxsqc0vd001pj61zk7u5xeme",
           "name": "гр. София",
           "slug": "gr-sofiya",
-          "regionId": "cmxm9n9a5001nj6c9jvn3r0be",
+          "regionId": "cmxsqc0v4001nj61z1ehw6wv8",
           "sortOrder": 0
         },
         "district": {
-          "id": "cmxm9n9cb0029j6c958thqwd9",
+          "id": "cmxsqc0xv0029j61ze21q3sqb",
           "name": "Докторски паметник",
           "slug": "doktorski-pametnik",
-          "cityId": "cmxm9n9ad001pj6c9sldlt8fq",
+          "cityId": "cmxsqc0vd001pj61zk7u5xeme",
           "sortOrder": 9
         },
         "broker": {
-          "id": "cmxm9na6h009qj6c9838b4tnj",
+          "id": "cmxsqc20t009qj61zj3mkbw8p",
           "slug": "elena-vladimirova",
           "name": "Елена Владимирова",
           "roleTitle": "Регионален Мениджър София & Ексклузивни Продажби",
           "department": "Регионални мениджъри",
-          "officeId": "cmxm9na5d009jj6c9jcf1axmd",
+          "officeId": "cmxsqc1z9009jj61zufcvdwl8",
           "phone": "+359 888 701 002",
           "viber": "+359888701002",
           "whatsapp": "359888701002",
@@ -870,15 +854,15 @@
           "faqJson": "[{\"question\":\"Какво включва пълното обслужване от Starline Real Estate?\",\"answer\":\"Обслужването ни включва прецизен пазарен анализ, договаряне на цена, пълна юридическа проверка на историята на собствеността за вещни тежести, изготвяне на предварителен договор и пълно съдействие до нотариално изповядване и въвод във владение.\"},{\"question\":\"Как се гарантира правната сигурност на документацията?\",\"answer\":\"Нашите юристи по вещно право проверяват веригата на собственост 10 години назад, строителните книжа, кадастралните схеми и удостоверението за липса на тежести преди подписване.\"},{\"question\":\"Възможен ли е дистанционен LIVE видео оглед на имота?\",\"answer\":\"Разбира се. Можете да заявите LIVE оглед директно през бутона на всяка обява и ще Ви покажем имота в реално време чрез Viber или WhatsApp.\"}]",
           "sortOrder": 2,
           "isActive": true,
-          "createdAt": "2026-12-13T19:58:05.897Z",
-          "updatedAt": "2026-12-13T19:58:42.725Z"
+          "createdAt": "2026-12-18T08:31:52.637Z",
+          "updatedAt": "2026-12-18T08:31:52.637Z"
         },
         "amenities": [
           {
-            "propertyId": "cmxm9nai100avj6c9m5x0sake",
-            "amenityId": "cmxm9n9500010j6c9dc3f8b2a",
+            "propertyId": "cmxsqc2gj00avj61zy5vp9780",
+            "amenityId": "cmxsqc0o20010j61z91fwcarr",
             "amenity": {
-              "id": "cmxm9n9500010j6c9dc3f8b2a",
+              "id": "cmxsqc0o20010j61z91fwcarr",
               "name": "Обзаведен",
               "slug": "obzaveden",
               "category": "APARTMENT",
@@ -886,10 +870,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nai100avj6c9m5x0sake",
-            "amenityId": "cmxm9n9560011j6c9wfg50dny",
+            "propertyId": "cmxsqc2gj00avj61zy5vp9780",
+            "amenityId": "cmxsqc0ob0011j61zygd1lak3",
             "amenity": {
-              "id": "cmxm9n9560011j6c9wfg50dny",
+              "id": "cmxsqc0ob0011j61zygd1lak3",
               "name": "Асансьор",
               "slug": "asansyor",
               "category": "APARTMENT",
@@ -897,10 +881,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nai100avj6c9m5x0sake",
-            "amenityId": "cmxm9n95j0013j6c9de8ujdu7",
+            "propertyId": "cmxsqc2gj00avj61zy5vp9780",
+            "amenityId": "cmxsqc0ot0013j61zgqfm551y",
             "amenity": {
-              "id": "cmxm9n95j0013j6c9de8ujdu7",
+              "id": "cmxsqc0ot0013j61zgqfm551y",
               "name": "Паркомясто",
               "slug": "parkomyasto",
               "category": "APARTMENT",
@@ -908,10 +892,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nai100avj6c9m5x0sake",
-            "amenityId": "cmxm9n9640016j6c9ma6sf3jx",
+            "propertyId": "cmxsqc2gj00avj61zy5vp9780",
+            "amenityId": "cmxsqc0pi0016j61z6qir0wt3",
             "amenity": {
-              "id": "cmxm9n9640016j6c9ma6sf3jx",
+              "id": "cmxsqc0pi0016j61z6qir0wt3",
               "name": "Контролиран достъп",
               "slug": "kontroliran-dostap",
               "category": "APARTMENT",
@@ -919,10 +903,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nai100avj6c9m5x0sake",
-            "amenityId": "cmxm9n9780017j6c9uci3oe2q",
+            "propertyId": "cmxsqc2gj00avj61zy5vp9780",
+            "amenityId": "cmxsqc0pr0017j61zscba30s8",
             "amenity": {
-              "id": "cmxm9n9780017j6c9uci3oe2q",
+              "id": "cmxsqc0pr0017j61zscba30s8",
               "name": "Южно изложение",
               "slug": "yuzhno-izlozhenie",
               "category": "APARTMENT",
@@ -930,10 +914,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nai100avj6c9m5x0sake",
-            "amenityId": "cmxm9n99e001jj6c995ohy4gl",
+            "propertyId": "cmxsqc2gj00avj61zy5vp9780",
+            "amenityId": "cmxsqc0ub001jj61z5ce9z1bq",
             "amenity": {
-              "id": "cmxm9n99e001jj6c995ohy4gl",
+              "id": "cmxsqc0ub001jj61z5ce9z1bq",
               "name": "Акт 16",
               "slug": "akt-16",
               "category": "GENERAL",
@@ -941,10 +925,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nai100avj6c9m5x0sake",
-            "amenityId": "cmxm9n99l001kj6c9j4x8rl9a",
+            "propertyId": "cmxsqc2gj00avj61zy5vp9780",
+            "amenityId": "cmxsqc0ui001kj61zberb4amr",
             "amenity": {
-              "id": "cmxm9n99l001kj6c9j4x8rl9a",
+              "id": "cmxsqc0ui001kj61zberb4amr",
               "name": "Проверена собственост без тежести",
               "slug": "proverena-sobstvenost-bez-tezhesti",
               "category": "GENERAL",
@@ -961,7 +945,7 @@
         "investmentScore": 69
       },
       {
-        "id": "cmxm9nahb00aqj6c9n43ckpyb",
+        "id": "cmxsqc2fd00aqj61zl279wezp",
         "refCode": "SL-10002",
         "slug": "sl-10002-savremenna-rezidentsiya-s-otoplyaem-baseyn-i-borov-dvor-v-kv-boy",
         "title": "Съвременна резиденция с отопляем басейн и боров двор в кв. Бояна, София",
@@ -995,9 +979,9 @@
         "isTop": true,
         "isAbroad": false,
         "country": "България",
-        "regionId": "cmxm9n9a5001nj6c9jvn3r0be",
-        "cityId": "cmxm9n9ad001pj6c9sldlt8fq",
-        "districtId": "cmxm9n9b4001xj6c91lrij737",
+        "regionId": "cmxsqc0v4001nj61z1ehw6wv8",
+        "cityId": "cmxsqc0vd001pj61zk7u5xeme",
+        "districtId": "cmxsqc0wd001xj61zqv6irn64",
         "addressText": "кв. Бояна, борова зона, София",
         "lat": 42.6442,
         "lng": 23.2668,
@@ -1013,18 +997,14 @@
         "thumbHash": null,
         "translationsJson": "{\"en\":{\"title\":\"Contemporary Residence with Heated Pool & Pine Garden in Boyana, Sofia\",\"subtitle\":\"Architectural estate with 4 bedrooms, private wellness zone, double garage & Vitosha views\",\"description\":\"A private architectural villa nestled among mature pines in Boyana at the foot of Vitosha Mountain.\\n\\nOffering 420 m² of refined living space across two levels, double-height living lounge with fireplace, four master suites, private spa zone, heated outdoor pool, smart home automation, and 24/7 security.\"},\"de\":{\"title\":\"Moderne Design-Residenz mit beheiztem Pool & Kieferngarten in Boyana, Sofia\",\"subtitle\":\"Architektenvilla mit 4 Schlafzimmern, Wellnessbereich, Doppelgarage & Witoscha-Blick\",\"description\":\"Repräsentative Einfamilienresidenz in ruhiger Spitzenlage von Boyana, Sofia.\\n\\nGroßzügiger Wohnbereich mit Kamin, vier Schlafzimmer mit eigenen Bädern, privater SPA-Bereich, beheizter Außenpool, Smart-Home-Steuerung und Doppelgarage.\"},\"ru\":{\"title\":\"Современная резиденция с подогреваемым бассейном и сосновым двором в Бояне, София\",\"subtitle\":\"Архитектурный особняк с 4 спальнями, СПА-зоной, двойным гаражом и панорамой на Витошу\",\"description\":\"Уединённая дизайнерская резиденция в самой зелёной части квартала Бояна в Софии.\\n\\nДвухуровневая гостиная с камином, четыре просторные спальни со своими ванными, приватная СПА-зона, подогреваемый бассейн и система «умный дом».\"}}",
         "priceHistoryJson": null,
-        "viewsCount": 30,
-        "mandateType": "STANDARD",
-        "exclusiveUntil": null,
-        "agreedCommissionPct": 3,
-        "keyInOffice": false,
-        "brokerId": "cmxm9na6h009qj6c9838b4tnj",
-        "createdAt": "2026-12-13T19:58:06.286Z",
-        "updatedAt": "2026-12-13T19:58:43.134Z",
+        "viewsCount": 15,
+        "brokerId": "cmxsqc20t009qj61zj3mkbw8p",
+        "createdAt": "2026-12-18T08:31:53.160Z",
+        "updatedAt": "2026-12-18T08:31:53.160Z",
         "images": [
           {
-            "id": "cmxm9o2x900arj60c77ylebg4",
-            "propertyId": "cmxm9nahb00aqj6c9n43ckpyb",
+            "id": "cmxsqc2fw00arj61z2spdufyq",
+            "propertyId": "cmxsqc2fd00aqj61zl279wezp",
             "url": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1032,11 +1012,11 @@
             "isCover": true,
             "hasWatermark": false,
             "sortOrder": 0,
-            "createdAt": "2026-12-13T19:58:43.149Z"
+            "createdAt": "2026-12-18T08:31:53.180Z"
           },
           {
-            "id": "cmxm9o2x900asj60c2ebpltdx",
-            "propertyId": "cmxm9nahb00aqj6c9n43ckpyb",
+            "id": "cmxsqc2fw00asj61zaku1vw6r",
+            "propertyId": "cmxsqc2fd00aqj61zl279wezp",
             "url": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1044,11 +1024,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 1,
-            "createdAt": "2026-12-13T19:58:43.149Z"
+            "createdAt": "2026-12-18T08:31:53.180Z"
           },
           {
-            "id": "cmxm9o2x900atj60cmj7imoy5",
-            "propertyId": "cmxm9nahb00aqj6c9n43ckpyb",
+            "id": "cmxsqc2fw00atj61z4hc292cg",
+            "propertyId": "cmxsqc2fd00aqj61zl279wezp",
             "url": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1056,11 +1036,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 2,
-            "createdAt": "2026-12-13T19:58:43.149Z"
+            "createdAt": "2026-12-18T08:31:53.180Z"
           }
         ],
         "region": {
-          "id": "cmxm9n9a5001nj6c9jvn3r0be",
+          "id": "cmxsqc0v4001nj61z1ehw6wv8",
           "name": "София, област",
           "slug": "sofiya-oblast",
           "country": "България",
@@ -1069,26 +1049,26 @@
           "sortOrder": 1
         },
         "city": {
-          "id": "cmxm9n9ad001pj6c9sldlt8fq",
+          "id": "cmxsqc0vd001pj61zk7u5xeme",
           "name": "гр. София",
           "slug": "gr-sofiya",
-          "regionId": "cmxm9n9a5001nj6c9jvn3r0be",
+          "regionId": "cmxsqc0v4001nj61z1ehw6wv8",
           "sortOrder": 0
         },
         "district": {
-          "id": "cmxm9n9b4001xj6c91lrij737",
+          "id": "cmxsqc0wd001xj61zqv6irn64",
           "name": "Бояна",
           "slug": "boyana",
-          "cityId": "cmxm9n9ad001pj6c9sldlt8fq",
+          "cityId": "cmxsqc0vd001pj61zk7u5xeme",
           "sortOrder": 3
         },
         "broker": {
-          "id": "cmxm9na6h009qj6c9838b4tnj",
+          "id": "cmxsqc20t009qj61zj3mkbw8p",
           "slug": "elena-vladimirova",
           "name": "Елена Владимирова",
           "roleTitle": "Регионален Мениджър София & Ексклузивни Продажби",
           "department": "Регионални мениджъри",
-          "officeId": "cmxm9na5d009jj6c9jcf1axmd",
+          "officeId": "cmxsqc1z9009jj61zufcvdwl8",
           "phone": "+359 888 701 002",
           "viber": "+359888701002",
           "whatsapp": "359888701002",
@@ -1106,70 +1086,15 @@
           "faqJson": "[{\"question\":\"Какво включва пълното обслужване от Starline Real Estate?\",\"answer\":\"Обслужването ни включва прецизен пазарен анализ, договаряне на цена, пълна юридическа проверка на историята на собствеността за вещни тежести, изготвяне на предварителен договор и пълно съдействие до нотариално изповядване и въвод във владение.\"},{\"question\":\"Как се гарантира правната сигурност на документацията?\",\"answer\":\"Нашите юристи по вещно право проверяват веригата на собственост 10 години назад, строителните книжа, кадастралните схеми и удостоверението за липса на тежести преди подписване.\"},{\"question\":\"Възможен ли е дистанционен LIVE видео оглед на имота?\",\"answer\":\"Разбира се. Можете да заявите LIVE оглед директно през бутона на всяка обява и ще Ви покажем имота в реално време чрез Viber или WhatsApp.\"}]",
           "sortOrder": 2,
           "isActive": true,
-          "createdAt": "2026-12-13T19:58:05.897Z",
-          "updatedAt": "2026-12-13T19:58:42.725Z"
+          "createdAt": "2026-12-18T08:31:52.637Z",
+          "updatedAt": "2026-12-18T08:31:52.637Z"
         },
         "amenities": [
           {
-            "propertyId": "cmxm9nahb00aqj6c9n43ckpyb",
-            "amenityId": "cmxm9n97l0019j6c95y58fmb6",
+            "propertyId": "cmxsqc2fd00aqj61zl279wezp",
+            "amenityId": "cmxsqc0pz0018j61zvsj7jqi4",
             "amenity": {
-              "id": "cmxm9n97l0019j6c95y58fmb6",
-              "name": "Басейн",
-              "slug": "baseyn",
-              "category": "HOUSE",
-              "sortOrder": 10
-            }
-          },
-          {
-            "propertyId": "cmxm9nahb00aqj6c9n43ckpyb",
-            "amenityId": "cmxm9n97s001aj6c9xxs9qvlw",
-            "amenity": {
-              "id": "cmxm9n97s001aj6c9xxs9qvlw",
-              "name": "Озеленен двор",
-              "slug": "ozelenen-dvor",
-              "category": "HOUSE",
-              "sortOrder": 11
-            }
-          },
-          {
-            "propertyId": "cmxm9nahb00aqj6c9n43ckpyb",
-            "amenityId": "cmxm9n984001cj6c97anr4qc7",
-            "amenity": {
-              "id": "cmxm9n984001cj6c97anr4qc7",
-              "name": "Камина",
-              "slug": "kamina",
-              "category": "HOUSE",
-              "sortOrder": 13
-            }
-          },
-          {
-            "propertyId": "cmxm9nahb00aqj6c9n43ckpyb",
-            "amenityId": "cmxm9n98b001dj6c902acernw",
-            "amenity": {
-              "id": "cmxm9n98b001dj6c902acernw",
-              "name": "Двоен гараж",
-              "slug": "dvoen-garazh",
-              "category": "HOUSE",
-              "sortOrder": 14
-            }
-          },
-          {
-            "propertyId": "cmxm9nahb00aqj6c9n43ckpyb",
-            "amenityId": "cmxm9n99y001mj6c90e5o8zqk",
-            "amenity": {
-              "id": "cmxm9n99y001mj6c90e5o8zqk",
-              "name": "Смарт дом система",
-              "slug": "smart-dom-sistema",
-              "category": "GENERAL",
-              "sortOrder": 23
-            }
-          },
-          {
-            "propertyId": "cmxm9nahb00aqj6c9n43ckpyb",
-            "amenityId": "cmxm9n97f0018j6c9q3lzcnbu",
-            "amenity": {
-              "id": "cmxm9n97f0018j6c9q3lzcnbu",
+              "id": "cmxsqc0pz0018j61zvsj7jqi4",
               "name": "Видео наблюдение",
               "slug": "video-nablyudenie",
               "category": "APARTMENT",
@@ -1177,10 +1102,54 @@
             }
           },
           {
-            "propertyId": "cmxm9nahb00aqj6c9n43ckpyb",
-            "amenityId": "cmxm9n99e001jj6c995ohy4gl",
+            "propertyId": "cmxsqc2fd00aqj61zl279wezp",
+            "amenityId": "cmxsqc0r60019j61zspmna8v1",
             "amenity": {
-              "id": "cmxm9n99e001jj6c995ohy4gl",
+              "id": "cmxsqc0r60019j61zspmna8v1",
+              "name": "Басейн",
+              "slug": "baseyn",
+              "category": "HOUSE",
+              "sortOrder": 10
+            }
+          },
+          {
+            "propertyId": "cmxsqc2fd00aqj61zl279wezp",
+            "amenityId": "cmxsqc0sb001aj61zbtbtj22y",
+            "amenity": {
+              "id": "cmxsqc0sb001aj61zbtbtj22y",
+              "name": "Озеленен двор",
+              "slug": "ozelenen-dvor",
+              "category": "HOUSE",
+              "sortOrder": 11
+            }
+          },
+          {
+            "propertyId": "cmxsqc2fd00aqj61zl279wezp",
+            "amenityId": "cmxsqc0sq001cj61znjqbe4h4",
+            "amenity": {
+              "id": "cmxsqc0sq001cj61znjqbe4h4",
+              "name": "Камина",
+              "slug": "kamina",
+              "category": "HOUSE",
+              "sortOrder": 13
+            }
+          },
+          {
+            "propertyId": "cmxsqc2fd00aqj61zl279wezp",
+            "amenityId": "cmxsqc0sx001dj61zkiy9dwya",
+            "amenity": {
+              "id": "cmxsqc0sx001dj61zkiy9dwya",
+              "name": "Двоен гараж",
+              "slug": "dvoen-garazh",
+              "category": "HOUSE",
+              "sortOrder": 14
+            }
+          },
+          {
+            "propertyId": "cmxsqc2fd00aqj61zl279wezp",
+            "amenityId": "cmxsqc0ub001jj61z5ce9z1bq",
+            "amenity": {
+              "id": "cmxsqc0ub001jj61z5ce9z1bq",
               "name": "Акт 16",
               "slug": "akt-16",
               "category": "GENERAL",
@@ -1188,14 +1157,25 @@
             }
           },
           {
-            "propertyId": "cmxm9nahb00aqj6c9n43ckpyb",
-            "amenityId": "cmxm9n99l001kj6c9j4x8rl9a",
+            "propertyId": "cmxsqc2fd00aqj61zl279wezp",
+            "amenityId": "cmxsqc0ui001kj61zberb4amr",
             "amenity": {
-              "id": "cmxm9n99l001kj6c9j4x8rl9a",
+              "id": "cmxsqc0ui001kj61zberb4amr",
               "name": "Проверена собственост без тежести",
               "slug": "proverena-sobstvenost-bez-tezhesti",
               "category": "GENERAL",
               "sortOrder": 21
+            }
+          },
+          {
+            "propertyId": "cmxsqc2fd00aqj61zl279wezp",
+            "amenityId": "cmxsqc0ux001mj61z3ausvkoh",
+            "amenity": {
+              "id": "cmxsqc0ux001mj61z3ausvkoh",
+              "name": "Смарт дом система",
+              "slug": "smart-dom-sistema",
+              "category": "GENERAL",
+              "sortOrder": 23
             }
           }
         ],
@@ -1208,7 +1188,7 @@
         "investmentScore": 65
       },
       {
-        "id": "cmxm9nagj00alj6c9jq7g4blt",
+        "id": "cmxsqc2eb00alj61zjbqoz3qp",
         "refCode": "SL-10001",
         "slug": "sl-10001-panoramen-chetiristaen-penthaus-s-frontalna-morska-panorama-v-kv",
         "title": "Панорамен четиристаен пентхаус с фронтална морска панорама в кв. Бриз, Варна",
@@ -1242,9 +1222,9 @@
         "isTop": true,
         "isAbroad": false,
         "country": "България",
-        "regionId": "cmxm9n9dl002mj6c9z72zgsjd",
-        "cityId": "cmxm9n9ds002oj6c95iqvvaw9",
-        "districtId": "cmxm9n9dz002qj6c9c9cdcw27",
+        "regionId": "cmxsqc0zf002mj61zu0vx368w",
+        "cityId": "cmxsqc0zn002oj61zgug3azhg",
+        "districtId": "cmxsqc0zu002qj61zftoc3zqp",
         "addressText": "кв. Бриз, до Морската градина, Варна",
         "lat": 43.2185,
         "lng": 27.9542,
@@ -1260,18 +1240,14 @@
         "thumbHash": null,
         "translationsJson": "{\"en\":{\"title\":\"Panoramic Three-Bedroom Penthouse with Frontal Sea Views in Briz, Varna\",\"subtitle\":\"Double underground garage • 65 m² panoramic terrace • Bespoke designer interior • Act 16\",\"description\":\"Starline Real Estate exclusively presents a signature seafront penthouse in Briz, Varna.\\n\\nFeaturing floor-to-ceiling Reynaers glazing, a 72 m² sunlit living salon opening onto a 65 m² south-facing sea terrace, three en-suite bedrooms, underfloor heat-pump climate control, and a double underground garage included in the price. Verified clean ownership ready for immediate notary transfer.\"},\"de\":{\"title\":\"Panorama-Penthouse mit 3 Schlafzimmern und frontalem Meerblick in Briz, Warna\",\"subtitle\":\"Doppel-Tiefgarage • 65 m² Panoramaterrasse • Designer-Interieur • Akt 16\",\"description\":\"Starline Real Estate präsentiert exklusiv dieses außergewöhnliche Penthouse in Bestlage von Briz, Warna.\\n\\nRaumhohe Verglasung, großzügiger Wohn-Essbereich mit 65 m² Südterrasse über dem Schwarzen Meer, drei Schlafzimmer, Wärmepumpe mit Fußbodenheizung sowie Doppelgarage inklusive. Vollständig geprüfte lastenfreie Dokumente.\"},\"ru\":{\"title\":\"Панорамный четырёхкомнатный пентхаус с фронтальным видом на море в кв. Бриз, Варна\",\"subtitle\":\"Двойной подземный гараж • Панорамная терраса 65 м² • Дизайнерский интерьер с Актом 16\",\"description\":\"Starline Real Estate эксклюзивно представляет видовой пентхаус в престижной части квартала Бриз, Варна.\\n\\nПанорамное остекление, просторная гостиная с выходом на южную террасу 65 м² с прямым видом на море, три спальни, тёплые полы и двойной подземный гараж в цене. Безупречная юридическая чистота документов.\"}}",
         "priceHistoryJson": null,
-        "viewsCount": 41,
-        "mandateType": "STANDARD",
-        "exclusiveUntil": null,
-        "agreedCommissionPct": 3,
-        "keyInOffice": false,
-        "brokerId": "cmxm9na67009oj6c9e66h43re",
-        "createdAt": "2026-12-13T19:58:06.259Z",
-        "updatedAt": "2026-12-13T21:16:45.877Z",
+        "viewsCount": 15,
+        "brokerId": "cmxsqc20g009oj61ziu4a9ltk",
+        "createdAt": "2026-12-18T08:31:53.122Z",
+        "updatedAt": "2026-12-18T08:31:53.122Z",
         "images": [
           {
-            "id": "cmxm9o2wa00amj60cl4qoecn8",
-            "propertyId": "cmxm9nagj00alj6c9jq7g4blt",
+            "id": "cmxsqc2en00amj61zgeexxx9c",
+            "propertyId": "cmxsqc2eb00alj61zjbqoz3qp",
             "url": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1279,11 +1255,11 @@
             "isCover": true,
             "hasWatermark": false,
             "sortOrder": 0,
-            "createdAt": "2026-12-13T19:58:43.115Z"
+            "createdAt": "2026-12-18T08:31:53.135Z"
           },
           {
-            "id": "cmxm9o2wa00anj60cxksbmr28",
-            "propertyId": "cmxm9nagj00alj6c9jq7g4blt",
+            "id": "cmxsqc2en00anj61z77qrlv8c",
+            "propertyId": "cmxsqc2eb00alj61zjbqoz3qp",
             "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1291,11 +1267,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 1,
-            "createdAt": "2026-12-13T19:58:43.115Z"
+            "createdAt": "2026-12-18T08:31:53.135Z"
           },
           {
-            "id": "cmxm9o2wa00aoj60czux2owq6",
-            "propertyId": "cmxm9nagj00alj6c9jq7g4blt",
+            "id": "cmxsqc2en00aoj61z9utp10ud",
+            "propertyId": "cmxsqc2eb00alj61zjbqoz3qp",
             "url": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1303,11 +1279,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 2,
-            "createdAt": "2026-12-13T19:58:43.115Z"
+            "createdAt": "2026-12-18T08:31:53.135Z"
           }
         ],
         "region": {
-          "id": "cmxm9n9dl002mj6c9z72zgsjd",
+          "id": "cmxsqc0zf002mj61zu0vx368w",
           "name": "Варна, област",
           "slug": "varna-oblast",
           "country": "България",
@@ -1316,26 +1292,26 @@
           "sortOrder": 2
         },
         "city": {
-          "id": "cmxm9n9ds002oj6c95iqvvaw9",
+          "id": "cmxsqc0zn002oj61zgug3azhg",
           "name": "гр. Варна",
           "slug": "gr-varna",
-          "regionId": "cmxm9n9dl002mj6c9z72zgsjd",
+          "regionId": "cmxsqc0zf002mj61zu0vx368w",
           "sortOrder": 0
         },
         "district": {
-          "id": "cmxm9n9dz002qj6c9c9cdcw27",
+          "id": "cmxsqc0zu002qj61zftoc3zqp",
           "name": "Бриз",
           "slug": "briz",
-          "cityId": "cmxm9n9ds002oj6c95iqvvaw9",
+          "cityId": "cmxsqc0zn002oj61zgug3azhg",
           "sortOrder": 0
         },
         "broker": {
-          "id": "cmxm9na67009oj6c9e66h43re",
+          "id": "cmxsqc20g009oj61ziu4a9ltk",
           "slug": "aleksandar-nikolov",
           "name": "Александър Николов",
           "roleTitle": "Управляващ Партньор & Директор Луксозни Имоти",
           "department": "Управители на Starline Real Estate",
-          "officeId": "cmxm9na55009ij6c9vuu5r4am",
+          "officeId": "cmxsqc1z0009ij61zai1kjqfp",
           "phone": "+359 888 701 001",
           "viber": "+359888701001",
           "whatsapp": "359888701001",
@@ -1353,15 +1329,15 @@
           "faqJson": "[{\"question\":\"Какво включва пълното обслужване от Starline Real Estate?\",\"answer\":\"Обслужването ни включва прецизен пазарен анализ, договаряне на цена, пълна юридическа проверка на историята на собствеността за вещни тежести, изготвяне на предварителен договор и пълно съдействие до нотариално изповядване и въвод във владение.\"},{\"question\":\"Как се гарантира правната сигурност на документацията?\",\"answer\":\"Нашите юристи по вещно право проверяват веригата на собственост 10 години назад, строителните книжа, кадастралните схеми и удостоверението за липса на тежести преди подписване.\"},{\"question\":\"Възможен ли е дистанционен LIVE видео оглед на имота?\",\"answer\":\"Разбира се. Можете да заявите LIVE оглед директно през бутона на всяка обява и ще Ви покажем имота в реално време чрез Viber или WhatsApp.\"}]",
           "sortOrder": 1,
           "isActive": true,
-          "createdAt": "2026-12-13T19:58:05.888Z",
-          "updatedAt": "2026-12-13T19:58:42.716Z"
+          "createdAt": "2026-12-18T08:31:52.624Z",
+          "updatedAt": "2026-12-18T08:31:52.624Z"
         },
         "amenities": [
           {
-            "propertyId": "cmxm9nagj00alj6c9jq7g4blt",
-            "amenityId": "cmxm9n9500010j6c9dc3f8b2a",
+            "propertyId": "cmxsqc2eb00alj61zjbqoz3qp",
+            "amenityId": "cmxsqc0o20010j61z91fwcarr",
             "amenity": {
-              "id": "cmxm9n9500010j6c9dc3f8b2a",
+              "id": "cmxsqc0o20010j61z91fwcarr",
               "name": "Обзаведен",
               "slug": "obzaveden",
               "category": "APARTMENT",
@@ -1369,10 +1345,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nagj00alj6c9jq7g4blt",
-            "amenityId": "cmxm9n9560011j6c9wfg50dny",
+            "propertyId": "cmxsqc2eb00alj61zjbqoz3qp",
+            "amenityId": "cmxsqc0ob0011j61zygd1lak3",
             "amenity": {
-              "id": "cmxm9n9560011j6c9wfg50dny",
+              "id": "cmxsqc0ob0011j61zygd1lak3",
               "name": "Асансьор",
               "slug": "asansyor",
               "category": "APARTMENT",
@@ -1380,10 +1356,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nagj00alj6c9jq7g4blt",
-            "amenityId": "cmxm9n95c0012j6c9kkh16juy",
+            "propertyId": "cmxsqc2eb00alj61zjbqoz3qp",
+            "amenityId": "cmxsqc0ok0012j61zde6q3i1y",
             "amenity": {
-              "id": "cmxm9n95c0012j6c9kkh16juy",
+              "id": "cmxsqc0ok0012j61zde6q3i1y",
               "name": "Гараж",
               "slug": "garazh",
               "category": "APARTMENT",
@@ -1391,10 +1367,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nagj00alj6c9jq7g4blt",
-            "amenityId": "cmxm9n95x0015j6c9qrtkr3r2",
+            "propertyId": "cmxsqc2eb00alj61zjbqoz3qp",
+            "amenityId": "cmxsqc0pa0015j61zjrmrdgb5",
             "amenity": {
-              "id": "cmxm9n95x0015j6c9qrtkr3r2",
+              "id": "cmxsqc0pa0015j61zjrmrdgb5",
               "name": "Морска панорама",
               "slug": "morska-panorama",
               "category": "APARTMENT",
@@ -1402,10 +1378,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nagj00alj6c9jq7g4blt",
-            "amenityId": "cmxm9n9640016j6c9ma6sf3jx",
+            "propertyId": "cmxsqc2eb00alj61zjbqoz3qp",
+            "amenityId": "cmxsqc0pi0016j61z6qir0wt3",
             "amenity": {
-              "id": "cmxm9n9640016j6c9ma6sf3jx",
+              "id": "cmxsqc0pi0016j61z6qir0wt3",
               "name": "Контролиран достъп",
               "slug": "kontroliran-dostap",
               "category": "APARTMENT",
@@ -1413,10 +1389,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nagj00alj6c9jq7g4blt",
-            "amenityId": "cmxm9n9780017j6c9uci3oe2q",
+            "propertyId": "cmxsqc2eb00alj61zjbqoz3qp",
+            "amenityId": "cmxsqc0pr0017j61zscba30s8",
             "amenity": {
-              "id": "cmxm9n9780017j6c9uci3oe2q",
+              "id": "cmxsqc0pr0017j61zscba30s8",
               "name": "Южно изложение",
               "slug": "yuzhno-izlozhenie",
               "category": "APARTMENT",
@@ -1424,10 +1400,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nagj00alj6c9jq7g4blt",
-            "amenityId": "cmxm9n98b001dj6c902acernw",
+            "propertyId": "cmxsqc2eb00alj61zjbqoz3qp",
+            "amenityId": "cmxsqc0sx001dj61zkiy9dwya",
             "amenity": {
-              "id": "cmxm9n98b001dj6c902acernw",
+              "id": "cmxsqc0sx001dj61zkiy9dwya",
               "name": "Двоен гараж",
               "slug": "dvoen-garazh",
               "category": "HOUSE",
@@ -1435,10 +1411,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nagj00alj6c9jq7g4blt",
-            "amenityId": "cmxm9n99e001jj6c995ohy4gl",
+            "propertyId": "cmxsqc2eb00alj61zjbqoz3qp",
+            "amenityId": "cmxsqc0ub001jj61z5ce9z1bq",
             "amenity": {
-              "id": "cmxm9n99e001jj6c995ohy4gl",
+              "id": "cmxsqc0ub001jj61z5ce9z1bq",
               "name": "Акт 16",
               "slug": "akt-16",
               "category": "GENERAL",
@@ -1446,10 +1422,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nagj00alj6c9jq7g4blt",
-            "amenityId": "cmxm9n99l001kj6c9j4x8rl9a",
+            "propertyId": "cmxsqc2eb00alj61zjbqoz3qp",
+            "amenityId": "cmxsqc0ui001kj61zberb4amr",
             "amenity": {
-              "id": "cmxm9n99l001kj6c9j4x8rl9a",
+              "id": "cmxsqc0ui001kj61zberb4amr",
               "name": "Проверена собственост без тежести",
               "slug": "proverena-sobstvenost-bez-tezhesti",
               "category": "GENERAL",
@@ -1466,7 +1442,7 @@
         "investmentScore": 73
       },
       {
-        "id": "cmxm9naoy00c4j6c91thd0v5f",
+        "id": "cmxsqc2re00c4j61zz9zu7r3i",
         "refCode": "SL-10012",
         "slug": "sl-10012-butikov-morski-apartament-s-terasa-nad-dvoretsa-v-balchik",
         "title": "Бутиков морски апартамент с тераса над Двореца в Балчик",
@@ -1500,9 +1476,9 @@
         "isTop": false,
         "isAbroad": false,
         "country": "България",
-        "regionId": "cmxm9n9mi0053j6c9xxwikw6o",
-        "cityId": "cmxm9n9mp0055j6c918z6xvgo",
-        "districtId": "cmxm9n9my0057j6c9r90tcdbb",
+        "regionId": "cmxsqc1bc0053j61zryv99pnp",
+        "cityId": "cmxsqc1bk0055j61zjy90muj9",
+        "districtId": "cmxsqc1bs0057j61z2ssg5rtf",
         "addressText": "Двореца, Ботаническа градина, Балчик",
         "lat": 43.4048,
         "lng": 28.1468,
@@ -1518,18 +1494,14 @@
         "thumbHash": null,
         "translationsJson": "{\"en\":{\"title\":\"Boutique Coastal Garden Apartment Above the Royal Palace in Balchik\",\"subtitle\":\"Unobstructed yacht marina panorama • Heated complex pool • Act 16\",\"description\":\"Refined seaside residence overlooking Balchik's Botanical Gardens and Yacht Marina.\\n\\nFeaturing a private sun terrace, Mediterranean architecture, swimming pool within the gated complex, and Act 16 certificate.\"},\"de\":{\"title\":\"Boutique-Gartenwohnung mit Yachthafenblick oberhalb des Schlosses in Baltschik\",\"subtitle\":\"Unverbaubarer Blick auf den Yachthafen • Pool in der Anlage • Akt 16\",\"description\":\"Stilvolle Küstenwohnung oberhalb des Botanischen Gartens und Schlosses von Baltschik.\\n\\nSonnenterrasse mit Meerblick, gepflegte Anlage mit Pool und abgeschlossener Akt-16-Dokumentation.\"},\"ru\":{\"title\":\"Клубные морские апартаменты с террасой над Ботаническим садом и Дворцом в Балчике\",\"subtitle\":\"Открытая панорама на яхтенную пристань • Бассейн в комплексе • Акт 16\",\"description\":\"Уютные видовые апартаменты над Дворцом и Ботаническим садом в Балчике с видом на яхтенную марину.\\n\\nЗакрытая ухоженная территория с бассейном, полная меблировка и Акт 16.\"}}",
         "priceHistoryJson": null,
-        "viewsCount": 30,
-        "mandateType": "STANDARD",
-        "exclusiveUntil": null,
-        "agreedCommissionPct": 3,
-        "keyInOffice": false,
-        "brokerId": "cmxm9na6q009sj6c99nwxfvsp",
-        "createdAt": "2026-12-13T19:58:06.562Z",
-        "updatedAt": "2026-12-13T19:58:43.503Z",
+        "viewsCount": 15,
+        "brokerId": "cmxsqc215009sj61z1qb2h8ug",
+        "createdAt": "2026-12-18T08:31:53.594Z",
+        "updatedAt": "2026-12-18T08:31:53.594Z",
         "images": [
           {
-            "id": "cmxm9o37k00c5j60crra7un6o",
-            "propertyId": "cmxm9naoy00c4j6c91thd0v5f",
+            "id": "cmxsqc2rr00c5j61z5kzg570d",
+            "propertyId": "cmxsqc2re00c4j61zz9zu7r3i",
             "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1537,11 +1509,11 @@
             "isCover": true,
             "hasWatermark": false,
             "sortOrder": 0,
-            "createdAt": "2026-12-13T19:58:43.520Z"
+            "createdAt": "2026-12-18T08:31:53.607Z"
           },
           {
-            "id": "cmxm9o37k00c6j60c183lazn6",
-            "propertyId": "cmxm9naoy00c4j6c91thd0v5f",
+            "id": "cmxsqc2rr00c6j61zcw2w3kzs",
+            "propertyId": "cmxsqc2re00c4j61zz9zu7r3i",
             "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1549,11 +1521,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 1,
-            "createdAt": "2026-12-13T19:58:43.520Z"
+            "createdAt": "2026-12-18T08:31:53.607Z"
           },
           {
-            "id": "cmxm9o37k00c7j60ccor5t8bu",
-            "propertyId": "cmxm9naoy00c4j6c91thd0v5f",
+            "id": "cmxsqc2rr00c7j61z2h2vzdp8",
+            "propertyId": "cmxsqc2re00c4j61zz9zu7r3i",
             "url": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1561,11 +1533,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 2,
-            "createdAt": "2026-12-13T19:58:43.520Z"
+            "createdAt": "2026-12-18T08:31:53.607Z"
           }
         ],
         "region": {
-          "id": "cmxm9n9mi0053j6c9xxwikw6o",
+          "id": "cmxsqc1bc0053j61zryv99pnp",
           "name": "Добрич, област",
           "slug": "dobrich-oblast",
           "country": "България",
@@ -1574,26 +1546,26 @@
           "sortOrder": 5
         },
         "city": {
-          "id": "cmxm9n9mp0055j6c918z6xvgo",
+          "id": "cmxsqc1bk0055j61zjy90muj9",
           "name": "гр. Балчик",
           "slug": "gr-balchik",
-          "regionId": "cmxm9n9mi0053j6c9xxwikw6o",
+          "regionId": "cmxsqc1bc0053j61zryv99pnp",
           "sortOrder": 0
         },
         "district": {
-          "id": "cmxm9n9my0057j6c9r90tcdbb",
+          "id": "cmxsqc1bs0057j61z2ssg5rtf",
           "name": "Двореца",
           "slug": "dvoretsa",
-          "cityId": "cmxm9n9mp0055j6c918z6xvgo",
+          "cityId": "cmxsqc1bk0055j61zjy90muj9",
           "sortOrder": 0
         },
         "broker": {
-          "id": "cmxm9na6q009sj6c99nwxfvsp",
+          "id": "cmxsqc215009sj61z1qb2h8ug",
           "slug": "kaloyan-dimitrov",
           "name": "Калоян Димитров",
           "roleTitle": "Топ Брокер — Ново Строителство и Инвестиции",
           "department": "Топ брокери",
-          "officeId": "cmxm9na55009ij6c9vuu5r4am",
+          "officeId": "cmxsqc1z0009ij61zai1kjqfp",
           "phone": "+359 888 701 003",
           "viber": "+359888701003",
           "whatsapp": "359888701003",
@@ -1611,15 +1583,15 @@
           "faqJson": "[{\"question\":\"Какво включва пълното обслужване от Starline Real Estate?\",\"answer\":\"Обслужването ни включва прецизен пазарен анализ, договаряне на цена, пълна юридическа проверка на историята на собствеността за вещни тежести, изготвяне на предварителен договор и пълно съдействие до нотариално изповядване и въвод във владение.\"},{\"question\":\"Как се гарантира правната сигурност на документацията?\",\"answer\":\"Нашите юристи по вещно право проверяват веригата на собственост 10 години назад, строителните книжа, кадастралните схеми и удостоверението за липса на тежести преди подписване.\"},{\"question\":\"Възможен ли е дистанционен LIVE видео оглед на имота?\",\"answer\":\"Разбира се. Можете да заявите LIVE оглед директно през бутона на всяка обява и ще Ви покажем имота в реално време чрез Viber или WhatsApp.\"}]",
           "sortOrder": 3,
           "isActive": true,
-          "createdAt": "2026-12-13T19:58:05.906Z",
-          "updatedAt": "2026-12-13T19:58:42.732Z"
+          "createdAt": "2026-12-18T08:31:52.649Z",
+          "updatedAt": "2026-12-18T08:31:52.649Z"
         },
         "amenities": [
           {
-            "propertyId": "cmxm9naoy00c4j6c91thd0v5f",
-            "amenityId": "cmxm9n9500010j6c9dc3f8b2a",
+            "propertyId": "cmxsqc2re00c4j61zz9zu7r3i",
+            "amenityId": "cmxsqc0o20010j61z91fwcarr",
             "amenity": {
-              "id": "cmxm9n9500010j6c9dc3f8b2a",
+              "id": "cmxsqc0o20010j61z91fwcarr",
               "name": "Обзаведен",
               "slug": "obzaveden",
               "category": "APARTMENT",
@@ -1627,21 +1599,10 @@
             }
           },
           {
-            "propertyId": "cmxm9naoy00c4j6c91thd0v5f",
-            "amenityId": "cmxm9n97l0019j6c95y58fmb6",
+            "propertyId": "cmxsqc2re00c4j61zz9zu7r3i",
+            "amenityId": "cmxsqc0pa0015j61zjrmrdgb5",
             "amenity": {
-              "id": "cmxm9n97l0019j6c95y58fmb6",
-              "name": "Басейн",
-              "slug": "baseyn",
-              "category": "HOUSE",
-              "sortOrder": 10
-            }
-          },
-          {
-            "propertyId": "cmxm9naoy00c4j6c91thd0v5f",
-            "amenityId": "cmxm9n95x0015j6c9qrtkr3r2",
-            "amenity": {
-              "id": "cmxm9n95x0015j6c9qrtkr3r2",
+              "id": "cmxsqc0pa0015j61zjrmrdgb5",
               "name": "Морска панорама",
               "slug": "morska-panorama",
               "category": "APARTMENT",
@@ -1649,10 +1610,10 @@
             }
           },
           {
-            "propertyId": "cmxm9naoy00c4j6c91thd0v5f",
-            "amenityId": "cmxm9n9780017j6c9uci3oe2q",
+            "propertyId": "cmxsqc2re00c4j61zz9zu7r3i",
+            "amenityId": "cmxsqc0pr0017j61zscba30s8",
             "amenity": {
-              "id": "cmxm9n9780017j6c9uci3oe2q",
+              "id": "cmxsqc0pr0017j61zscba30s8",
               "name": "Южно изложение",
               "slug": "yuzhno-izlozhenie",
               "category": "APARTMENT",
@@ -1660,10 +1621,21 @@
             }
           },
           {
-            "propertyId": "cmxm9naoy00c4j6c91thd0v5f",
-            "amenityId": "cmxm9n99e001jj6c995ohy4gl",
+            "propertyId": "cmxsqc2re00c4j61zz9zu7r3i",
+            "amenityId": "cmxsqc0r60019j61zspmna8v1",
             "amenity": {
-              "id": "cmxm9n99e001jj6c995ohy4gl",
+              "id": "cmxsqc0r60019j61zspmna8v1",
+              "name": "Басейн",
+              "slug": "baseyn",
+              "category": "HOUSE",
+              "sortOrder": 10
+            }
+          },
+          {
+            "propertyId": "cmxsqc2re00c4j61zz9zu7r3i",
+            "amenityId": "cmxsqc0ub001jj61z5ce9z1bq",
+            "amenity": {
+              "id": "cmxsqc0ub001jj61z5ce9z1bq",
               "name": "Акт 16",
               "slug": "akt-16",
               "category": "GENERAL",
@@ -1671,10 +1643,10 @@
             }
           },
           {
-            "propertyId": "cmxm9naoy00c4j6c91thd0v5f",
-            "amenityId": "cmxm9n99s001lj6c98ra0n4l0",
+            "propertyId": "cmxsqc2re00c4j61zz9zu7r3i",
+            "amenityId": "cmxsqc0uq001lj61zguyp0749",
             "amenity": {
-              "id": "cmxm9n99s001lj6c98ra0n4l0",
+              "id": "cmxsqc0uq001lj61zguyp0749",
               "name": "Висок наемен потенциал",
               "slug": "visok-naemen-potentsial",
               "category": "GENERAL",
@@ -1691,7 +1663,7 @@
         "investmentScore": 94
       },
       {
-        "id": "cmxm9nan200buj6c9sucew8du",
+        "id": "cmxsqc2nb00buj61zghtxfxbo",
         "refCode": "SL-10010",
         "slug": "sl-10010-morski-mezonet-na-parva-liniya-plazh-v-kasandra-halkidiki-gartsi",
         "title": "Морски мезонет на първа линия плаж в Касандра, Халкидики (Гърция)",
@@ -1725,9 +1697,9 @@
         "isTop": false,
         "isAbroad": true,
         "country": "Гърция",
-        "regionId": "cmxm9na2d008uj6c9fp85pecs",
-        "cityId": "cmxm9na2l008wj6c97ga9oate",
-        "districtId": "cmxm9na360092j6c9f9ek61g2",
+        "regionId": "cmxsqc1tu008uj61zws6hfzcc",
+        "cityId": "cmxsqc1u3008wj61zv79bud4k",
+        "districtId": "cmxsqc1ut0092j61zartth1vr",
         "addressText": "Сани, Касандра, Халкидики, Гърция",
         "lat": 40.0955,
         "lng": 23.3092,
@@ -1743,18 +1715,14 @@
         "thumbHash": null,
         "translationsJson": "{\"en\":{\"title\":\"First-Line Beachfront Maisonette in Kassandra, Halkidiki (Greece)\",\"subtitle\":\"Direct crystal beach access • Private garden • Turnkey high-yield holiday asset\",\"description\":\"Rare beachfront two-level residence with direct step-out access to turquoise Aegean waters in Kassandra, Halkidiki.\\n\\nPrivate landscaped lawn, shaded dining pergola, two bedrooms, private parking, and high summer rental income potential.\"},\"de\":{\"title\":\"Strand-Maisonette in erster Meereslinie auf Kassandra, Chalkidiki (Griechenland)\",\"subtitle\":\"Direkter Strandzugang • Eigener Garten • Sofort vermietbares Feriendomizil\",\"description\":\"Seltene zweistöckige Strandimmobilie direkt am kristallklaren Meer auf der Halbinsel Kassandra, Chalkidiki.\\n\\nPrivater Gartenanteil, überdachte Terrasse, zwei Schlafzimmer und attraktive Ferienvermietungsrendite.\"},\"ru\":{\"title\":\"Морской мезонет на первой линии пляжа в Кассандре, Халкидики (Греция)\",\"subtitle\":\"Прямой выход на песчаный пляж • Частный сад • Готовый доходный актив\",\"description\":\"Двухуровневый мезонет на самой первой линии кристально чистого пляжа полуострова Кассандра, Халкидики.\\n\\nСобственный зелёный дворик, панорамная веранда, две спальни и высокий сезонный доход от аренды.\"}}",
         "priceHistoryJson": null,
-        "viewsCount": 30,
-        "mandateType": "STANDARD",
-        "exclusiveUntil": null,
-        "agreedCommissionPct": 3,
-        "keyInOffice": false,
-        "brokerId": "cmxm9na7m009yj6c90gqp5zbg",
-        "createdAt": "2026-12-13T19:58:06.494Z",
-        "updatedAt": "2026-12-13T19:58:43.428Z",
+        "viewsCount": 15,
+        "brokerId": "cmxsqc220009yj61zyf0ae1yn",
+        "createdAt": "2026-12-18T08:31:53.446Z",
+        "updatedAt": "2026-12-18T08:31:53.446Z",
         "images": [
           {
-            "id": "cmxm9o35h00bvj60cd1yp5jby",
-            "propertyId": "cmxm9nan200buj6c9sucew8du",
+            "id": "cmxsqc2p600bvj61zawqjp1cz",
+            "propertyId": "cmxsqc2nb00buj61zghtxfxbo",
             "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1762,11 +1730,11 @@
             "isCover": true,
             "hasWatermark": false,
             "sortOrder": 0,
-            "createdAt": "2026-12-13T19:58:43.445Z"
+            "createdAt": "2026-12-18T08:31:53.514Z"
           },
           {
-            "id": "cmxm9o35h00bwj60c3z0g12c8",
-            "propertyId": "cmxm9nan200buj6c9sucew8du",
+            "id": "cmxsqc2p600bwj61ztobbje3o",
+            "propertyId": "cmxsqc2nb00buj61zghtxfxbo",
             "url": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1774,11 +1742,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 1,
-            "createdAt": "2026-12-13T19:58:43.445Z"
+            "createdAt": "2026-12-18T08:31:53.514Z"
           },
           {
-            "id": "cmxm9o35h00bxj60cx8kgtkx2",
-            "propertyId": "cmxm9nan200buj6c9sucew8du",
+            "id": "cmxsqc2p600bxj61zx7v5xmvb",
+            "propertyId": "cmxsqc2nb00buj61zghtxfxbo",
             "url": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1786,11 +1754,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 2,
-            "createdAt": "2026-12-13T19:58:43.445Z"
+            "createdAt": "2026-12-18T08:31:53.514Z"
           }
         ],
         "region": {
-          "id": "cmxm9na2d008uj6c9fp85pecs",
+          "id": "cmxsqc1tu008uj61zws6hfzcc",
           "name": "Гърция — Халкидики & Солун",
           "slug": "gartsiya-halkidiki-solun",
           "country": "Гърция",
@@ -1799,26 +1767,26 @@
           "sortOrder": 51
         },
         "city": {
-          "id": "cmxm9na2l008wj6c97ga9oate",
+          "id": "cmxsqc1u3008wj61zv79bud4k",
           "name": "Касандра, Халкидики",
           "slug": "kasandra-halkidiki",
-          "regionId": "cmxm9na2d008uj6c9fp85pecs",
+          "regionId": "cmxsqc1tu008uj61zws6hfzcc",
           "sortOrder": 0
         },
         "district": {
-          "id": "cmxm9na360092j6c9f9ek61g2",
+          "id": "cmxsqc1ut0092j61zartth1vr",
           "name": "Сани",
           "slug": "sani",
-          "cityId": "cmxm9na2l008wj6c97ga9oate",
+          "cityId": "cmxsqc1u3008wj61zv79bud4k",
           "sortOrder": 2
         },
         "broker": {
-          "id": "cmxm9na7m009yj6c90gqp5zbg",
+          "id": "cmxsqc220009yj61zyf0ae1yn",
           "slug": "desislava-marinova",
           "name": "Десислава Маринова",
           "roleTitle": "Директор Международни Пазари (Испания, Гърция, Дубай)",
           "department": "Международни пазари",
-          "officeId": "cmxm9na5d009jj6c9jcf1axmd",
+          "officeId": "cmxsqc1z9009jj61zufcvdwl8",
           "phone": "+359 888 701 006",
           "viber": "+359888701006",
           "whatsapp": "359888701006",
@@ -1836,15 +1804,15 @@
           "faqJson": "[{\"question\":\"Какво включва пълното обслужване от Starline Real Estate?\",\"answer\":\"Обслужването ни включва прецизен пазарен анализ, договаряне на цена, пълна юридическа проверка на историята на собствеността за вещни тежести, изготвяне на предварителен договор и пълно съдействие до нотариално изповядване и въвод във владение.\"},{\"question\":\"Как се гарантира правната сигурност на документацията?\",\"answer\":\"Нашите юристи по вещно право проверяват веригата на собственост 10 години назад, строителните книжа, кадастралните схеми и удостоверението за липса на тежести преди подписване.\"},{\"question\":\"Възможен ли е дистанционен LIVE видео оглед на имота?\",\"answer\":\"Разбира се. Можете да заявите LIVE оглед директно през бутона на всяка обява и ще Ви покажем имота в реално време чрез Viber или WhatsApp.\"}]",
           "sortOrder": 6,
           "isActive": true,
-          "createdAt": "2026-12-13T19:58:05.938Z",
-          "updatedAt": "2026-12-13T19:58:42.755Z"
+          "createdAt": "2026-12-18T08:31:52.680Z",
+          "updatedAt": "2026-12-18T08:31:52.680Z"
         },
         "amenities": [
           {
-            "propertyId": "cmxm9nan200buj6c9sucew8du",
-            "amenityId": "cmxm9n9500010j6c9dc3f8b2a",
+            "propertyId": "cmxsqc2nb00buj61zghtxfxbo",
+            "amenityId": "cmxsqc0o20010j61z91fwcarr",
             "amenity": {
-              "id": "cmxm9n9500010j6c9dc3f8b2a",
+              "id": "cmxsqc0o20010j61z91fwcarr",
               "name": "Обзаведен",
               "slug": "obzaveden",
               "category": "APARTMENT",
@@ -1852,32 +1820,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nan200buj6c9sucew8du",
-            "amenityId": "cmxm9n97s001aj6c9xxs9qvlw",
+            "propertyId": "cmxsqc2nb00buj61zghtxfxbo",
+            "amenityId": "cmxsqc0ot0013j61zgqfm551y",
             "amenity": {
-              "id": "cmxm9n97s001aj6c9xxs9qvlw",
-              "name": "Озеленен двор",
-              "slug": "ozelenen-dvor",
-              "category": "HOUSE",
-              "sortOrder": 11
-            }
-          },
-          {
-            "propertyId": "cmxm9nan200buj6c9sucew8du",
-            "amenityId": "cmxm9n95x0015j6c9qrtkr3r2",
-            "amenity": {
-              "id": "cmxm9n95x0015j6c9qrtkr3r2",
-              "name": "Морска панорама",
-              "slug": "morska-panorama",
-              "category": "APARTMENT",
-              "sortOrder": 6
-            }
-          },
-          {
-            "propertyId": "cmxm9nan200buj6c9sucew8du",
-            "amenityId": "cmxm9n95j0013j6c9de8ujdu7",
-            "amenity": {
-              "id": "cmxm9n95j0013j6c9de8ujdu7",
+              "id": "cmxsqc0ot0013j61zgqfm551y",
               "name": "Паркомясто",
               "slug": "parkomyasto",
               "category": "APARTMENT",
@@ -1885,10 +1831,32 @@
             }
           },
           {
-            "propertyId": "cmxm9nan200buj6c9sucew8du",
-            "amenityId": "cmxm9n99s001lj6c98ra0n4l0",
+            "propertyId": "cmxsqc2nb00buj61zghtxfxbo",
+            "amenityId": "cmxsqc0pa0015j61zjrmrdgb5",
             "amenity": {
-              "id": "cmxm9n99s001lj6c98ra0n4l0",
+              "id": "cmxsqc0pa0015j61zjrmrdgb5",
+              "name": "Морска панорама",
+              "slug": "morska-panorama",
+              "category": "APARTMENT",
+              "sortOrder": 6
+            }
+          },
+          {
+            "propertyId": "cmxsqc2nb00buj61zghtxfxbo",
+            "amenityId": "cmxsqc0sb001aj61zbtbtj22y",
+            "amenity": {
+              "id": "cmxsqc0sb001aj61zbtbtj22y",
+              "name": "Озеленен двор",
+              "slug": "ozelenen-dvor",
+              "category": "HOUSE",
+              "sortOrder": 11
+            }
+          },
+          {
+            "propertyId": "cmxsqc2nb00buj61zghtxfxbo",
+            "amenityId": "cmxsqc0uq001lj61zguyp0749",
+            "amenity": {
+              "id": "cmxsqc0uq001lj61zguyp0749",
               "name": "Висок наемен потенциал",
               "slug": "visok-naemen-potentsial",
               "category": "GENERAL",
@@ -1905,7 +1873,7 @@
         "investmentScore": 70
       },
       {
-        "id": "cmxm9nalk00bkj6c9iufb430x",
+        "id": "cmxsqc2ld00bkj61zem5zyt86",
         "refCode": "SL-10008",
         "slug": "sl-10008-predstavitelen-ofis-klas-a-pod-naem-na-bul-vitosha-i-kv-lozenets",
         "title": "Представителен офис клас А ПОД НАЕМ на бул. Витоша и кв. Лозенец, София",
@@ -1939,9 +1907,9 @@
         "isTop": false,
         "isAbroad": false,
         "country": "България",
-        "regionId": "cmxm9n9a5001nj6c9jvn3r0be",
-        "cityId": "cmxm9n9ad001pj6c9sldlt8fq",
-        "districtId": "cmxm9n9ak001rj6c9jc56c8e6",
+        "regionId": "cmxsqc0v4001nj61z1ehw6wv8",
+        "cityId": "cmxsqc0vd001pj61zk7u5xeme",
+        "districtId": "cmxsqc0vm001rj61zpxjeo311",
         "addressText": "бул. Витоша & кв. Лозенец, София",
         "lat": 42.6812,
         "lng": 23.3195,
@@ -1957,18 +1925,14 @@
         "thumbHash": null,
         "translationsJson": "{\"en\":{\"title\":\"Executive Class-A Office Space FOR RENT on Vitosha Blvd. & Lozenets, Sofia\",\"subtitle\":\"Open-space + 4 glass executive suites, server room & 3 underground parking spaces\",\"description\":\"Representative Class-A commercial office in a prestigious business building at the junction of Vitosha Blvd. and Lozenets.\\n\\nRaised flooring, dedicated server room, fiber-optic redundancy, kitchenette, 24/7 reception security, and 3 underground parking bays.\"},\"de\":{\"title\":\"Repräsentatives Klasse-A-Büro ZUR MIETE am Witoscha-Blvd. & Lozenets, Sofia\",\"subtitle\":\"Open-Space + 4 Glaskabinen, Serverraum & 3 Tiefgaragenplätze\",\"description\":\"Erstklassige Bürofläche in einem modernen Geschäftshaus zwischen Witoscha-Boulevard und Lozenets.\\n\\nDoppelboden, klimatisierter Serverraum, Sicherheitsrezeption rund um die Uhr und 3 Tiefgaragenstellplätze.\"},\"ru\":{\"title\":\"Представительский офис класса А В АРЕНДУ на бул. Витоша и Лозенец, София\",\"subtitle\":\"Open-space + 4 стеклянных кабинета, серверная и 3 подземных паркоместа\",\"description\":\"Престижный офис класса А в современном бизнес-центре на границе бул. Витоша и квартала Лозенец.\\n\\nФальшпол, выделенная серверная комната, круглосуточная рецепция и три места в подземном паркинге.\"}}",
         "priceHistoryJson": null,
-        "viewsCount": 30,
-        "mandateType": "STANDARD",
-        "exclusiveUntil": null,
-        "agreedCommissionPct": 3,
-        "keyInOffice": false,
-        "brokerId": "cmxm9na6h009qj6c9838b4tnj",
-        "createdAt": "2026-12-13T19:58:06.440Z",
-        "updatedAt": "2026-12-13T19:58:43.353Z",
+        "viewsCount": 15,
+        "brokerId": "cmxsqc20t009qj61zj3mkbw8p",
+        "createdAt": "2026-12-18T08:31:53.377Z",
+        "updatedAt": "2026-12-18T08:31:53.377Z",
         "images": [
           {
-            "id": "cmxm9o33d00blj60cmh36ywlz",
-            "propertyId": "cmxm9nalk00bkj6c9iufb430x",
+            "id": "cmxsqc2lr00blj61z057c5zzd",
+            "propertyId": "cmxsqc2ld00bkj61zem5zyt86",
             "url": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1976,11 +1940,11 @@
             "isCover": true,
             "hasWatermark": false,
             "sortOrder": 0,
-            "createdAt": "2026-12-13T19:58:43.370Z"
+            "createdAt": "2026-12-18T08:31:53.391Z"
           },
           {
-            "id": "cmxm9o33d00bmj60cw09uqpk5",
-            "propertyId": "cmxm9nalk00bkj6c9iufb430x",
+            "id": "cmxsqc2lr00bmj61zd460lhsp",
+            "propertyId": "cmxsqc2ld00bkj61zem5zyt86",
             "url": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -1988,11 +1952,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 1,
-            "createdAt": "2026-12-13T19:58:43.370Z"
+            "createdAt": "2026-12-18T08:31:53.391Z"
           },
           {
-            "id": "cmxm9o33d00bnj60ch3oyvy4b",
-            "propertyId": "cmxm9nalk00bkj6c9iufb430x",
+            "id": "cmxsqc2lr00bnj61znatlkgtj",
+            "propertyId": "cmxsqc2ld00bkj61zem5zyt86",
             "url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -2000,11 +1964,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 2,
-            "createdAt": "2026-12-13T19:58:43.370Z"
+            "createdAt": "2026-12-18T08:31:53.391Z"
           }
         ],
         "region": {
-          "id": "cmxm9n9a5001nj6c9jvn3r0be",
+          "id": "cmxsqc0v4001nj61z1ehw6wv8",
           "name": "София, област",
           "slug": "sofiya-oblast",
           "country": "България",
@@ -2013,26 +1977,26 @@
           "sortOrder": 1
         },
         "city": {
-          "id": "cmxm9n9ad001pj6c9sldlt8fq",
+          "id": "cmxsqc0vd001pj61zk7u5xeme",
           "name": "гр. София",
           "slug": "gr-sofiya",
-          "regionId": "cmxm9n9a5001nj6c9jvn3r0be",
+          "regionId": "cmxsqc0v4001nj61z1ehw6wv8",
           "sortOrder": 0
         },
         "district": {
-          "id": "cmxm9n9ak001rj6c9jc56c8e6",
+          "id": "cmxsqc0vm001rj61zpxjeo311",
           "name": "Лозенец",
           "slug": "lozenets",
-          "cityId": "cmxm9n9ad001pj6c9sldlt8fq",
+          "cityId": "cmxsqc0vd001pj61zk7u5xeme",
           "sortOrder": 0
         },
         "broker": {
-          "id": "cmxm9na6h009qj6c9838b4tnj",
+          "id": "cmxsqc20t009qj61zj3mkbw8p",
           "slug": "elena-vladimirova",
           "name": "Елена Владимирова",
           "roleTitle": "Регионален Мениджър София & Ексклузивни Продажби",
           "department": "Регионални мениджъри",
-          "officeId": "cmxm9na5d009jj6c9jcf1axmd",
+          "officeId": "cmxsqc1z9009jj61zufcvdwl8",
           "phone": "+359 888 701 002",
           "viber": "+359888701002",
           "whatsapp": "359888701002",
@@ -2050,15 +2014,15 @@
           "faqJson": "[{\"question\":\"Какво включва пълното обслужване от Starline Real Estate?\",\"answer\":\"Обслужването ни включва прецизен пазарен анализ, договаряне на цена, пълна юридическа проверка на историята на собствеността за вещни тежести, изготвяне на предварителен договор и пълно съдействие до нотариално изповядване и въвод във владение.\"},{\"question\":\"Как се гарантира правната сигурност на документацията?\",\"answer\":\"Нашите юристи по вещно право проверяват веригата на собственост 10 години назад, строителните книжа, кадастралните схеми и удостоверението за липса на тежести преди подписване.\"},{\"question\":\"Възможен ли е дистанционен LIVE видео оглед на имота?\",\"answer\":\"Разбира се. Можете да заявите LIVE оглед директно през бутона на всяка обява и ще Ви покажем имота в реално време чрез Viber или WhatsApp.\"}]",
           "sortOrder": 2,
           "isActive": true,
-          "createdAt": "2026-12-13T19:58:05.897Z",
-          "updatedAt": "2026-12-13T19:58:42.725Z"
+          "createdAt": "2026-12-18T08:31:52.637Z",
+          "updatedAt": "2026-12-18T08:31:52.637Z"
         },
         "amenities": [
           {
-            "propertyId": "cmxm9nalk00bkj6c9iufb430x",
-            "amenityId": "cmxm9n9560011j6c9wfg50dny",
+            "propertyId": "cmxsqc2ld00bkj61zem5zyt86",
+            "amenityId": "cmxsqc0ob0011j61zygd1lak3",
             "amenity": {
-              "id": "cmxm9n9560011j6c9wfg50dny",
+              "id": "cmxsqc0ob0011j61zygd1lak3",
               "name": "Асансьор",
               "slug": "asansyor",
               "category": "APARTMENT",
@@ -2066,10 +2030,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nalk00bkj6c9iufb430x",
-            "amenityId": "cmxm9n95j0013j6c9de8ujdu7",
+            "propertyId": "cmxsqc2ld00bkj61zem5zyt86",
+            "amenityId": "cmxsqc0ot0013j61zgqfm551y",
             "amenity": {
-              "id": "cmxm9n95j0013j6c9de8ujdu7",
+              "id": "cmxsqc0ot0013j61zgqfm551y",
               "name": "Паркомясто",
               "slug": "parkomyasto",
               "category": "APARTMENT",
@@ -2077,10 +2041,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nalk00bkj6c9iufb430x",
-            "amenityId": "cmxm9n9640016j6c9ma6sf3jx",
+            "propertyId": "cmxsqc2ld00bkj61zem5zyt86",
+            "amenityId": "cmxsqc0pi0016j61z6qir0wt3",
             "amenity": {
-              "id": "cmxm9n9640016j6c9ma6sf3jx",
+              "id": "cmxsqc0pi0016j61z6qir0wt3",
               "name": "Контролиран достъп",
               "slug": "kontroliran-dostap",
               "category": "APARTMENT",
@@ -2088,10 +2052,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nalk00bkj6c9iufb430x",
-            "amenityId": "cmxm9n97f0018j6c9q3lzcnbu",
+            "propertyId": "cmxsqc2ld00bkj61zem5zyt86",
+            "amenityId": "cmxsqc0pz0018j61zvsj7jqi4",
             "amenity": {
-              "id": "cmxm9n97f0018j6c9q3lzcnbu",
+              "id": "cmxsqc0pz0018j61zvsj7jqi4",
               "name": "Видео наблюдение",
               "slug": "video-nablyudenie",
               "category": "APARTMENT",
@@ -2099,10 +2063,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nalk00bkj6c9iufb430x",
-            "amenityId": "cmxm9n99e001jj6c995ohy4gl",
+            "propertyId": "cmxsqc2ld00bkj61zem5zyt86",
+            "amenityId": "cmxsqc0ub001jj61z5ce9z1bq",
             "amenity": {
-              "id": "cmxm9n99e001jj6c995ohy4gl",
+              "id": "cmxsqc0ub001jj61z5ce9z1bq",
               "name": "Акт 16",
               "slug": "akt-16",
               "category": "GENERAL",
@@ -2119,7 +2083,7 @@
         "investmentScore": 55
       },
       {
-        "id": "cmxm9nakv00bfj6c9xab54qi4",
+        "id": "cmxsqc2kd00bfj61zpdyhaw6b",
         "refCode": "SL-10007",
         "slug": "sl-10007-ureguliran-panoramen-partsel-upi-s-morska-gledka-v-m-t-trakata-v",
         "title": "Урегулиран панорамен парцел (УПИ) с морска гледка в м-т Траката, Варна",
@@ -2153,9 +2117,9 @@
         "isTop": false,
         "isAbroad": false,
         "country": "България",
-        "regionId": "cmxm9n9dl002mj6c9z72zgsjd",
-        "cityId": "cmxm9n9ds002oj6c95iqvvaw9",
-        "districtId": "cmxm9n9f20032j6c9cszxcvs9",
+        "regionId": "cmxsqc0zf002mj61zu0vx368w",
+        "cityId": "cmxsqc0zn002oj61zgug3azhg",
+        "districtId": "cmxsqc1130032j61zjvyj70wr",
         "addressText": "м-т Траката, панорамна улица, Варна",
         "lat": 43.2262,
         "lng": 27.9825,
@@ -2171,18 +2135,14 @@
         "thumbHash": null,
         "translationsJson": "{\"en\":{\"title\":\"Regulated Panoramic Building Plot with Sea View in Trakata, Varna\",\"subtitle\":\"Electricity & water at boundary • Asphalt access • Zoned residential density 0.8\",\"description\":\"Prime south-sloping regulated building plot (UPI) in Upper Trakata, Varna, offering unobstructed Black Sea views from ground level.\\n\\nAsphalt road frontage, electricity and water at the border, and approved residential zoning ideal for one or two luxury villas.\"},\"de\":{\"title\":\"Erschlossenes Panorama-Baugrundstück mit Meerblick in Trakata, Warna\",\"subtitle\":\"Strom & Wasser an der Grenze • Asphaltzufahrt • Wohnbebauung Dichte 0,8\",\"description\":\"Sonniges Baugrundstück mit unverbaubarem Meerblick in einer ruhigen Villenstraße von Trakata, Warna.\\n\\nDirekte Asphaltzufahrt, Versorgungsleitungen an der Grundstücksgrenze und gültiger Bebauungsplan.\"},\"ru\":{\"title\":\"Урегулированный панорамный участок (УПИ) с видом на море в Траката, Варна\",\"subtitle\":\"Электричество и вода на границе • Асфальтовый подъезд • ПУП под жилую застройку\",\"description\":\"Видовой земельный участок правильной формы с морской панорамой в престижной зоне Траката, Варна.\\n\\nАсфальтированный доступ, коммуникации на границе и утверждённые параметры застройки под резиденцию.\"}}",
         "priceHistoryJson": null,
-        "viewsCount": 30,
-        "mandateType": "STANDARD",
-        "exclusiveUntil": null,
-        "agreedCommissionPct": 3,
-        "keyInOffice": false,
-        "brokerId": "cmxm9na67009oj6c9e66h43re",
-        "createdAt": "2026-12-13T19:58:06.415Z",
-        "updatedAt": "2026-12-13T20:50:46.453Z",
+        "viewsCount": 15,
+        "brokerId": "cmxsqc20g009oj61ziu4a9ltk",
+        "createdAt": "2026-12-18T08:31:53.341Z",
+        "updatedAt": "2026-12-18T08:31:53.341Z",
         "images": [
           {
-            "id": "cmxm9o32b00bgj60cubg9zw0t",
-            "propertyId": "cmxm9nakv00bfj6c9xab54qi4",
+            "id": "cmxsqc2kt00bgj61zhsih2qoy",
+            "propertyId": "cmxsqc2kd00bfj61zpdyhaw6b",
             "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -2190,11 +2150,11 @@
             "isCover": true,
             "hasWatermark": false,
             "sortOrder": 0,
-            "createdAt": "2026-12-13T19:58:43.331Z"
+            "createdAt": "2026-12-18T08:31:53.357Z"
           },
           {
-            "id": "cmxm9o32b00bhj60cs1ibptpx",
-            "propertyId": "cmxm9nakv00bfj6c9xab54qi4",
+            "id": "cmxsqc2kt00bhj61zvbuqgil9",
+            "propertyId": "cmxsqc2kd00bfj61zpdyhaw6b",
             "url": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -2202,11 +2162,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 1,
-            "createdAt": "2026-12-13T19:58:43.331Z"
+            "createdAt": "2026-12-18T08:31:53.357Z"
           },
           {
-            "id": "cmxm9o32b00bij60cc9f1y9jl",
-            "propertyId": "cmxm9nakv00bfj6c9xab54qi4",
+            "id": "cmxsqc2kt00bij61zwc5v7swi",
+            "propertyId": "cmxsqc2kd00bfj61zpdyhaw6b",
             "url": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -2214,11 +2174,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 2,
-            "createdAt": "2026-12-13T19:58:43.331Z"
+            "createdAt": "2026-12-18T08:31:53.357Z"
           }
         ],
         "region": {
-          "id": "cmxm9n9dl002mj6c9z72zgsjd",
+          "id": "cmxsqc0zf002mj61zu0vx368w",
           "name": "Варна, област",
           "slug": "varna-oblast",
           "country": "България",
@@ -2227,26 +2187,26 @@
           "sortOrder": 2
         },
         "city": {
-          "id": "cmxm9n9ds002oj6c95iqvvaw9",
+          "id": "cmxsqc0zn002oj61zgug3azhg",
           "name": "гр. Варна",
           "slug": "gr-varna",
-          "regionId": "cmxm9n9dl002mj6c9z72zgsjd",
+          "regionId": "cmxsqc0zf002mj61zu0vx368w",
           "sortOrder": 0
         },
         "district": {
-          "id": "cmxm9n9f20032j6c9cszxcvs9",
+          "id": "cmxsqc1130032j61zjvyj70wr",
           "name": "Траката",
           "slug": "trakata",
-          "cityId": "cmxm9n9ds002oj6c95iqvvaw9",
+          "cityId": "cmxsqc0zn002oj61zgug3azhg",
           "sortOrder": 6
         },
         "broker": {
-          "id": "cmxm9na67009oj6c9e66h43re",
+          "id": "cmxsqc20g009oj61ziu4a9ltk",
           "slug": "aleksandar-nikolov",
           "name": "Александър Николов",
           "roleTitle": "Управляващ Партньор & Директор Луксозни Имоти",
           "department": "Управители на Starline Real Estate",
-          "officeId": "cmxm9na55009ij6c9vuu5r4am",
+          "officeId": "cmxsqc1z0009ij61zai1kjqfp",
           "phone": "+359 888 701 001",
           "viber": "+359888701001",
           "whatsapp": "359888701001",
@@ -2264,59 +2224,15 @@
           "faqJson": "[{\"question\":\"Какво включва пълното обслужване от Starline Real Estate?\",\"answer\":\"Обслужването ни включва прецизен пазарен анализ, договаряне на цена, пълна юридическа проверка на историята на собствеността за вещни тежести, изготвяне на предварителен договор и пълно съдействие до нотариално изповядване и въвод във владение.\"},{\"question\":\"Как се гарантира правната сигурност на документацията?\",\"answer\":\"Нашите юристи по вещно право проверяват веригата на собственост 10 години назад, строителните книжа, кадастралните схеми и удостоверението за липса на тежести преди подписване.\"},{\"question\":\"Възможен ли е дистанционен LIVE видео оглед на имота?\",\"answer\":\"Разбира се. Можете да заявите LIVE оглед директно през бутона на всяка обява и ще Ви покажем имота в реално време чрез Viber или WhatsApp.\"}]",
           "sortOrder": 1,
           "isActive": true,
-          "createdAt": "2026-12-13T19:58:05.888Z",
-          "updatedAt": "2026-12-13T19:58:42.716Z"
+          "createdAt": "2026-12-18T08:31:52.624Z",
+          "updatedAt": "2026-12-18T08:31:52.624Z"
         },
         "amenities": [
           {
-            "propertyId": "cmxm9nakv00bfj6c9xab54qi4",
-            "amenityId": "cmxm9n98h001ej6c94yv9hjcb",
+            "propertyId": "cmxsqc2kd00bfj61zpdyhaw6b",
+            "amenityId": "cmxsqc0pa0015j61zjrmrdgb5",
             "amenity": {
-              "id": "cmxm9n98h001ej6c94yv9hjcb",
-              "name": "В регулация (УПИ)",
-              "slug": "v-regulatsiya-upi",
-              "category": "PLOT",
-              "sortOrder": 15
-            }
-          },
-          {
-            "propertyId": "cmxm9nakv00bfj6c9xab54qi4",
-            "amenityId": "cmxm9n98o001fj6c9wp54q005",
-            "amenity": {
-              "id": "cmxm9n98o001fj6c9wp54q005",
-              "name": "Ток",
-              "slug": "tok",
-              "category": "PLOT",
-              "sortOrder": 16
-            }
-          },
-          {
-            "propertyId": "cmxm9nakv00bfj6c9xab54qi4",
-            "amenityId": "cmxm9n98u001gj6c9mnd8zp1r",
-            "amenity": {
-              "id": "cmxm9n98u001gj6c9mnd8zp1r",
-              "name": "Вода",
-              "slug": "voda",
-              "category": "PLOT",
-              "sortOrder": 17
-            }
-          },
-          {
-            "propertyId": "cmxm9nakv00bfj6c9xab54qi4",
-            "amenityId": "cmxm9n997001ij6c94xisgxw4",
-            "amenity": {
-              "id": "cmxm9n997001ij6c94xisgxw4",
-              "name": "Асфалтов път",
-              "slug": "asfaltov-pat",
-              "category": "PLOT",
-              "sortOrder": 19
-            }
-          },
-          {
-            "propertyId": "cmxm9nakv00bfj6c9xab54qi4",
-            "amenityId": "cmxm9n95x0015j6c9qrtkr3r2",
-            "amenity": {
-              "id": "cmxm9n95x0015j6c9qrtkr3r2",
+              "id": "cmxsqc0pa0015j61zjrmrdgb5",
               "name": "Морска панорама",
               "slug": "morska-panorama",
               "category": "APARTMENT",
@@ -2324,10 +2240,54 @@
             }
           },
           {
-            "propertyId": "cmxm9nakv00bfj6c9xab54qi4",
-            "amenityId": "cmxm9n99l001kj6c9j4x8rl9a",
+            "propertyId": "cmxsqc2kd00bfj61zpdyhaw6b",
+            "amenityId": "cmxsqc0t9001ej61zai8wn3i4",
             "amenity": {
-              "id": "cmxm9n99l001kj6c9j4x8rl9a",
+              "id": "cmxsqc0t9001ej61zai8wn3i4",
+              "name": "В регулация (УПИ)",
+              "slug": "v-regulatsiya-upi",
+              "category": "PLOT",
+              "sortOrder": 15
+            }
+          },
+          {
+            "propertyId": "cmxsqc2kd00bfj61zpdyhaw6b",
+            "amenityId": "cmxsqc0th001fj61zxkmzyn3u",
+            "amenity": {
+              "id": "cmxsqc0th001fj61zxkmzyn3u",
+              "name": "Ток",
+              "slug": "tok",
+              "category": "PLOT",
+              "sortOrder": 16
+            }
+          },
+          {
+            "propertyId": "cmxsqc2kd00bfj61zpdyhaw6b",
+            "amenityId": "cmxsqc0tp001gj61zeponm467",
+            "amenity": {
+              "id": "cmxsqc0tp001gj61zeponm467",
+              "name": "Вода",
+              "slug": "voda",
+              "category": "PLOT",
+              "sortOrder": 17
+            }
+          },
+          {
+            "propertyId": "cmxsqc2kd00bfj61zpdyhaw6b",
+            "amenityId": "cmxsqc0u5001ij61zy11wkmrs",
+            "amenity": {
+              "id": "cmxsqc0u5001ij61zy11wkmrs",
+              "name": "Асфалтов път",
+              "slug": "asfaltov-pat",
+              "category": "PLOT",
+              "sortOrder": 19
+            }
+          },
+          {
+            "propertyId": "cmxsqc2kd00bfj61zpdyhaw6b",
+            "amenityId": "cmxsqc0ui001kj61zberb4amr",
+            "amenity": {
+              "id": "cmxsqc0ui001kj61zberb4amr",
               "name": "Проверена собственост без тежести",
               "slug": "proverena-sobstvenost-bez-tezhesti",
               "category": "GENERAL",
@@ -2344,7 +2304,7 @@
         "investmentScore": 46
       },
       {
-        "id": "cmxm9nak600baj6c9z4dx1c8c",
+        "id": "cmxsqc2jb00baj61zizo8tqw6",
         "refCode": "SL-10006",
         "slug": "sl-10006-samostoyatelna-semeyna-kashta-s-panorama-kam-plovdiv-i-rodopite",
         "title": "Самостоятелна семейна къща с панорама към Пловдив и Родопите в с. Марково",
@@ -2378,9 +2338,9 @@
         "isTop": false,
         "isAbroad": false,
         "country": "България",
-        "regionId": "cmxm9n9gs003jj6c928u4hq1a",
-        "cityId": "cmxm9n9iy0045j6c96h4iijva",
-        "districtId": "cmxm9n9jb0049j6c9z7tnrk7n",
+        "regionId": "cmxsqc136003jj61z9y2e8k9o",
+        "cityId": "cmxsqc17i0045j61zkj1pmop8",
+        "districtId": "cmxsqc17z0049j61zsfy1v93m",
         "addressText": "с. Марково, Родопска яка, обл. Пловдив",
         "lat": 42.0675,
         "lng": 24.7068,
@@ -2396,18 +2356,14 @@
         "thumbHash": null,
         "translationsJson": "{\"en\":{\"title\":\"Detached Family Villa with Panorama over Plovdiv & Rhodope Mountains in Markovo\",\"subtitle\":\"Private 680 m² plot • Covered BBQ veranda • 3 bedrooms & Act 16\",\"description\":\"Completed modern single-family house in Markovo offering clean mountain air and sweeping views over Plovdiv.\\n\\nPrivate landscaped 680 m² plot, bright living room with direct veranda access, three bedrooms, three bathrooms, and Act 16 completion certificate.\"},\"de\":{\"title\":\"Einfamilienhaus mit Panoramablick auf Plowdiw & die Rhodopen in Markovo\",\"subtitle\":\"Eigenes 680 m² Grundstück • Veranda mit BBQ • 3 Schlafzimmer & Akt 16\",\"description\":\"Bezugsfertiges modernes Einfamilienhaus mit herrlichem Panoramablick in Markovo bei Plowdiw.\\n\\n680 m² angelegter Garten, helle Wohnräume, überdachte BBQ-Veranda, drei Schlafzimmer und Akt 16.\"},\"ru\":{\"title\":\"Частный дом с панорамой на Пловдив и Родопы в с. Марково\",\"subtitle\":\"Собственный участок 680 м² • Веранда с барбекю • 3 спальни и Акт 16\",\"description\":\"Современный полностью готовый дом с Актом 16 и живописной панорамой на Пловдив в с. Марково.\\n\\nБлагоустроенный двор 680 м², просторная гостиная с выходом на веранду и три светлые спальни.\"}}",
         "priceHistoryJson": null,
-        "viewsCount": 30,
-        "mandateType": "STANDARD",
-        "exclusiveUntil": null,
-        "agreedCommissionPct": 3,
-        "keyInOffice": false,
-        "brokerId": "cmxm9na7c009wj6c97vb2uk94",
-        "createdAt": "2026-12-13T19:58:06.390Z",
-        "updatedAt": "2026-12-13T19:58:43.278Z",
+        "viewsCount": 15,
+        "brokerId": "cmxsqc21r009wj61zb889u5st",
+        "createdAt": "2026-12-18T08:31:53.302Z",
+        "updatedAt": "2026-12-18T08:31:53.302Z",
         "images": [
           {
-            "id": "cmxm9o31900bbj60cispspr9o",
-            "propertyId": "cmxm9nak600baj6c9z4dx1c8c",
+            "id": "cmxsqc2jp00bbj61z1t8tzaqn",
+            "propertyId": "cmxsqc2jb00baj61zizo8tqw6",
             "url": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -2415,11 +2371,11 @@
             "isCover": true,
             "hasWatermark": false,
             "sortOrder": 0,
-            "createdAt": "2026-12-13T19:58:43.294Z"
+            "createdAt": "2026-12-18T08:31:53.318Z"
           },
           {
-            "id": "cmxm9o31900bcj60ccb8klfp9",
-            "propertyId": "cmxm9nak600baj6c9z4dx1c8c",
+            "id": "cmxsqc2jp00bcj61zvz7fi32k",
+            "propertyId": "cmxsqc2jb00baj61zizo8tqw6",
             "url": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -2427,11 +2383,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 1,
-            "createdAt": "2026-12-13T19:58:43.294Z"
+            "createdAt": "2026-12-18T08:31:53.318Z"
           },
           {
-            "id": "cmxm9o31900bdj60cow5jruvn",
-            "propertyId": "cmxm9nak600baj6c9z4dx1c8c",
+            "id": "cmxsqc2jp00bdj61zq4puq3od",
+            "propertyId": "cmxsqc2jb00baj61zizo8tqw6",
             "url": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -2439,11 +2395,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 2,
-            "createdAt": "2026-12-13T19:58:43.294Z"
+            "createdAt": "2026-12-18T08:31:53.318Z"
           }
         ],
         "region": {
-          "id": "cmxm9n9gs003jj6c928u4hq1a",
+          "id": "cmxsqc136003jj61z9y2e8k9o",
           "name": "Пловдив, област",
           "slug": "plovdiv-oblast",
           "country": "България",
@@ -2452,26 +2408,26 @@
           "sortOrder": 3
         },
         "city": {
-          "id": "cmxm9n9iy0045j6c96h4iijva",
+          "id": "cmxsqc17i0045j61zkj1pmop8",
           "name": "с. Марково",
           "slug": "s-markovo",
-          "regionId": "cmxm9n9gs003jj6c928u4hq1a",
+          "regionId": "cmxsqc136003jj61z9y2e8k9o",
           "sortOrder": 1
         },
         "district": {
-          "id": "cmxm9n9jb0049j6c9z7tnrk7n",
+          "id": "cmxsqc17z0049j61zsfy1v93m",
           "name": "Панорамен път",
           "slug": "panoramen-pat",
-          "cityId": "cmxm9n9iy0045j6c96h4iijva",
+          "cityId": "cmxsqc17i0045j61zkj1pmop8",
           "sortOrder": 1
         },
         "broker": {
-          "id": "cmxm9na7c009wj6c97vb2uk94",
+          "id": "cmxsqc21r009wj61zb889u5st",
           "slug": "martin-georgiev",
           "name": "Мартин Георгиев",
           "roleTitle": "Ръководител Офис Пловдив & Бизнес Имоти",
           "department": "Консултанти недвижими имоти Пловдив",
-          "officeId": "cmxm9na5k009kj6c94jfhzd5m",
+          "officeId": "cmxsqc1zk009kj61z2z588lps",
           "phone": "+359 888 701 005",
           "viber": "+359888701005",
           "whatsapp": "359888701005",
@@ -2489,37 +2445,15 @@
           "faqJson": "[{\"question\":\"Какво включва пълното обслужване от Starline Real Estate?\",\"answer\":\"Обслужването ни включва прецизен пазарен анализ, договаряне на цена, пълна юридическа проверка на историята на собствеността за вещни тежести, изготвяне на предварителен договор и пълно съдействие до нотариално изповядване и въвод във владение.\"},{\"question\":\"Как се гарантира правната сигурност на документацията?\",\"answer\":\"Нашите юристи по вещно право проверяват веригата на собственост 10 години назад, строителните книжа, кадастралните схеми и удостоверението за липса на тежести преди подписване.\"},{\"question\":\"Възможен ли е дистанционен LIVE видео оглед на имота?\",\"answer\":\"Разбира се. Можете да заявите LIVE оглед директно през бутона на всяка обява и ще Ви покажем имота в реално време чрез Viber или WhatsApp.\"}]",
           "sortOrder": 5,
           "isActive": true,
-          "createdAt": "2026-12-13T19:58:05.928Z",
-          "updatedAt": "2026-12-13T19:58:42.748Z"
+          "createdAt": "2026-12-18T08:31:52.670Z",
+          "updatedAt": "2026-12-18T08:31:52.670Z"
         },
         "amenities": [
           {
-            "propertyId": "cmxm9nak600baj6c9z4dx1c8c",
-            "amenityId": "cmxm9n97s001aj6c9xxs9qvlw",
+            "propertyId": "cmxsqc2jb00baj61zizo8tqw6",
+            "amenityId": "cmxsqc0ot0013j61zgqfm551y",
             "amenity": {
-              "id": "cmxm9n97s001aj6c9xxs9qvlw",
-              "name": "Озеленен двор",
-              "slug": "ozelenen-dvor",
-              "category": "HOUSE",
-              "sortOrder": 11
-            }
-          },
-          {
-            "propertyId": "cmxm9nak600baj6c9z4dx1c8c",
-            "amenityId": "cmxm9n97y001bj6c9ime95zuy",
-            "amenity": {
-              "id": "cmxm9n97y001bj6c9ime95zuy",
-              "name": "Барбекю зона",
-              "slug": "barbekyu-zona",
-              "category": "HOUSE",
-              "sortOrder": 12
-            }
-          },
-          {
-            "propertyId": "cmxm9nak600baj6c9z4dx1c8c",
-            "amenityId": "cmxm9n95j0013j6c9de8ujdu7",
-            "amenity": {
-              "id": "cmxm9n95j0013j6c9de8ujdu7",
+              "id": "cmxsqc0ot0013j61zgqfm551y",
               "name": "Паркомясто",
               "slug": "parkomyasto",
               "category": "APARTMENT",
@@ -2527,10 +2461,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nak600baj6c9z4dx1c8c",
-            "amenityId": "cmxm9n9780017j6c9uci3oe2q",
+            "propertyId": "cmxsqc2jb00baj61zizo8tqw6",
+            "amenityId": "cmxsqc0pr0017j61zscba30s8",
             "amenity": {
-              "id": "cmxm9n9780017j6c9uci3oe2q",
+              "id": "cmxsqc0pr0017j61zscba30s8",
               "name": "Южно изложение",
               "slug": "yuzhno-izlozhenie",
               "category": "APARTMENT",
@@ -2538,10 +2472,32 @@
             }
           },
           {
-            "propertyId": "cmxm9nak600baj6c9z4dx1c8c",
-            "amenityId": "cmxm9n99e001jj6c995ohy4gl",
+            "propertyId": "cmxsqc2jb00baj61zizo8tqw6",
+            "amenityId": "cmxsqc0sb001aj61zbtbtj22y",
             "amenity": {
-              "id": "cmxm9n99e001jj6c995ohy4gl",
+              "id": "cmxsqc0sb001aj61zbtbtj22y",
+              "name": "Озеленен двор",
+              "slug": "ozelenen-dvor",
+              "category": "HOUSE",
+              "sortOrder": 11
+            }
+          },
+          {
+            "propertyId": "cmxsqc2jb00baj61zizo8tqw6",
+            "amenityId": "cmxsqc0si001bj61zqhn2k1ij",
+            "amenity": {
+              "id": "cmxsqc0si001bj61zqhn2k1ij",
+              "name": "Барбекю зона",
+              "slug": "barbekyu-zona",
+              "category": "HOUSE",
+              "sortOrder": 12
+            }
+          },
+          {
+            "propertyId": "cmxsqc2jb00baj61zizo8tqw6",
+            "amenityId": "cmxsqc0ub001jj61z5ce9z1bq",
+            "amenity": {
+              "id": "cmxsqc0ub001jj61z5ce9z1bq",
               "name": "Акт 16",
               "slug": "akt-16",
               "category": "GENERAL",
@@ -2549,10 +2505,10 @@
             }
           },
           {
-            "propertyId": "cmxm9nak600baj6c9z4dx1c8c",
-            "amenityId": "cmxm9n99l001kj6c9j4x8rl9a",
+            "propertyId": "cmxsqc2jb00baj61zizo8tqw6",
+            "amenityId": "cmxsqc0ui001kj61zberb4amr",
             "amenity": {
-              "id": "cmxm9n99l001kj6c9j4x8rl9a",
+              "id": "cmxsqc0ui001kj61zberb4amr",
               "name": "Проверена собственост без тежести",
               "slug": "proverena-sobstvenost-bez-tezhesti",
               "category": "GENERAL",
@@ -2569,7 +2525,7 @@
         "investmentScore": 65
       },
       {
-        "id": "cmxm9najh00b5j6c98aby6gzc",
+        "id": "cmxsqc2id00b5j61zdxmuyo1s",
         "refCode": "SL-10005",
         "slug": "sl-10005-dizaynerski-tristaen-apartament-pod-naem-na-parva-liniya-do-mors",
         "title": "Дизайнерски тристаен апартамент ПОД НАЕМ на първа линия до Морската градина, Лазур",
@@ -2603,9 +2559,9 @@
         "isTop": false,
         "isAbroad": false,
         "country": "България",
-        "regionId": "cmxm9n9ji004aj6c9ng6fgtqv",
-        "cityId": "cmxm9n9jp004cj6c9uzo5hij1",
-        "districtId": "cmxm9n9jw004ej6c9uyd83vfb",
+        "regionId": "cmxsqc186004aj61zbv1j19ih",
+        "cityId": "cmxsqc18d004cj61zs9g37ao7",
+        "districtId": "cmxsqc18k004ej61zdyjducnl",
         "addressText": "кв. Лазур, Морска градина, Бургас",
         "lat": 42.5048,
         "lng": 27.4812,
@@ -2621,18 +2577,14 @@
         "thumbHash": null,
         "translationsJson": "{\"en\":{\"title\":\"Designer Two-Bedroom Seafront Apartment FOR RENT by Sea Garden, Lazur, Burgas\",\"subtitle\":\"First tenants • Underground garage included in rent • Direct park & sea views\",\"description\":\"Brand-new designer furnished residence on the frontline of Burgas Sea Garden in Lazur.\\n\\nEquipped with high-efficiency HVAC systems, Bosch appliances, spacious panoramic terrace, and a private underground garage included in the monthly lease.\"},\"de\":{\"title\":\"Designer-3-Zimmer-Wohnung ZUR MIETE in 1. Linie am Meeresgarten, Lazur, Burgas\",\"subtitle\":\"Erstbezug • Tiefgarage im Mietpreis inklusive • Park- & Meerblick\",\"description\":\"Erstbezug in absoluter Spitzenlage direkt am Meeresgarten im Viertel Lazur, Burgas.\\n\\nHochwertige Designer-Ausstattung, großzügige Terrasse und privater Tiefgaragenstellplatz inklusive.\"},\"ru\":{\"title\":\"Дизайнерская трёхкомнатная квартира В АРЕНДУ на первой линии у Морского сада, Лазур\",\"subtitle\":\"Первые арендаторы • Подземный гараж включён в цену • Вид на парк и море\",\"description\":\"Абсолютно новая дизайнерская квартира на первой линии Морского сада в квартале Лазур, Бургас.\\n\\nПолная комплектация техникой премиум-класса, панорамная терраса и подземный гараж в стоимости аренды.\"}}",
         "priceHistoryJson": null,
-        "viewsCount": 30,
-        "mandateType": "STANDARD",
-        "exclusiveUntil": null,
-        "agreedCommissionPct": 3,
-        "keyInOffice": false,
-        "brokerId": "cmxm9na6z009uj6c9vurybdai",
-        "createdAt": "2026-12-13T19:58:06.364Z",
-        "updatedAt": "2026-12-13T19:58:43.243Z",
+        "viewsCount": 15,
+        "brokerId": "cmxsqc21g009uj61z16ss9qt5",
+        "createdAt": "2026-12-18T08:31:53.269Z",
+        "updatedAt": "2026-12-18T08:31:53.269Z",
         "images": [
           {
-            "id": "cmxm9o30a00b6j60cabmyn2p4",
-            "propertyId": "cmxm9najh00b5j6c98aby6gzc",
+            "id": "cmxsqc2ip00b6j61zfucmih2v",
+            "propertyId": "cmxsqc2id00b5j61zdxmuyo1s",
             "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -2640,11 +2592,11 @@
             "isCover": true,
             "hasWatermark": false,
             "sortOrder": 0,
-            "createdAt": "2026-12-13T19:58:43.259Z"
+            "createdAt": "2026-12-18T08:31:53.281Z"
           },
           {
-            "id": "cmxm9o30a00b7j60c6tqjaq6u",
-            "propertyId": "cmxm9najh00b5j6c98aby6gzc",
+            "id": "cmxsqc2ip00b7j61zkefp07gu",
+            "propertyId": "cmxsqc2id00b5j61zdxmuyo1s",
             "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -2652,11 +2604,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 1,
-            "createdAt": "2026-12-13T19:58:43.259Z"
+            "createdAt": "2026-12-18T08:31:53.281Z"
           },
           {
-            "id": "cmxm9o30a00b8j60cjp6xuu5e",
-            "propertyId": "cmxm9najh00b5j6c98aby6gzc",
+            "id": "cmxsqc2ip00b8j61zutgi7nx2",
+            "propertyId": "cmxsqc2id00b5j61zdxmuyo1s",
             "url": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=85",
             "thumbUrl": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=85",
             "thumbHash": null,
@@ -2664,11 +2616,11 @@
             "isCover": false,
             "hasWatermark": false,
             "sortOrder": 2,
-            "createdAt": "2026-12-13T19:58:43.259Z"
+            "createdAt": "2026-12-18T08:31:53.281Z"
           }
         ],
         "region": {
-          "id": "cmxm9n9ji004aj6c9ng6fgtqv",
+          "id": "cmxsqc186004aj61zbv1j19ih",
           "name": "Бургас, област",
           "slug": "burgas-oblast",
           "country": "България",
@@ -2677,26 +2629,26 @@
           "sortOrder": 4
         },
         "city": {
-          "id": "cmxm9n9jp004cj6c9uzo5hij1",
+          "id": "cmxsqc18d004cj61zs9g37ao7",
           "name": "гр. Бургас",
           "slug": "gr-burgas",
-          "regionId": "cmxm9n9ji004aj6c9ng6fgtqv",
+          "regionId": "cmxsqc186004aj61zbv1j19ih",
           "sortOrder": 0
         },
         "district": {
-          "id": "cmxm9n9jw004ej6c9uyd83vfb",
+          "id": "cmxsqc18k004ej61zdyjducnl",
           "name": "Лазур",
           "slug": "lazur",
-          "cityId": "cmxm9n9jp004cj6c9uzo5hij1",
+          "cityId": "cmxsqc18d004cj61zs9g37ao7",
           "sortOrder": 0
         },
         "broker": {
-          "id": "cmxm9na6z009uj6c9vurybdai",
+          "id": "cmxsqc21g009uj61z16ss9qt5",
           "slug": "viktoriya-stoyanova",
           "name": "Виктория Стоянова",
           "roleTitle": "Старши Консултант — Южно Черноморие и Наеми",
           "department": "Консултанти недвижими имоти Бургас",
-          "officeId": "cmxm9na5s009lj6c99f4juhbj",
+          "officeId": "cmxsqc1zx009lj61zwwau4o0m",
           "phone": "+359 888 701 004",
           "viber": "+359888701004",
           "whatsapp": "359888701004",
@@ -2714,15 +2666,15 @@
           "faqJson": "[{\"question\":\"Какво включва пълното обслужване от Starline Real Estate?\",\"answer\":\"Обслужването ни включва прецизен пазарен анализ, договаряне на цена, пълна юридическа проверка на историята на собствеността за вещни тежести, изготвяне на предварителен договор и пълно съдействие до нотариално изповядване и въвод във владение.\"},{\"question\":\"Как се гарантира правната сигурност на документацията?\",\"answer\":\"Нашите юристи по вещно право проверяват веригата на собственост 10 години назад, строителните книжа, кадастралните схеми и удостоверението за липса на тежести преди подписване.\"},{\"question\":\"Възможен ли е дистанционен LIVE видео оглед на имота?\",\"answer\":\"Разбира се. Можете да заявите LIVE оглед директно през бутона на всяка обява и ще Ви покажем имота в реално време чрез Viber или WhatsApp.\"}]",
           "sortOrder": 4,
           "isActive": true,
-          "createdAt": "2026-12-13T19:58:05.915Z",
-          "updatedAt": "2026-12-13T19:58:42.740Z"
+          "createdAt": "2026-12-18T08:31:52.659Z",
+          "updatedAt": "2026-12-18T08:31:52.659Z"
         },
         "amenities": [
           {
-            "propertyId": "cmxm9najh00b5j6c98aby6gzc",
-            "amenityId": "cmxm9n9500010j6c9dc3f8b2a",
+            "propertyId": "cmxsqc2id00b5j61zdxmuyo1s",
+            "amenityId": "cmxsqc0o20010j61z91fwcarr",
             "amenity": {
-              "id": "cmxm9n9500010j6c9dc3f8b2a",
+              "id": "cmxsqc0o20010j61z91fwcarr",
               "name": "Обзаведен",
               "slug": "obzaveden",
               "category": "APARTMENT",
@@ -2730,10 +2682,10 @@
             }
           },
           {
-            "propertyId": "cmxm9najh00b5j6c98aby6gzc",
-            "amenityId": "cmxm9n9560011j6c9wfg50dny",
+            "propertyId": "cmxsqc2id00b5j61zdxmuyo1s",
+            "amenityId": "cmxsqc0ob0011j61zygd1lak3",
             "amenity": {
-              "id": "cmxm9n9560011j6c9wfg50dny",
+              "id": "cmxsqc0ob0011j61zygd1lak3",
               "name": "Асансьор",
               "slug": "asansyor",
               "category": "APARTMENT",
@@ -2741,10 +2693,10 @@
             }
           },
           {
-            "propertyId": "cmxm9najh00b5j6c98aby6gzc",
-            "amenityId": "cmxm9n95c0012j6c9kkh16juy",
+            "propertyId": "cmxsqc2id00b5j61zdxmuyo1s",
+            "amenityId": "cmxsqc0ok0012j61zde6q3i1y",
             "amenity": {
-              "id": "cmxm9n95c0012j6c9kkh16juy",
+              "id": "cmxsqc0ok0012j61zde6q3i1y",
               "name": "Гараж",
               "slug": "garazh",
               "category": "APARTMENT",
@@ -2752,10 +2704,10 @@
             }
           },
           {
-            "propertyId": "cmxm9najh00b5j6c98aby6gzc",
-            "amenityId": "cmxm9n95x0015j6c9qrtkr3r2",
+            "propertyId": "cmxsqc2id00b5j61zdxmuyo1s",
+            "amenityId": "cmxsqc0pa0015j61zjrmrdgb5",
             "amenity": {
-              "id": "cmxm9n95x0015j6c9qrtkr3r2",
+              "id": "cmxsqc0pa0015j61zjrmrdgb5",
               "name": "Морска панорама",
               "slug": "morska-panorama",
               "category": "APARTMENT",
@@ -2763,10 +2715,10 @@
             }
           },
           {
-            "propertyId": "cmxm9najh00b5j6c98aby6gzc",
-            "amenityId": "cmxm9n9640016j6c9ma6sf3jx",
+            "propertyId": "cmxsqc2id00b5j61zdxmuyo1s",
+            "amenityId": "cmxsqc0pi0016j61z6qir0wt3",
             "amenity": {
-              "id": "cmxm9n9640016j6c9ma6sf3jx",
+              "id": "cmxsqc0pi0016j61z6qir0wt3",
               "name": "Контролиран достъп",
               "slug": "kontroliran-dostap",
               "category": "APARTMENT",
@@ -2774,10 +2726,10 @@
             }
           },
           {
-            "propertyId": "cmxm9najh00b5j6c98aby6gzc",
-            "amenityId": "cmxm9n99e001jj6c995ohy4gl",
+            "propertyId": "cmxsqc2id00b5j61zdxmuyo1s",
+            "amenityId": "cmxsqc0ub001jj61z5ce9z1bq",
             "amenity": {
-              "id": "cmxm9n99e001jj6c995ohy4gl",
+              "id": "cmxsqc0ub001jj61z5ce9z1bq",
               "name": "Акт 16",
               "slug": "akt-16",
               "category": "GENERAL",
