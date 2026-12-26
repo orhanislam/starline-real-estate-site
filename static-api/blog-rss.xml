@@ -3,7 +3,7 @@
   <channel>
     <title>Starline Real Estate — Пазарни анализи, новини и инвестиционен журнал</title>
     <link>https://orhanislam.github.io/starline-real-estate-site/blog</link>
-    <atom:link href="https://orhanislam.github.io/starline-real-estate-site/api/blog/rss.xml?lang=bg" rel="self" type="application/rss+xml" />
+    <atom:link href="https://orhanislam.github.io/starline-real-estate-site/static-api/blog-rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://orhanislam.github.io/starline-real-estate-site/api/blog/rss.xml?lang=bg" rel="alternate" hreflang="bg" type="application/rss+xml" />
     <atom:link href="https://orhanislam.github.io/starline-real-estate-site/api/blog/rss.xml?lang=en" rel="alternate" hreflang="en" type="application/rss+xml" />
     <atom:link href="https://orhanislam.github.io/starline-real-estate-site/api/blog/rss.xml?lang=de" rel="alternate" hreflang="de" type="application/rss+xml" />
