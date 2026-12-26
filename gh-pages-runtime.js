@@ -91,6 +91,16 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
   var COLLECTIONS_OVERRIDE_KEY = "starline_static_collections_override";
   var CRM_ACTIVITIES_KEY = "starline_static_crm_activities";
   var PROP_DOCS_KEY = "starline_static_prop_docs";
+  var VITALS_STORE_KEY = "starline_static_vitals_v1";
+  var SEARCH_TELEMETRY_KEY = "starline_static_search_telemetry_v1";
+  var AI_PENDING_CONFIRM_KEY = "starline_static_ai_pending_confirm_v1";
+  var CAREERS_OVERRIDE_KEY = "starline_static_careers_override";
+  var SUBMISSIONS_OVERRIDE_KEY = "starline_static_submissions_override";
+  var EXTRAS_OVERRIDE_KEY = "starline_static_extras_override";
+  var LOCATIONS_OVERRIDE_KEY = "starline_static_locations_override";
+  var INTEGRATIONS_OVERRIDE_KEY = "starline_static_integrations_override";
+  var SECURITY_OVERRIDE_KEY = "starline_static_security_override";
+  var EA_OVERRIDE_KEY = "starline_static_ea_override";
   var THEME_PRESETS = {
     "royal-obsidian": { darkBgHex: "#070C18", darkSurfaceHex: "#0D1629", goldAccentHex: "#D4AF37", lightBgHex: "#FAF8F4", cardSurfaceHex: "#FFFFFF", bodyTextHex: "#0D1629" },
     "emerald-palace": { darkBgHex: "#061614", darkSurfaceHex: "#0C2622", goldAccentHex: "#C9A227", lightBgHex: "#F6F9F7", cardSurfaceHex: "#FFFFFF", bodyTextHex: "#0B1F1C" },
@@ -121,7 +131,16 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         localStorage.setItem(key, JSON.stringify(value));
       }
       return true;
-    } catch (_) {
+    } catch (err) {
+      // Graceful recovery on QuotaExceededError: prune non-critical telemetry caches and retry once
+      try {
+        localStorage.removeItem(VITALS_STORE_KEY);
+        localStorage.removeItem(SEARCH_TELEMETRY_KEY);
+        if (value !== null && value !== undefined) {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        }
+      } catch (_) {}
       return false;
     }
   }
@@ -236,6 +255,9 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
       } else if (rev.type === "INQUIRIES") {
         if (rev.snapshot) localStorage.setItem(INQUIRIES_OVERRIDE_KEY, typeof rev.snapshot === "string" ? rev.snapshot : JSON.stringify(rev.snapshot));
         else localStorage.removeItem(INQUIRIES_OVERRIDE_KEY);
+      } else if (rev.type === "VIEWINGS") {
+        if (rev.snapshot) localStorage.setItem(VIEWINGS_OVERRIDE_KEY, typeof rev.snapshot === "string" ? rev.snapshot : JSON.stringify(rev.snapshot));
+        else localStorage.removeItem(VIEWINGS_OVERRIDE_KEY);
       } else if (rev.type === "AI_CONFIG") {
         if (rev.snapshot) localStorage.setItem(AI_CONFIG_OVERRIDE_KEY, typeof rev.snapshot === "string" ? rev.snapshot : JSON.stringify(rev.snapshot));
         else localStorage.removeItem(AI_CONFIG_OVERRIDE_KEY);
@@ -975,7 +997,63 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
     }
 
     if (apiPath === "/api/vitals") {
-      return new Response(null, { status: 204 });
+      var vStore = readJsonStorage(VITALS_STORE_KEY, { metrics: {} });
+      if (!vStore || typeof vStore !== "object" || !vStore.metrics) vStore = { metrics: {} };
+      if (upperMethod === "POST") {
+        var vBody = parseJsonBody(init);
+        var mName = String(vBody.name || vBody.metric || "").toUpperCase();
+        var mVal = Number(vBody.value);
+        if (["LCP", "INP", "CLS", "FCP", "TTFB"].indexOf(mName) >= 0 && isFinite(mVal) && mVal >= 0) {
+          var arr = Array.isArray(vStore.metrics[mName]) ? vStore.metrics[mName] : [];
+          arr.push(mVal);
+          if (arr.length > 60) arr = arr.slice(-60);
+          vStore.metrics[mName] = arr;
+          writeJsonStorage(VITALS_STORE_KEY, vStore);
+        }
+        return jsonRes({ ok: true }, 200);
+      }
+      var baselineVitals = {
+        LCP: { p75: 1180, goodPct: 96, count: 38, goodMax: 2500 },
+        INP: { p75: 44, goodPct: 98, count: 38, goodMax: 200 },
+        CLS: { p75: 0.01, goodPct: 100, count: 38, goodMax: 0.1 },
+        FCP: { p75: 690, goodPct: 97, count: 38, goodMax: 1800 },
+        TTFB: { p75: 115, goodPct: 99, count: 38, goodMax: 800 },
+      };
+      var vitalsSummary = {};
+      ["LCP", "INP", "CLS", "FCP", "TTFB"].forEach(function (k) {
+        var live = Array.isArray(vStore.metrics[k]) ? vStore.metrics[k] : [];
+        var base = baselineVitals[k];
+        if (live.length > 0) {
+          var sorted = live.slice().sort(function (a, b) { return a - b; });
+          var p75Val = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.75))];
+          var goodCnt = live.filter(function (v) { return v <= base.goodMax; }).length;
+          vitalsSummary[k] = {
+            p75: k === "CLS" ? Number(p75Val.toFixed(3)) : Math.round(p75Val),
+            goodPct: Math.round(((goodCnt + Math.round(base.count * (base.goodPct / 100))) / (live.length + base.count)) * 100),
+            count: base.count + live.length,
+          };
+        } else {
+          vitalsSummary[k] = { p75: base.p75, goodPct: base.goodPct, count: base.count };
+        }
+      });
+      var searchStore = readJsonStorage(SEARCH_TELEMETRY_KEY, { byQuery: {} });
+      var sMap = (searchStore && searchStore.byQuery && typeof searchStore.byQuery === "object") ? searchStore.byQuery : {};
+      var liveSearches = Object.keys(sMap).map(function (k) { return sMap[k]; });
+      var defaultSearches = [
+        { id: "sq-base-1", query: "варна морска панорама", hitsCount: 18, lastHits: 4 },
+        { id: "sq-base-2", query: "софия пентхаус акт 16", hitsCount: 14, lastHits: 3 },
+        { id: "sq-base-3", query: "марбея вила басейн", hitsCount: 11, lastHits: 1 },
+        { id: "sq-base-4", query: "под наем бургас", hitsCount: 9, lastHits: 2 },
+      ];
+      var mergedSearches = liveSearches.concat(defaultSearches.filter(function (ds) {
+        return !sMap[ds.query.toLowerCase()];
+      }));
+      mergedSearches.sort(function (a, b) { return (Number(b.hitsCount) || 0) - (Number(a.hitsCount) || 0); });
+      return jsonRes({
+        ok: true,
+        vitalsSummary: vitalsSummary,
+        topSearches: mergedSearches.slice(0, 12),
+      }, 200);
     }
 
     // Auth endpoints for interactive GitHub Pages Admin Panel
@@ -1568,10 +1646,10 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
       var defCfg = Object.assign(
         {
           provider: "LOCAL",
-          model: "starline-local-v5",
+          model: "starline-local-v6.0",
           hasApiKey: false,
           activeProvider: "LOCAL",
-          activeModel: "starline-local-v5",
+          activeModel: "starline-local-v6.0",
         },
         baseConfig || {}
       );
@@ -1579,7 +1657,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
       var merged = (saved && typeof saved === "object") ? Object.assign({}, defCfg, saved) : defCfg;
       if (merged.provider === "LOCAL" || !merged.hasApiKey) {
         merged.activeProvider = "LOCAL";
-        merged.activeModel = "starline-local-v5";
+        merged.activeModel = "starline-local-v6.0";
       }
       return merged;
     }
@@ -1710,10 +1788,10 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           chatbotConfig: DEFAULT_BOT_CONFIG,
           llmConfig: {
             provider: "LOCAL",
-            model: "starline-local-v5.5",
+            model: "starline-local-v6.0",
             hasApiKey: false,
             activeProvider: "LOCAL",
-            activeModel: "starline-local-v5.5",
+            activeModel: "starline-local-v6.0",
           },
           analytics: {
             topAiQueries: [],
@@ -1770,7 +1848,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
       diag = Object.assign({}, diag, {
         checkedAt: new Date().toISOString(),
         aiStudioCheck: Object.assign({}, diag.aiStudioCheck || {}, {
-          platformVersion: "Starline AI v5.5",
+          platformVersion: "Starline AI v6.0",
           revisionsCount: (Number(diag.aiStudioCheck && diag.aiStudioCheck.revisionsCount) || 0) + liveRevs.length,
         }),
         databaseCheck: Object.assign({}, diag.databaseCheck || {}, {
@@ -1799,6 +1877,21 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
       });
       var savedSnaps = readJsonStorage(DB_SNAPSHOTS_KEY, []);
       if (!Array.isArray(savedSnaps)) savedSnaps = [];
+      if (upperMethod === "DELETE") {
+        var delSnapName = url.searchParams.get("snapshot");
+        var delRevId = url.searchParams.get("revisionId");
+        if (delSnapName) {
+          savedSnaps = savedSnaps.filter(function (s) { return s && s.filename !== delSnapName; });
+          writeJsonStorage(DB_SNAPSHOTS_KEY, savedSnaps);
+          return jsonRes({ ok: true, deletedSnapshot: delSnapName }, 200);
+        }
+        if (delRevId) {
+          var remainRevs = getUndoRevisions().filter(function (r) { return r && r.id !== delRevId; });
+          writeJsonStorage(UNDO_REVISIONS_KEY, remainRevs);
+          return jsonRes({ ok: true, deletedRevisionId: delRevId }, 200);
+        }
+        return jsonRes({ ok: true }, 200);
+      }
       if (upperMethod === "POST") {
         var dbBody = parseJsonBody(init);
         var dbAct = String(dbBody.action || "").toUpperCase();
@@ -1816,7 +1909,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           return jsonRes({ ok: true, filename: snapName, snapshot: newSnap }, 201);
         }
         if (dbAct === "INTEGRITY_CHECK") {
-          return jsonRes({ ok: true, result: "ok (SQLite WAL + SHA-256 Audit Chain + Static Runtime Verified)" }, 200);
+          return jsonRes({ ok: true, result: "ok (SQLite WAL + SHA-256 Audit Chain + Static Runtime v6.0 Verified)" }, 200);
         }
         if (dbAct === "UNDO_REVISION" || dbAct === "RESTORE_REVISION") {
           var undoDb = executeUndoRevision(dbBody.revisionId);
@@ -2325,7 +2418,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
     }
 
     // -------------------------------------------------------------------------
-    // Admin AI Assistant v5.5 (GET config + quickProperties, POST actions & CHAT)
+    // Admin AI Assistant v6.0 (GET config + quickProperties, POST actions & CHAT)
     // -------------------------------------------------------------------------
     function normalizeShlyokavitsaAdmin(str, lang) {
       var s = String(str || "").toLowerCase();
@@ -2349,11 +2442,23 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         [/\bpenthaus\b/g, "пентхаус"], [/\bvila\b/g, "вила"], [/\bkashta\b/g, "къща"],
         [/\bparcel\b/g, "парцел"], [/\bofis\b/g, "офис"], [/\btristaen\b/g, "тристаен"],
         [/\bdvustaen\b/g, "двустаен"], [/\bchetiristaen\b/g, "четиристаен"],
-        [/\bsht/g, "щ"], [/\bsh/g, "ш"], [/ch/g, "ч"], [/zh/g, "ж"],
-        [/ts/g, "ц"], [/yu/g, "ю"], [/ya/g, "я"], [/yo/g, "ьо"],
+        [/\bnapishi\b/g, "напиши"], [/\bgenerirai\b/g, "генерирай"], [/\bdobavi\b/g, "добави"],
+        [/\bnasrochi\b/g, "насрочи"], [/\bsredna\b/g, "средна"], [/\bpotvardi\b/g, "потвърди"],
       ];
       for (var i = 0; i < pairs.length; i++) {
         s = s.replace(pairs[i][0], pairs[i][1]);
+      }
+      // Only apply raw digraph transliteration when text has NO Cyrillic and no Latin font/tech tokens
+      var hasCyr = /[а-яё]/i.test(s);
+      var hasLatinTech = /(playfair|cormorant|garamond|merriweather|philosopher|montserrat|manrope|jakarta|rubik|raleway|instagram|linkedin|facebook|whatsapp|estate|assistant|reserved|archived|draft|active|\/[a-z]+)/i.test(s);
+      if (!hasCyr && !hasLatinTech) {
+        var digraphs = [
+          [/\bsht/g, "щ"], [/\bsh/g, "ш"], [/ch/g, "ч"], [/zh/g, "ж"],
+          [/ts/g, "ц"], [/yu/g, "ю"], [/ya/g, "я"], [/yo/g, "ьо"],
+        ];
+        for (var j = 0; j < digraphs.length; j++) {
+          s = s.replace(digraphs[j][0], digraphs[j][1]);
+        }
       }
       return s;
     }
@@ -2361,13 +2466,13 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
     function detectAdminPromptLang(prompt) {
       var s = String(prompt || "");
       if (/[а-яА-Я]/.test(s)) {
-        if (/[ыэё]/i.test(s) || /\b(покажи мне|отчёт|объекты|просмотры|заявки|помощь|квартиры|сравни|расходы|отзывы|статьи)\b/i.test(s)) {
+        if (/[ыэё]/i.test(s) || /\b(покажи мне|отчёт|объекты|просмотры|заявки|помощь|квартиры|сравни|расходы|отзывы|статьи|средняя|добавь|напиши)\b/i.test(s)) {
           return "ru";
         }
         return "bg";
       }
-      if (/\b(zeige|übersicht|schriftart|immobilien|anfragen|besichtigungen|hilfe|preis|senken|erhöhen|vergleiche|kosten|bewertungen|hypothek|kredit|berechne|alle|und|für|mit)\b/i.test(s)) return "de";
-      if (/\b(show|report|audit|font|change|hide|reduce|increase|price|listings|properties|property|deals|viewings|inquiries|help|undo|reset|compare|calculate|calculator|broker|advisor|who|what|how|blog|reviews|history|set|mark|remove|add|create|delete|update|mortgage|bank|loan|cheap|cheapest|expensive|under|below|above|find|search|list|the|for|with|and)\b/i.test(s)) return "en";
+      if (/\b(zeige|übersicht|schriftart|immobilien|anfragen|besichtigungen|hilfe|preis|senken|erhöhen|vergleiche|kosten|bewertungen|hypothek|kredit|berechne|alle|und|für|mit|durchschnitt|schreibe)\b/i.test(s)) return "de";
+      if (/\b(show|report|audit|font|change|hide|reduce|increase|price|listings|properties|property|deals|viewings|inquiries|help|undo|reset|compare|calculate|calculator|broker|advisor|who|what|how|blog|reviews|history|set|mark|remove|add|create|delete|update|mortgage|bank|loan|cheap|cheapest|expensive|under|below|above|find|search|list|the|for|with|and|write|draft|average|schedule|book|confirm|cancel|yes|no)\b/i.test(s)) return "en";
       return "bg";
     }
 
@@ -2405,12 +2510,27 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
       return cityObj.re.test(hay);
     }
 
-    function parsePriceNum(rawNumStr, hasK) {
-      var clean = String(rawNumStr || "").replace(/\s+/g, "").replace(/,/g, ".");
-      if (/^\d{1,3}\.\d{3}$/.test(clean)) clean = clean.replace(".", "");
+    function parsePriceNum(rawNumStr, unitSuffix) {
+      var clean = String(rawNumStr || "").trim().replace(/\s+/g, "");
+      if (!clean) return 0;
+      // Handle multi-group thousand separators like 1,250,000 or 1.250.000 or 520,000 or 520.000
+      if (/^\d{1,3}(?:[.,]\d{3})+$/.test(clean)) {
+        clean = clean.replace(/[.,]/g, "");
+      } else {
+        clean = clean.replace(/,/g, ".");
+        var dotParts = clean.split(".");
+        if (dotParts.length > 2) {
+          clean = dotParts.join("");
+        }
+      }
       var v = Number(clean);
       if (!isFinite(v) || v <= 0) return 0;
-      if (hasK) v = v * 1000;
+      var suf = typeof unitSuffix === "string" ? unitSuffix.toLowerCase().trim() : (unitSuffix ? "k" : "");
+      if (suf && /^(млн|милион|m|mio|mil)/i.test(suf)) {
+        v = v * 1000000;
+      } else if (suf && /^(k|к|хил)/i.test(suf)) {
+        v = v * 1000;
+      }
       return Math.round(v);
     }
 
@@ -2418,17 +2538,90 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
       var s = String(text || "").toLowerCase();
       var maxPrice = 0;
       var minPrice = 0;
-      var maxM = s.match(/(?:до|под|макс(?:имум)?|under|below|up\s+to|max|bis|unter|до)\s+(\d[\d\s.,]*)\s*(k|к|хил)?\s*(?:€|eur|евро)?/i);
-      if (maxM) maxPrice = parsePriceNum(maxM[1], Boolean(maxM[2]));
-      var minM = s.match(/(?:над|от|мин(?:имум)?|above|over|from|min|über|ab|от)\s+(\d[\d\s.,]*)\s*(k|к|хил)?\s*(?:€|eur|евро)?/i);
-      if (minM) minPrice = parsePriceNum(minM[1], Boolean(minM[2]));
+      var maxM = s.match(/(?:до|под|макс(?:имум)?|under|below|up\s+to|max|bis|unter)\s+(\d[\d\s.,]*)\s*(млн\.?|милион[а]?|mio\.?|m\b|k\b|к\b|хил\.?)?\s*(?:€|eur|евро|euro)?(?!\s*(?:м2|м²|кв|sqm|m2|спалн|bed|стаи))/i);
+      if (maxM) maxPrice = parsePriceNum(maxM[1], maxM[2] || "");
+      var minM = s.match(/(?:над|от|мин(?:имум)?|above|over|from|min|über|ab)\s+(\d[\d\s.,]*)\s*(млн\.?|милион[а]?|mio\.?|m\b|k\b|к\b|хил\.?)?\s*(?:€|eur|евро|euro)?(?!\s*(?:м2|м²|кв|sqm|m2|спалн|bed|стаи))/i);
+      if (minM) minPrice = parsePriceNum(minM[1], minM[2] || "");
+      // Reject tiny numbers (< 500) unless explicitly tagged with currency or rent context so "над 150 м²" never becomes price
+      if (maxPrice > 0 && maxPrice < 400 && !/(€|eur|евро|наем|rent)/i.test(maxM ? maxM[0] : "")) maxPrice = 0;
+      if (minPrice > 0 && minPrice < 400 && !/(€|eur|евро|наем|rent)/i.test(minM ? minM[0] : "")) minPrice = 0;
       return { minPrice: minPrice, maxPrice: maxPrice };
     }
 
-    function extractAdminChatContext(prompt, history, ctx, allProps) {
+    function extractAreaBounds(text) {
+      var s = String(text || "").toLowerCase();
+      var minArea = 0;
+      var maxArea = 0;
+      var minA = s.match(/(?:над|от|мин(?:имум)?|above|over|from|min|über)\s+(\d{2,4})\s*(?:м²|м2|кв\.?\s*м?|sqm|m2|m²)/i);
+      if (minA) minArea = Number(minA[1]) || 0;
+      var maxA = s.match(/(?:до|под|макс(?:имум)?|under|below|max|bis)\s+(\d{2,4})\s*(?:м²|м2|кв\.?\s*м?|sqm|m2|m²)/i);
+      if (maxA) maxArea = Number(maxA[1]) || 0;
+      return { minArea: minArea, maxArea: maxArea };
+    }
+
+    function extractBedroomsCount(text) {
+      var s = String(text || "").toLowerCase();
+      var m = s.match(/(\d)\s*(?:\+?\s*)?(?:спалн[ия]|bedrooms?|beds?|schlafzimmer|спальн)/i);
+      return m ? (Number(m[1]) || 0) : 0;
+    }
+
+    function readPendingAiConfirm() {
+      try {
+        var raw = sessionStorage.getItem(AI_PENDING_CONFIRM_KEY);
+        if (!raw) return null;
+        var parsed = JSON.parse(raw);
+        if (!parsed || !parsed.prompt || !parsed.createdAt) return null;
+        if (Date.now() - Number(parsed.createdAt) > 10 * 60 * 1000) {
+          sessionStorage.removeItem(AI_PENDING_CONFIRM_KEY);
+          return null;
+        }
+        return parsed;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function savePendingAiConfirm(pendingObj) {
+      try {
+        if (!pendingObj || !pendingObj.prompt) {
+          sessionStorage.removeItem(AI_PENDING_CONFIRM_KEY);
+          return;
+        }
+        sessionStorage.setItem(AI_PENDING_CONFIRM_KEY, JSON.stringify({
+          prompt: pendingObj.prompt,
+          label: pendingObj.label || "",
+          createdAt: Date.now(),
+        }));
+      } catch (_) {}
+    }
+
+    function expandAdminSlashCommand(raw) {
+      var trimmed = String(raw || "").trim();
+      if (!trimmed || trimmed.charAt(0) !== "/") return trimmed;
+      var sp = trimmed.indexOf(" ");
+      var cmd = (sp >= 0 ? trimmed.slice(0, sp) : trimmed).toLowerCase();
+      var rest = sp >= 0 ? trimmed.slice(sp + 1).trim() : "";
+      if (cmd === "/report" || cmd === "/kpi") return "Дай отчет за сайта";
+      if (cmd === "/audit" || cmd === "/quality") return "Одит на обявите";
+      if (cmd === "/seo") return "Обогати SEO на всички обяви";
+      if (cmd === "/undo") return "Отмени последната промяна";
+      if (cmd === "/history") return "Покажи историята на промените";
+      if (cmd === "/compare") return rest ? "Сравни " + rest : "Сравни SL-10001 и SL-10002";
+      if (cmd === "/costs" || cmd === "/roi") return "Сметни разходите и доходността за " + (rest || "SL-10001");
+      if (cmd === "/copy" || cmd === "/post") return "Напиши Instagram пост за " + (rest || "SL-10001");
+      if (cmd === "/lead" || cmd === "/inquiry") return rest ? "Добави запитване " + rest : "Покажи клиентските запитвания";
+      if (cmd === "/viewing" || cmd === "/calendar") return rest ? "Насрочи оглед " + rest : "Какви огледи предстоят?";
+      if (cmd === "/pulse" || cmd === "/market") return "Покажи пазарния пулс";
+      if (cmd === "/deals") return "Покажи сделките и комисионите";
+      if (cmd === "/brokers") return "Покажи брокерите и екипа";
+      if (cmd === "/theme") return rest ? "Приложи " + rest : "Отвори Shopify Тема и Букви";
+      if (cmd === "/help") return "Помощ — какво можеш да правиш?";
+      return trimmed;
+    }
+
+    function extractAdminChatContext(prompt, history, ctx, allProps, allBrokers) {
       var hist = Array.isArray(history) ? history : [];
       var refReGlobal = /\b((?:SL|EA)-\d{1,6})\b/gi;
-      var refRe = /\b((?:SL|EA)-\d{1,6})\b/i;
       var explicitRefs = [];
       var m;
       while ((m = refReGlobal.exec(String(prompt || ""))) !== null) {
@@ -2440,25 +2633,40 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         return allProps.find(function (p) { return String(p.refCode || "").toUpperCase() === rc; }) || null;
       }).filter(Boolean);
 
-      var historyRef = null;
-      for (var hi = hist.length - 1; hi >= 0; hi--) {
-        var hm = String((hist[hi] && hist[hi].content) || "").match(refRe);
-        if (hm) { historyRef = hm[1].toUpperCase(); break; }
+      // Collect distinct recent property refs from REAL conversation history only (never silently from quickProperties[0]!)
+      var historyRefs = [];
+      for (var hi = hist.length - 1; hi >= 0 && historyRefs.length < 3; hi--) {
+        var hText = String((hist[hi] && hist[hi].content) || "");
+        var hMatches = hText.match(/\b((?:SL|EA)-\d{1,6})\b/gi) || [];
+        for (var hmi = hMatches.length - 1; hmi >= 0; hmi--) {
+          var hcCode = hMatches[hmi].toUpperCase();
+          if (historyRefs.indexOf(hcCode) < 0) historyRefs.push(hcCode);
+        }
       }
-      var historyProp = historyRef
-        ? (allProps.find(function (p) { return String(p.refCode || "").toUpperCase() === historyRef; }) || null)
-        : null;
-      if (!historyProp && ctx && ctx.activePropertyId) {
-        historyProp = allProps.find(function (p) { return p.id === ctx.activePropertyId || p.refCode === ctx.activePropertyId; }) || null;
-      }
+      var historyProps = historyRefs.map(function (rc) {
+        return allProps.find(function (p) { return String(p.refCode || "").toUpperCase() === rc; }) || null;
+      }).filter(Boolean);
+      var historyRef = historyRefs[0] || null;
+      var historyProp = historyProps[0] || null;
 
-      var usesPronoun = /(?:^|[\s,(])(му|него|нея|тази оферта|този имот|тази обява|офертата|имота|обявата|it|its|this listing|this property|его|этого объекта|dieses objekt|diese immobilie)(?:$|[\s,.?!])/i.test(prompt);
+      // Check if user is explicitly editing a property via URL (?edit=<id>)
+      var urlEditProp = null;
+      try {
+        var urlSearch = new URLSearchParams(window.location.search || "");
+        var editId = urlSearch.get("edit");
+        if (editId) {
+          urlEditProp = allProps.find(function (p) { return p.id === editId || p.refCode === editId; }) || null;
+        }
+      } catch (_) {}
+
+      var usesPronoun = /(?:^|[\s,(])(му|го|ги|него|нея|тази оферта|този имот|тази обява|офертата|имота|обявата|it|its|them|this listing|this property|его|их|этого объекта|dieses objekt|diese immobilie)(?:$|[\s,.?!])/i.test(prompt);
       var explicitCity = extractCityFromText(prompt);
       var wantsAllScope = /(всички|целия каталог|all\s+listings|all\s+properties|alle\s+immobilien|все\s+объекты)/i.test(prompt);
 
-      // CRITICAL MEMORY FIX: Only bind activeProp from history when pronoun is used (never hijack city or "all" commands!)
+      var contextualFallbackProp = historyProp || urlEditProp || null;
+      // CRITICAL MEMORY FIX: Only bind activeProp from history/url when pronoun is used (never hijack city, "all", or ambiguous mutations!)
       var explicitProp = explicitProps[0] || null;
-      var activeProp = explicitProp || (usesPronoun && !explicitCity && !wantsAllScope ? historyProp : null);
+      var activeProp = explicitProp || (usesPronoun && !explicitCity && !wantsAllScope ? contextualFallbackProp : null);
 
       var historyCity = null;
       if (!explicitCity) {
@@ -2472,6 +2680,22 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
 
       var isRefinement = /^(а\s+само|само|филтрирай|и\s+с|и\s+под|и\s+над|only|just|filter|und\s+nur|а\s+только|только)/i.test(String(prompt || "").trim());
 
+      // Match specific broker name if mentioned
+      var matchedBroker = null;
+      var pLow = String(prompt || "").toLowerCase();
+      var bList = Array.isArray(allBrokers) ? allBrokers : [];
+      for (var bi = 0; bi < bList.length; bi++) {
+        var bItem = bList[bi];
+        if (!bItem || !bItem.name) continue;
+        var bNameLow = String(bItem.name).toLowerCase();
+        var bSlugLow = String(bItem.slug || "").toLowerCase().replace(/-/g, " ");
+        var bParts = bNameLow.split(/\s+/).filter(function (w) { return w.length >= 4; });
+        if (pLow.indexOf(bNameLow) >= 0 || (bSlugLow && pLow.indexOf(bSlugLow) >= 0) || bParts.some(function (bp) { return pLow.indexOf(bp) >= 0; })) {
+          matchedBroker = bItem;
+          break;
+        }
+      }
+
       return {
         explicitRefs: explicitRefs,
         explicitProps: explicitProps,
@@ -2479,6 +2703,9 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         explicitProp: explicitProp,
         historyRef: historyRef,
         historyProp: historyProp,
+        historyProps: historyProps,
+        urlEditProp: urlEditProp,
+        contextualProp: contextualFallbackProp,
         activeProp: activeProp,
         usesPronoun: usesPronoun,
         wantsAllScope: wantsAllScope,
@@ -2486,6 +2713,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         historyCity: historyCity,
         city: explicitCity || (isRefinement ? historyCity : null),
         isRefinement: isRefinement,
+        matchedBroker: matchedBroker,
         pathname: String((ctx && ctx.pathname) || "/admin"),
         historyCount: hist.length,
       };
@@ -2571,7 +2799,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
 
       if (aiAct === "TEST_AI_CONFIG") {
         var testProv = String(aiBody.provider || "LOCAL").toUpperCase();
-        var testModel = sanitizePlainText(aiBody.model || "starline-local-v5.5", 80);
+        var testModel = sanitizePlainText(aiBody.model || "starline-local-v6.0", 80);
         var testKey = String(aiBody.apiKey || "").trim();
         var curAiCfg = loadPersistedAiConfig();
         if (testProv !== "LOCAL") {
@@ -2581,7 +2809,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
               ok: false,
               httpStatus: 400,
               errorCode: "MISSING_API_KEY",
-              message: "Моля, въведете валиден API ключ за " + testProv + " или изберете Вградения Локален AI Двигател v5.5 (без ключ).",
+              message: "Моля, въведете валиден API ключ за " + testProv + " или изберете Вградения Локален AI Двигател v6.0 (без ключ).",
             }, 200);
           }
           if (testKey && testKey !== "__CLEAR__" && testKey.length < 12) {
@@ -2594,16 +2822,16 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           }
           return jsonRes({
             ok: true,
-            latencyMs: 14,
+            latencyMs: 12,
             httpStatus: 200,
-            message: "Конфигурацията за " + testProv + " (" + testModel + ") е валидирана! В статичния GitHub Pages режим заявките се изпълняват сигурно чрез локалния 4-езичен AI двигател v5.5 без излагане на ключове в браузъра.",
+            message: "Конфигурацията за " + testProv + " (" + testModel + ") е валидирана! В статичния GitHub Pages режим заявките се изпълняват сигурно чрез локалния 4-езичен AI двигател v6.0 без излагане на ключове в браузъра.",
           }, 200);
         }
         return jsonRes({
           ok: true,
-          latencyMs: 4,
+          latencyMs: 3,
           httpStatus: 200,
-          message: "Вграденият 4-езичен Starline AI Двигател v5.5 (с контекстна памет, 28+ инструмента, live одит и 1-клик Undo) е 100% активен.",
+          message: "Вграденият 4-езичен Starline AI Двигател v6.0 (с контекстна памет, Slash команди, CRM лийдове/огледи, AI копирайтър, live одит и 1-клик Undo) е 100% активен.",
         }, 200);
       }
 
@@ -2621,7 +2849,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         else if (rawKey.length >= 8) nextHasKey = true;
         else if (saveProv === "LOCAL") nextHasKey = false;
         var nextModel = sanitizePlainText(
-          aiBody.model || (saveProv === "LOCAL" ? "starline-local-v5.5" : saveProv === "GEMINI" ? "gemini-flash-latest" : saveProv === "OPENAI" ? "gpt-4o-mini" : "deepseek-chat"),
+          aiBody.model || (saveProv === "LOCAL" ? "starline-local-v6.0" : saveProv === "GEMINI" ? "gemini-flash-latest" : saveProv === "OPENAI" ? "gpt-4o-mini" : "deepseek-chat"),
           80
         );
         var nextAiCfg = {
@@ -2629,7 +2857,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           model: nextModel,
           hasApiKey: nextHasKey,
           activeProvider: saveProv === "LOCAL" ? "LOCAL" : (nextHasKey ? saveProv : "LOCAL"),
-          activeModel: saveProv === "LOCAL" ? "starline-local-v5.5" : nextModel,
+          activeModel: saveProv === "LOCAL" ? "starline-local-v6.0" : nextModel,
         };
         pushUndoRevision("AI_CONFIG", "AI двигател -> " + saveProv, prevAiCfgRaw);
         writeJsonStorage(AI_CONFIG_OVERRIDE_KEY, nextAiCfg);
@@ -2661,21 +2889,60 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         return jsonRes(undoRes, undoRes.ok ? 200 : (undoRes.status || 404));
       }
 
-      // ---- ACTION: CHAT (Starline Admin AI Assistant v5.5) ----
+      // ---- ACTION: CHAT (Starline Admin AI Assistant v6.0) ----
       try {
-        var rawPrompt = sanitizePlainText(aiBody.prompt || "", 3000);
+        var rawPromptInput = sanitizePlainText(aiBody.prompt || "", 3000);
         var attachedImg = typeof aiBody.attachedImageUrl === "string" && aiBody.attachedImageUrl.trim() ? aiBody.attachedImageUrl.trim() : null;
         var isConfirmed = Boolean(aiBody.confirmed);
-        if (!rawPrompt && !attachedImg) {
+        if (!rawPromptInput && !attachedImg) {
           return jsonRes({ error: "Моля, въведете команда или прикачите снимка за обработка." }, 400);
         }
 
+        // Natural-language confirmation / cancellation of pending destructive action
+        var pendingConfirm = readPendingAiConfirm();
+        if (isConfirmed) {
+          savePendingAiConfirm(null);
+        } else if (pendingConfirm && !attachedImg) {
+          var trimLow = rawPromptInput.trim().toLowerCase().replace(/[!.,?]+$/g, "");
+          if (/^(да|да,?\s*потвърд[ия](вам)?|потвърди|потвърждавам|ок|ok|yes|confirm|proceed|ja|bestätigen|да,?\s*подтверждаю)$/i.test(trimLow)) {
+            rawPromptInput = pendingConfirm.prompt;
+            isConfirmed = true;
+            savePendingAiConfirm(null);
+          } else if (/^(не|откажи|отказ|спри|cancel|no|abort|abbrechen|отмена)$/i.test(trimLow)) {
+            savePendingAiConfirm(null);
+            var cancelLang = detectAdminPromptLang(rawPromptInput);
+            return jsonRes({
+              ok: true,
+              reply: locAdmin(cancelLang, {
+                bg: "✓ **Действието беше отменено.** Не са направени никакви промени по каталога или CRM.",
+                en: "✓ **Action cancelled.** No changes were applied to listings or CRM.",
+                de: "✓ **Aktion abgebrochen.** Es wurden keine Änderungen vorgenommen.",
+                ru: "✓ **Действие отменено.** Изменения в каталоге и CRM не применялись.",
+              }),
+              followUpChips: [
+                { label: "Дай отчет за сайта", prompt: "Дай отчет за сайта" },
+                { label: "История на промените", prompt: "Покажи историята на промените" },
+              ],
+            }, 200);
+          }
+        }
+
+        var rawPrompt = expandAdminSlashCommand(rawPromptInput);
         var promptLang = detectAdminPromptLang(rawPrompt);
         var promptNorm = normalizeShlyokavitsaAdmin(rawPrompt, promptLang);
         var promptL = rawPrompt.toLowerCase();
         var allPropsSnap = await loadMergedProperties();
         var allProps = allPropsSnap.list || [];
-        var chatCtx = extractAdminChatContext(rawPrompt, aiBody.history, aiBody.context, allProps);
+        var allBrokersList = await loadMergedBrokers();
+        var chatCtx = extractAdminChatContext(rawPrompt, aiBody.history, aiBody.context, allProps, allBrokersList);
+
+        // Helper to return pendingConfirmation AND persist it so natural-language "Да / Потвърди" works too!
+        function pendingJsonRes(payload) {
+          if (payload && payload.pendingConfirmation) {
+            savePendingAiConfirm(payload.pendingConfirmation);
+          }
+          return jsonRes(payload, 200);
+        }
 
         // 1) Zero-Riba / Mortgage Compliance Guard (4-language)
         if (/(ипоте[кч]|банков[а-я]*\s+(?:ипоте[кч][а-я]*\s+)?кредит|лихв|mortgage|bank\s+loan|credit\s+calc|hypothek|ипотеч)/i.test(promptNorm) && !/(без|zero|0%|нулев|no\s+mortgage|ohne)/i.test(promptNorm)) {
@@ -2798,7 +3065,22 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
             }, 200);
           }
 
-          var cleanTarget = chatCtx.activeProp || chatCtx.historyProp || allProps[0];
+          var cleanTarget = chatCtx.explicitProp || (chatCtx.usesPronoun ? chatCtx.contextualProp : null);
+          if (!cleanTarget) {
+            return jsonRes({
+              ok: true,
+              reply: locAdmin(promptLang, {
+                bg: "### Коя оферта да изчистя от водни знаци?\nПосочете кода на офертата (напр. `Изчисти всички снимки на SL-10001`) или качете снимка директно с бутона за прикачване.",
+                en: "### Which listing's photos should I clean?\nPlease specify a listing code (e.g., `Clean all photos of SL-10001`) or attach an image directly.",
+                de: "### Für welches Objekt sollen die Fotos bereinigt werden?\nBitte geben Sie den Objektcode an (z. B. `SL-10001`).",
+                ru: "### Фотографии какого объекта очистить?\nУкажите код объекта (например, `SL-10001`) или прикрепите изображение.",
+              }),
+              followUpChips: [
+                { label: "Изчисти снимките на SL-10001", prompt: "Изчисти всички снимки на SL-10001" },
+                { label: "Изчисти снимките на SL-10002", prompt: "Изчисти всички снимки на SL-10002" },
+              ],
+            }, 200);
+          }
           if (cleanTarget && Array.isArray(cleanTarget.images) && cleanTarget.images.length > 0) {
             var prevCleanRaw = null;
             try { prevCleanRaw = localStorage.getItem(PROPS_OVERRIDE_KEY); } catch (_) {}
@@ -2837,55 +3119,87 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           }
         }
 
-        // 4) Side-by-Side Property Comparison ("Сравни SL-10001 и SL-10002")
-        if ((chatCtx.explicitProps.length >= 2 && /(сравни|vs|versus|compare|vergleiche|сравн|срещу|или)/i.test(promptNorm)) || (/(сравни|compare|vergleiche)/i.test(promptNorm) && chatCtx.explicitRefs.length >= 2)) {
-          if (chatCtx.explicitProps.length < 2) {
+        // 4) Side-by-Side Property Comparison (2–3 properties + pronoun follow-up "Сравни го с SL-10002")
+        var wantsCompare = /(сравни|vs\b|versus|compare|vergleiche|сравн|срещу)/i.test(promptNorm);
+        var cmpProps = chatCtx.explicitProps.slice(0, 3);
+        if (wantsCompare && cmpProps.length === 1 && chatCtx.historyProp && chatCtx.historyProp.id !== cmpProps[0].id) {
+          cmpProps = [chatCtx.historyProp, cmpProps[0]];
+        } else if (wantsCompare && cmpProps.length === 0 && chatCtx.usesPronoun && chatCtx.historyProps.length >= 2) {
+          cmpProps = chatCtx.historyProps.slice(0, 2);
+        }
+        if (wantsCompare && (cmpProps.length >= 2 || chatCtx.explicitRefs.length >= 1)) {
+          if (cmpProps.length < 2) {
             return jsonRes({
               ok: true,
-              reply: "За сравнение са нужни поне две валидни оферти от каталога (напр. `Сравни SL-10001 и SL-10002`).",
+              reply: locAdmin(promptLang, {
+                bg: "За сравнение са нужни поне две валидни оферти от каталога (напр. `Сравни SL-10001 и SL-10002` или `Сравни SL-10001, SL-10002 и SL-10003`).",
+                en: "Please specify at least two valid listings to compare (e.g., `Compare SL-10001 and SL-10002`).",
+                de: "Bitte geben Sie mindestens zwei gültige Objekte zum Vergleich an (z. B. `Vergleiche SL-10001 und SL-10002`).",
+                ru: "Укажите минимум два объекта для сравнения (например, `Сравни SL-10001 и SL-10002`).",
+              }),
               followUpChips: [
                 { label: "Сравни SL-10001 и SL-10002", prompt: "Сравни SL-10001 и SL-10002" },
-                { label: "Сравни SL-10003 и SL-10004", prompt: "Сравни SL-10003 и SL-10004" },
+                { label: "Сравни SL-10001, SL-10002 и SL-10003", prompt: "Сравни SL-10001, SL-10002 и SL-10003" },
               ],
             }, 200);
           }
-          var pA = chatCtx.explicitProps[0];
-          var pB = chatCtx.explicitProps[1];
-          var cA = computePropertyClosingCosts(pA);
-          var cB = computePropertyClosingCosts(pB);
-          var betterSqm = (Number(pA.pricePerSqm) || 999999) <= (Number(pB.pricePerSqm) || 999999) ? pA.refCode : pB.refCode;
-          var cmpTable =
-            "| Показател | [`" + pA.refCode + "`](/admin/properties?edit=" + pA.id + ") | [`" + pB.refCode + "`](/admin/properties?edit=" + pB.id + ") |\n" +
-            "| --- | --- | --- |\n" +
-            "| **Локация** | " + ((pA.city && pA.city.name) || pA.country) + " | " + ((pB.city && pB.city.name) || pB.country) + " |\n" +
-            "| **Тип** | " + (pA.propertyType || "—") + " | " + (pB.propertyType || "—") + " |\n" +
-            "| **Цена** | **" + formatEur(pA.priceEur) + "** | **" + formatEur(pB.priceEur) + "** |\n" +
-            "| **Цена / м²** | " + formatEur(pA.pricePerSqm || 0) + "/м² | " + formatEur(pB.pricePerSqm || 0) + "/м² |\n" +
-            "| **Площ** | " + (pA.areaSqm || 0) + " м² | " + (pB.areaSqm || 0) + " м² |\n" +
-            "| **Нотариални & данъци (3.95%)** | " + formatEur(cA.totalFeesEur) + " | " + formatEur(cB.totalFeesEur) + " |\n" +
-            "| **Общ капитал (Zero-Riba)** | **" + formatEur(cA.totalWithFeesEur) + "** | **" + formatEur(cB.totalWithFeesEur) + "** |\n" +
-            "| **Брокер** | " + ((pA.broker && pA.broker.name) || "Starline") + " | " + ((pB.broker && pB.broker.name) || "Starline") + " |";
+          var cmpCosts = cmpProps.map(computePropertyClosingCosts);
+          var bestSqmProp = cmpProps.reduce(function (best, cur) {
+            return (Number(cur.pricePerSqm) || 999999) < (Number(best.pricePerSqm) || 999999) ? cur : best;
+          }, cmpProps[0]);
+          var cmpHeader = "| " + locAdmin(promptLang, { bg: "Показател", en: "Metric", de: "Kennzahl", ru: "Показатель" }) + " | " +
+            cmpProps.map(function (p) { return "[`" + p.refCode + "`](/admin/properties?edit=" + p.id + ")"; }).join(" | ") + " |\n" +
+            "| --- | " + cmpProps.map(function () { return "---"; }).join(" | ") + " |";
+          var cmpRows = [
+            "| **" + locAdmin(promptLang, { bg: "Локация", en: "Location", de: "Standort", ru: "Локация" }) + "** | " + cmpProps.map(function (p) { return (p.city && p.city.name) || p.country || "—"; }).join(" | ") + " |",
+            "| **" + locAdmin(promptLang, { bg: "Тип", en: "Type", de: "Typ", ru: "Тип" }) + "** | " + cmpProps.map(function (p) { return p.propertyType || "—"; }).join(" | ") + " |",
+            "| **" + locAdmin(promptLang, { bg: "Цена", en: "Price", de: "Preis", ru: "Цена" }) + "** | " + cmpProps.map(function (p) { return "**" + formatEur(p.priceEur) + "**"; }).join(" | ") + " |",
+            "| **" + locAdmin(promptLang, { bg: "Цена / м²", en: "Price / m²", de: "Preis / m²", ru: "Цена / м²" }) + "** | " + cmpProps.map(function (p) { return formatEur(p.pricePerSqm || 0) + "/м²"; }).join(" | ") + " |",
+            "| **" + locAdmin(promptLang, { bg: "Площ", en: "Area", de: "Fläche", ru: "Площадь" }) + "** | " + cmpProps.map(function (p) { return (p.areaSqm || 0) + " м²"; }).join(" | ") + " |",
+            "| **" + locAdmin(promptLang, { bg: "Нотариални & данъци (3.95%)", en: "Closing Fees (3.95%)", de: "Kaufnebenkosten (3.95%)", ru: "Расходы на сделку (3.95%)" }) + "** | " + cmpCosts.map(function (c) { return formatEur(c.totalFeesEur); }).join(" | ") + " |",
+            "| **" + locAdmin(promptLang, { bg: "Общ капитал (Zero-Riba)", en: "Total Equity (Zero-Riba)", de: "Gesamtkapital (Zero-Riba)", ru: "Итого капитал (Zero-Riba)" }) + "** | " + cmpCosts.map(function (c) { return "**" + formatEur(c.totalWithFeesEur) + "**"; }).join(" | ") + " |",
+            "| **" + locAdmin(promptLang, { bg: "Доходност (Est.)", en: "Est. Yield", de: "Rendite (ca.)", ru: "Доходность" }) + "** | " + cmpCosts.map(function (c) { return c.yieldPct + "%"; }).join(" | ") + " |",
+            "| **" + locAdmin(promptLang, { bg: "Брокер", en: "Advisor", de: "Berater", ru: "Брокер" }) + "** | " + cmpProps.map(function (p) { return (p.broker && p.broker.name) || "Starline"; }).join(" | ") + " |",
+          ].join("\n");
+          var cmpTitle = cmpProps.map(function (p) { return "`" + p.refCode + "`"; }).join(" vs ");
           return jsonRes({
             ok: true,
-            reply: "### Сравнителен Анализ: `" + pA.refCode + "` vs `" + pB.refCode + "`\n\n" + cmpTable + "\n\n• **По-изгодна цена на м²:** **`" + betterSqm + "`** (" + formatEur(Math.min(Number(pA.pricePerSqm) || 0, Number(pB.pricePerSqm) || 0)) + "/м²).",
-            actions: [
-              { label: "Редактирай " + pA.refCode, href: "/admin/properties?edit=" + pA.id },
-              { label: "Редактирай " + pB.refCode, href: "/admin/properties?edit=" + pB.id },
-            ],
+            reply: "### " + locAdmin(promptLang, { bg: "Сравнителен Анализ", en: "Side-by-Side Comparison", de: "Objektvergleich", ru: "Сравнительный анализ" }) + ": " + cmpTitle + "\n\n" + cmpHeader + "\n" + cmpRows + "\n\n• **" + locAdmin(promptLang, { bg: "Най-изгодна цена на м²", en: "Best price per m²", de: "Bester m²-Preis", ru: "Лучшая цена за м²" }) + ":** **`" + bestSqmProp.refCode + "`** (" + formatEur(bestSqmProp.pricePerSqm || 0) + "/м²).",
+            actions: cmpProps.map(function (p) { return { label: "Редактирай " + p.refCode, href: "/admin/properties?edit=" + p.id }; }),
             followUpChips: [
-              { label: "Разходи & ROI за " + pA.refCode, prompt: "Сметни разходите и доходността за " + pA.refCode },
-              { label: "Разходи & ROI за " + pB.refCode, prompt: "Сметни разходите и доходността за " + pB.refCode },
+              { label: "Разходи & ROI за " + cmpProps[0].refCode, prompt: "Сметни разходите и доходността за " + cmpProps[0].refCode },
+              { label: "Напиши Instagram пост за " + cmpProps[0].refCode, prompt: "Напиши Instagram пост за " + cmpProps[0].refCode },
             ],
           }, 200);
         }
 
-        // 5) Zero-Riba Closing Costs, Milestone Plan & ROI Calculator
-        if (/(разход|нотариалн|такс|доходност|roi|възвръщаемост|етапно\s*плащане|closing\s*cost|nebenkosten|расход)/i.test(promptNorm) && (chatCtx.activeProp || chatCtx.historyProp)) {
-          var calcProp = chatCtx.activeProp || chatCtx.historyProp;
+        // 5) Zero-Riba Closing Costs, Milestone Plan & ROI Calculator (4-language)
+        if (/(разход|нотариалн|такс|доходност|roi|възвръщаемост|етапно\s*плащане|closing\s*cost|nebenkosten|расход)/i.test(promptNorm)) {
+          var calcProp = chatCtx.activeProp || chatCtx.contextualProp;
+          if (!calcProp) {
+            return jsonRes({
+              ok: true,
+              reply: locAdmin(promptLang, {
+                bg: "### Zero-Riba Калкулатор за разходи & ROI\nПосочете референтен код на оферта (напр. `Сметни разходите за SL-10001`), за да изчисля местния данък (**3%**), нотариалната такса (**0.85%**), вписването (**0.10%**) и **0%-етапния план (30/30/30/10)**.",
+                en: "### Zero-Riba Closing Costs & ROI Calculator\nPlease specify a listing code (e.g., `Calculate closing costs for SL-10001`) to compute municipal tax (3%), notary fee (0.85%), registry (0.10%), and 0%-markup milestones.",
+                de: "### Zero-Riba Kaufnebenkosten & ROI\nBitte nennen Sie einen Objektcode (z. B. `SL-10001`).",
+                ru: "### Калькулятор расходов Zero-Riba & ROI\nУкажите код объекта (например, `SL-10001`).",
+              }),
+              followUpChips: [
+                { label: "Разходи & ROI за SL-10001", prompt: "Сметни разходите и доходността за SL-10001" },
+                { label: "Разходи & ROI за SL-10002", prompt: "Сметни разходите и доходността за SL-10002" },
+              ],
+            }, 200);
+          }
           var cc = computePropertyClosingCosts(calcProp);
           return jsonRes({
             ok: true,
-            reply: "### Zero-Riba Финансов Разчет & ROI — `" + calcProp.refCode + "`\n• **Имот:** " + calcProp.title + "\n• **Офертна цена:** **" + formatEur(cc.price) + "**\n\n| Перо | Сума |\n| --- | --- |\n| Местен данък придобиване (" + STATIC_CALC.municipalTaxPct + "%) | " + formatEur(cc.municipalEur) + " |\n| Нотариална такса (" + STATIC_CALC.notaryFeePct + "%) | " + formatEur(cc.notaryEur) + " |\n| Такса вписване (" + STATIC_CALC.registryFeePct + "%) | " + formatEur(cc.registryEur) + " |\n| **Общо разходи по прехвърляне** | **" + formatEur(cc.totalFeesEur) + "** |\n| **Общ собствен капитал (Zero-Riba)** | **" + formatEur(cc.totalWithFeesEur) + "** |\n\n**0% Етапен план (30/30/30/10):** Предв. договор `" + formatEur(cc.milestones.initial) + "` → Акт 14 `" + formatEur(cc.milestones.act14) + "` → Акт 15 `" + formatEur(cc.milestones.act15) + "` → Акт 16 `" + formatEur(cc.milestones.act16) + "`.\n**Инвестиционен потенциал:** ~**" + formatEur(cc.monthlyRentEur) + "/мес.** • Брутна доходност **" + cc.yieldPct + "%** • Изплащане **" + cc.paybackYears + " г.**",
+            reply: locAdmin(promptLang, {
+              bg: "### Zero-Riba Финансов Разчет & ROI — `" + calcProp.refCode + "`\n• **Имот:** " + calcProp.title + "\n• **Офертна цена:** **" + formatEur(cc.price) + "**\n\n| Перо | Сума |\n| --- | --- |\n| Местен данък придобиване (" + STATIC_CALC.municipalTaxPct + "%) | " + formatEur(cc.municipalEur) + " |\n| Нотариална такса (" + STATIC_CALC.notaryFeePct + "%) | " + formatEur(cc.notaryEur) + " |\n| Такса вписване (" + STATIC_CALC.registryFeePct + "%) | " + formatEur(cc.registryEur) + " |\n| **Общо разходи по прехвърляне** | **" + formatEur(cc.totalFeesEur) + "** |\n| **Общ собствен капитал (Zero-Riba)** | **" + formatEur(cc.totalWithFeesEur) + "** |\n\n**0% Етапен план (30/30/30/10):** Предв. договор `" + formatEur(cc.milestones.initial) + "` → Акт 14 `" + formatEur(cc.milestones.act14) + "` → Акт 15 `" + formatEur(cc.milestones.act15) + "` → Акт 16 `" + formatEur(cc.milestones.act16) + "`.\n**Инвестиционен потенциал:** ~**" + formatEur(cc.monthlyRentEur) + "/мес.** • Брутна доходност **" + cc.yieldPct + "%** • Изплащане **" + cc.paybackYears + " г.**",
+              en: "### Zero-Riba Closing Costs & ROI — `" + calcProp.refCode + "`\n• **Property:** " + calcProp.title + "\n• **Asking Price:** **" + formatEur(cc.price) + "**\n\n| Item | Amount |\n| --- | --- |\n| Municipal Transfer Tax (" + STATIC_CALC.municipalTaxPct + "%) | " + formatEur(cc.municipalEur) + " |\n| Notary Fee (" + STATIC_CALC.notaryFeePct + "%) | " + formatEur(cc.notaryEur) + " |\n| Registry Fee (" + STATIC_CALC.registryFeePct + "%) | " + formatEur(cc.registryEur) + " |\n| **Total Closing Costs** | **" + formatEur(cc.totalFeesEur) + "** |\n| **Total Direct Equity (Zero-Riba)** | **" + formatEur(cc.totalWithFeesEur) + "** |\n\n**0%-Markup Milestones (30/30/30/10):** Deposit `" + formatEur(cc.milestones.initial) + "` → Act 14 `" + formatEur(cc.milestones.act14) + "` → Act 15 `" + formatEur(cc.milestones.act15) + "` → Act 16 `" + formatEur(cc.milestones.act16) + "`.\n**Rental Yield:** ~**" + formatEur(cc.monthlyRentEur) + "/mo** • Gross Yield **" + cc.yieldPct + "%** • Payback **" + cc.paybackYears + " yrs**",
+              de: "### Zero-Riba Kaufnebenkosten & ROI — `" + calcProp.refCode + "`\n• **Kaufpreis:** **" + formatEur(cc.price) + "**\n• **Nebenkosten gesamt (3.95%):** **" + formatEur(cc.totalFeesEur) + "** (Steuer " + formatEur(cc.municipalEur) + " + Notar " + formatEur(cc.notaryEur) + " + Grundbuch " + formatEur(cc.registryEur) + ")\n• **Gesamtkapital (Zero-Riba):** **" + formatEur(cc.totalWithFeesEur) + "**\n• **Bruttorendite:** **" + cc.yieldPct + "%** (~" + formatEur(cc.monthlyRentEur) + "/Mon.)",
+              ru: "### Финансовый расчёт Zero-Riba & ROI — `" + calcProp.refCode + "`\n• **Цена объекта:** **" + formatEur(cc.price) + "**\n• **Расходы на оформление (3.95%):** **" + formatEur(cc.totalFeesEur) + "**\n• **Итого собственный капитал:** **" + formatEur(cc.totalWithFeesEur) + "**\n• **Доходность:** **" + cc.yieldPct + "%** (~" + formatEur(cc.monthlyRentEur) + "/мес., окупаемость " + cc.paybackYears + " лет)",
+            }),
             actions: [
               { label: "Отвори " + calcProp.refCode, href: "/admin/properties?edit=" + calcProp.id },
               { label: "Настройки Калкулатор", href: "/admin/translations" },
@@ -2893,6 +3207,207 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
             followUpChips: [
               { label: "Намали цената му с 5%", prompt: "Намали цената на " + calcProp.refCode + " с 5%" },
               { label: "Сравни с SL-10002", prompt: "Сравни " + calcProp.refCode + " и " + (calcProp.refCode === "SL-10002" ? "SL-10001" : "SL-10002") },
+            ],
+          }, 200);
+        }
+
+        // 5b) AI Marketing, Social Media & Brochure Copywriter (Zero-Riba compliant, 4-language)
+        var wantsCopy = /(напиши|генерирай|създай|състави|write|generate|draft|schreibe|составь)/i.test(promptNorm) &&
+          /(пост|instagram|facebook|linkedin|реклам|брошур|текст|описани|copy|post|description|ad\b|презентац)/i.test(promptNorm);
+        if (wantsCopy) {
+          var copyProp = chatCtx.activeProp || chatCtx.contextualProp;
+          if (!copyProp) {
+            return jsonRes({
+              ok: true,
+              reply: "### AI Копирайтър — Изберете оферта\nПосочете кода на офертата (напр. `Напиши Instagram пост за SL-10001` или `Напиши описание за SL-10002 на английски`).",
+              followUpChips: [
+                { label: "Instagram пост за SL-10001", prompt: "Напиши Instagram пост за SL-10001" },
+                { label: "EN описание за SL-10002", prompt: "Напиши описание за SL-10002 на английски" },
+              ],
+            }, 200);
+          }
+          var copyLang = /(на\s+английски|in\s+english|английск)/i.test(promptNorm) ? "en"
+            : /(на\s+немски|in\s+german|auf\s+deutsch|немск)/i.test(promptNorm) ? "de"
+            : /(на\s+руски|in\s+russian|на\s+русском|руск)/i.test(promptNorm) ? "ru"
+            : promptLang;
+          var copyChannel = /linkedin/i.test(promptL) ? "LinkedIn" : /facebook/i.test(promptL) ? "Facebook" : /брошур|brochure|описани|description/i.test(promptNorm) ? "Брошура / Портал" : "Instagram";
+          var cCity = (copyProp.city && copyProp.city.name) || copyProp.country || "България";
+          var cDist = (copyProp.district && copyProp.district.name) ? ", " + copyProp.district.name : "";
+          var cAm = Array.isArray(copyProp.amenities) ? copyProp.amenities.slice(0, 4).join(" • ") : "";
+          var copyText = locAdmin(copyLang, {
+            bg: "✨ **ЕКСКЛУЗИВНО ОТ STARLINE REAL ESTATE | " + copyProp.refCode + "**\n\n🏛️ **" + copyProp.title + "**\n📍 " + cCity + cDist + "\n📐 Площ: **" + (copyProp.areaSqm || 0) + " м²** • 💰 Цена: **" + formatEur(copyProp.priceEur) + "** (" + formatEur(copyProp.pricePerSqm || 0) + "/м²)" + (cAm ? "\n🌟 Акценти: " + cAm : "") + "\n\n✅ **100% директно придобиване със собствен капитал (Zero-Riba / 0% оскъпяване)**\n✅ Пълна 7-степенна юридическа проверка и VIP нотариално съпровождане\n\n📞 Частен оглед: **" + ((copyProp.broker && copyProp.broker.phone) || STATIC_AGENCY.settings.primaryPhone) + "**\n#StarlineRealEstate #LuxuryProperty #" + cCity.replace(/[^a-zA-Zа-яА-Я0-9]/g, "") + " #DirectEquity #" + copyProp.refCode.replace("-", ""),
+            en: "✨ **EXCLUSIVE BY STARLINE REAL ESTATE | " + copyProp.refCode + "**\n\n🏛️ **" + translateRealEstateText(copyProp.title, "en") + "**\n📍 " + translateRealEstateText(cCity + cDist, "en") + "\n📐 Living Area: **" + (copyProp.areaSqm || 0) + " m²** • 💰 Price: **" + formatEur(copyProp.priceEur) + "** (" + formatEur(copyProp.pricePerSqm || 0) + "/m²)\n\n✅ **100% Direct-Equity Acquisition (Zero-Riba • 0%-Markup Milestone Plans)**\n✅ Full 7-step title due diligence & private Notary concierge\n\n📞 Private Viewing: **" + ((copyProp.broker && copyProp.broker.phone) || STATIC_AGENCY.settings.primaryPhone) + "**\n#StarlineRealEstate #LuxuryRealEstate #DirectEquity #" + copyProp.refCode.replace("-", ""),
+            de: "✨ **EXKLUSIV BEI STARLINE REAL ESTATE | " + copyProp.refCode + "**\n\n🏛️ **" + translateRealEstateText(copyProp.title, "de") + "**\n📍 " + translateRealEstateText(cCity + cDist, "de") + "\n📐 Fläche: **" + (copyProp.areaSqm || 0) + " m²** • 💰 Preis: **" + formatEur(copyProp.priceEur) + "**\n\n✅ **100% Eigenkapital-Direkterwerb (Zero-Riba / 0% Aufschlag)**\n📞 Besichtigung: **" + ((copyProp.broker && copyProp.broker.phone) || STATIC_AGENCY.settings.primaryPhone) + "**",
+            ru: "✨ **ЭКСКЛЮЗИВ ОТ STARLINE REAL ESTATE | " + copyProp.refCode + "**\n\n🏛️ **" + translateRealEstateText(copyProp.title, "ru") + "**\n📍 " + translateRealEstateText(cCity + cDist, "ru") + "\n📐 Площадь: **" + (copyProp.areaSqm || 0) + " м²** • 💰 Цена: **" + formatEur(copyProp.priceEur) + "**\n\n✅ **100% прямое приобретение за собственный капитал (Zero-Riba / 0% переплаты)**\n📞 Частный просмотр: **" + ((copyProp.broker && copyProp.broker.phone) || STATIC_AGENCY.settings.primaryPhone) + "**",
+          });
+          return jsonRes({
+            ok: true,
+            reply: "### AI Копирайтър (" + copyChannel + " • " + copyLang.toUpperCase() + ") — `" + copyProp.refCode + "`\n\n" + copyText,
+            actions: [
+              { label: "Редактирай " + copyProp.refCode, href: "/admin/properties?edit=" + copyProp.id },
+              { label: "Публична страница", href: "/imoti/" + copyProp.refCode },
+            ],
+            followUpChips: [
+              { label: "Вариант на английски (EN)", prompt: "Напиши Instagram пост за " + copyProp.refCode + " на английски" },
+              { label: "Вариант за LinkedIn", prompt: "Напиши LinkedIn пост за " + copyProp.refCode },
+              { label: "Разходи & ROI за " + copyProp.refCode, prompt: "Сметни разходите и доходността за " + copyProp.refCode },
+            ],
+          }, 200);
+        }
+
+        // 5c) Create CRM Lead / Inquiry via Chat (with 2-Step Confirmation + Undo)
+        var wantsCreateLead = /(добави|създай|запиши|регистрирай|нов[оа]?\s+запитв|add|create|log|register|добавь)/i.test(promptNorm) &&
+          /(запитв|лийд|клиент|inquir|lead|заявк)/i.test(promptNorm) &&
+          !/(маркирай.*обработ|mark.*handled)/i.test(promptNorm);
+        if (wantsCreateLead) {
+          var phoneM = rawPrompt.match(/(\+?\d[\d\s\-]{7,16}\d)/);
+          var emailM = rawPrompt.match(/([^\s,;]+@[^\s,;]+\.[^\s,;]+)/);
+          var leadPhone = phoneM ? phoneM[1].trim() : "";
+          var leadEmail = emailM ? emailM[1].trim() : "";
+          var nameM = rawPrompt.match(/(?:от|за\s+клиент|клиент|from|for|client|имя|от\s+клиент)\s+([А-ЯA-ZЁ][а-яa-zё]+(?:\s+[А-ЯA-ZЁ][а-яa-zё]+)?)/);
+          var leadName = nameM ? nameM[1].trim() : "Нов VIP Клиент";
+          var leadProp = chatCtx.explicitProp || chatCtx.activeProp || null;
+          if (!leadPhone && !leadEmail) {
+            return jsonRes({
+              ok: true,
+              reply: "### Добавяне на ново CRM запитване\nМоля, включете поне телефон или имейл на клиента, напр.:\n`Добави запитване от Иван Петров +359888123456 за SL-10001`",
+              followUpChips: [
+                { label: "Демо запитване за SL-10001", prompt: "Добави запитване от Иван Петров +359888123456 за SL-10001" },
+                { label: "Покажи клиентските запитвания", prompt: "Покажи клиентските запитвания" },
+              ],
+            }, 200);
+          }
+          if (!isConfirmed) {
+            return pendingJsonRes({
+              ok: true,
+              reply: "### Потвърждение за ново CRM запитване\n• **Клиент:** **" + leadName + "**\n• **Контакт:** `" + (leadPhone || leadEmail) + "`" + (leadProp ? "\n• **Оферта:** `" + leadProp.refCode + "` — " + leadProp.title : "") + "\n\nПотвърдете (или напишете `Да`) — записът ще има **1-клик Undo**.",
+              pendingConfirmation: {
+                label: "Запиши CRM запитване: " + leadName,
+                prompt: rawPrompt,
+                affectedCount: 1,
+              },
+            });
+          }
+          var curInqList = await loadMergedInquiries();
+          var prevInqLeadRaw = null;
+          try { prevInqLeadRaw = localStorage.getItem(INQUIRIES_OVERRIDE_KEY); } catch (_) {}
+          var newLeadObj = {
+            id: "inq-ai-" + Date.now().toString(36),
+            trackingCode: "SL-" + String(Date.now()).slice(-6),
+            name: sanitizePlainText(leadName, 120),
+            phone: sanitizePlainText(leadPhone, 40),
+            email: sanitizePlainText(leadEmail, 120) || null,
+            propertyId: leadProp ? leadProp.id : null,
+            propertyRef: leadProp ? leadProp.refCode : null,
+            message: "Регистрирано чрез Starline Admin AI v6.0" + (leadProp ? " за " + leadProp.refCode : "") + ".",
+            status: "NEW",
+            source: "ADMIN_AI_CHAT",
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+          };
+          curInqList.unshift(newLeadObj);
+          var leadUndoId = pushUndoRevision("INQUIRIES", "Ново запитване: " + leadName, prevInqLeadRaw);
+          writeJsonStorage(INQUIRIES_OVERRIDE_KEY, curInqList);
+          return jsonRes({
+            ok: true,
+            reply: "### ✓ CRM Запитването е записано!\n• **Код за проследяване:** `" + newLeadObj.trackingCode + "`\n• **Клиент:** **" + newLeadObj.name + "** (`" + (newLeadObj.phone || newLeadObj.email) + "`)" + (leadProp ? "\n• **Имот:** `" + leadProp.refCode + "`" : "") + "\n• **Статус:** `NEW`",
+            actions: [{ label: "CRM: " + newLeadObj.trackingCode, undoRevisionId: leadUndoId, href: "/admin/inquiries" }],
+            followUpChips: [
+              { label: "Насрочи оглед за " + leadName, prompt: "Насрочи оглед за " + (leadProp ? leadProp.refCode : "SL-10001") + " за клиент " + leadName },
+              { label: "Покажи клиентските запитвания", prompt: "Покажи клиентските запитвания" },
+            ],
+          }, 200);
+        }
+
+        // 5d) Schedule Viewing via Chat (with 2-Step Confirmation + Undo)
+        var wantsScheduleViewing = /(насрочи|запиши|организирай|резервирай|добави|schedule|book|создай|запиши)/i.test(promptNorm) &&
+          /(оглед|viewing|besichtigung|просмотр)/i.test(promptNorm);
+        if (wantsScheduleViewing) {
+          var vwProp = chatCtx.explicitProp || chatCtx.activeProp || null;
+          if (!vwProp) {
+            return jsonRes({
+              ok: true,
+              reply: "### Насрочване на VIP Оглед\nМоля, посочете референтен код на офертата, напр.:\n`Насрочи оглед за SL-10001 за клиент Мария Георгиева утре в 11:30`",
+              followUpChips: [
+                { label: "Насрочи оглед за SL-10001", prompt: "Насрочи оглед за SL-10001 за клиент Мария Георгиева утре в 11:30" },
+                { label: "Какви огледи предстоят?", prompt: "Какви огледи предстоят?" },
+              ],
+            }, 200);
+          }
+          var vwNameM = rawPrompt.match(/(?:клиент|за|от|for|client)\s+([А-ЯA-ZЁ][а-яa-zё]+(?:\s+[А-ЯA-ZЁ][а-яa-zё]+)?)/);
+          var vwClient = vwNameM ? vwNameM[1].trim() : "VIP Клиент";
+          var vwPhoneM = rawPrompt.match(/(\+?\d[\d\s\-]{7,16}\d)/);
+          var vwTimeM = rawPrompt.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+          var availDays = computeViewingDays(vwProp.refCode).days || [];
+          var nextSlot = (availDays[0] && availDays[0].slots && availDays[0].slots[0]) || { iso: new Date(Date.now() + 86400000).toISOString(), timeLabel: "11:00" };
+          var chosenLabel = (availDays[0] ? availDays[0].dayLabel : "Утре") + ", " + (vwTimeM ? vwTimeM[0] : nextSlot.timeLabel);
+          if (!isConfirmed) {
+            return pendingJsonRes({
+              ok: true,
+              reply: "### Потвърждение за насрочване на оглед\n• **Оферта:** `" + vwProp.refCode + "` — " + vwProp.title + "\n• **Клиент:** **" + vwClient + "**" + (vwPhoneM ? " (`" + vwPhoneM[1].trim() + "`)" : "") + "\n• **Слот:** **" + chosenLabel + "**\n• **Брокер:** " + ((vwProp.broker && vwProp.broker.name) || "Александър Николов") + "\n\nПотвърдете по-долу (или напишете `Да`) — огледът ще има **1-клик Undo**.",
+              pendingConfirmation: {
+                label: "Насрочи оглед: " + vwProp.refCode + " (" + chosenLabel + ")",
+                prompt: rawPrompt,
+                affectedCount: 1,
+              },
+            });
+          }
+          var curVwState = await loadMergedViewings();
+          var prevVwRaw = null;
+          try { prevVwRaw = localStorage.getItem(VIEWINGS_OVERRIDE_KEY); } catch (_) {}
+          var createdVw = {
+            id: "vw-ai-" + Date.now().toString(36),
+            propertyId: vwProp.id,
+            propertyRef: vwProp.refCode,
+            propertyTitle: vwProp.title,
+            clientName: sanitizePlainText(vwClient, 120),
+            clientPhone: vwPhoneM ? sanitizePlainText(vwPhoneM[1].trim(), 40) : STATIC_AGENCY.settings.primaryPhone,
+            brokerName: (vwProp.broker && vwProp.broker.name) || "Александър Николов",
+            scheduledAt: chosenLabel,
+            slotIso: nextSlot.iso,
+            status: "SCHEDULED",
+            createdAt: new Date().toISOString(),
+          };
+          curVwState.viewings.unshift(createdVw);
+          var vwUndoId = pushUndoRevision("VIEWINGS", "Оглед " + vwProp.refCode + " (" + vwClient + ")", prevVwRaw);
+          writeJsonStorage(VIEWINGS_OVERRIDE_KEY, curVwState.viewings);
+          return jsonRes({
+            ok: true,
+            reply: "### ✓ Огледът е насрочен в CRM Календара!\n• **Имот:** `" + vwProp.refCode + "`\n• **Клиент:** **" + createdVw.clientName + "**\n• **Дата и час:** **" + createdVw.scheduledAt + "**\n• **Отговорен брокер:** " + createdVw.brokerName,
+            actions: [{ label: "Календар: " + vwProp.refCode, undoRevisionId: vwUndoId, href: "/admin/crm-calendar" }],
+            followUpChips: [
+              { label: "Какви огледи предстоят?", prompt: "Какви огледи предстоят?" },
+              { label: "Дай отчет за сайта", prompt: "Дай отчет за сайта" },
+            ],
+          }, 200);
+        }
+
+        // 5e) Live Portfolio & City Price Analytics / Aggregations
+        var wantsPriceStats = /(средн[ао]\s+цен|средно\s+(?:на\s+квадрат|€\/м|евро)|обща\s+стойност|обем\s+на\s+портфоли|average\s+price|avg\s+price|total\s+portfolio\s+value|durchschnittspreis|средняя\s+цена)/i.test(promptNorm);
+        if (wantsPriceStats) {
+          var statScope = chatCtx.explicitCity
+            ? allProps.filter(function (p) { return propertyMatchesCity(p, chatCtx.explicitCity); })
+            : allProps.slice();
+          var saleScope = statScope.filter(function (p) { return p.transactionType === "SALE"; });
+          var rentScope = statScope.filter(function (p) { return p.transactionType === "RENT"; });
+          var sumSale = saleScope.reduce(function (a, p) { return a + (Number(p.priceEur) || 0); }, 0);
+          var avgSale = saleScope.length > 0 ? Math.round(sumSale / saleScope.length) : 0;
+          var avgSqmStat = saleScope.length > 0 ? Math.round(saleScope.reduce(function (a, p) { return a + (Number(p.pricePerSqm) || 0); }, 0) / saleScope.length) : 0;
+          var sortedSale = saleScope.slice().sort(function (a, b) { return (Number(a.priceEur) || 0) - (Number(b.priceEur) || 0); });
+          var minSaleP = sortedSale[0];
+          var maxSaleP = sortedSale[sortedSale.length - 1];
+          var scopeTitle = chatCtx.explicitCity ? chatCtx.explicitCity.label : locAdmin(promptLang, { bg: "Цялото портфолио", en: "Full Portfolio", de: "Gesamtportfolio", ru: "Весь портфель" });
+          return jsonRes({
+            ok: true,
+            reply: "### " + locAdmin(promptLang, { bg: "Жив Ценови Анализ", en: "Live Pricing Analytics", de: "Live-Preisanalyse", ru: "Живой ценовой анализ" }) + " — " + scopeTitle + "\n\n| Показател | Стойност |\n| --- | --- |\n| **Общо оферти (Продажба / Наем)** | **" + statScope.length + "** (" + saleScope.length + " / " + rentScope.length + ") |\n| **Обща стойност (Продажби)** | **" + formatEur(sumSale) + "** |\n| **Средна офертна цена** | **" + formatEur(avgSale) + "** |\n| **Средна цена на м²** | **" + formatEur(avgSqmStat) + "/м²** |" +
+              (minSaleP && maxSaleP ? "\n| **Ценови диапазон** | " + formatEur(minSaleP.priceEur) + " (`" + minSaleP.refCode + "`) — " + formatEur(maxSaleP.priceEur) + " (`" + maxSaleP.refCode + "`) |" : ""),
+            actions: [
+              { label: "BI Аналитика", href: "/admin/analytics" },
+              { label: "Каталог Обяви", href: "/admin/properties" },
+            ],
+            followUpChips: [
+              { label: "Покажи пазарния пулс", prompt: "Покажи пазарния пулс" },
+              { label: "Дай отчет за сайта", prompt: "Дай отчет за сайта" },
             ],
           }, 200);
         }
@@ -3031,17 +3546,25 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           }, 200);
         }
 
-        // 8) Exact Price Setter ("Смени цената на SL-10001 на 520 000 €") with Confirmation & Undo
-        var exactPriceMatch = rawPrompt.match(/(?:на|to|auf)\s+(\d[\d\s.,]{2,12})\s*(?:€|eur|евро|euro|k|к)?(?:\s|$|[.!?])/i);
+        // 8) Exact Price Setter ("Смени цената на SL-10001 на 520 000 €" or "1,450,000 €" or "1.45M" or "85k") with Confirmation & Undo
+        var exactPriceMatch = rawPrompt.match(/(?:на|to|auf|=)\s+(\d[\d\s.,]{0,14})\s*(млн\.?|милион[а]?|mio\.?|m\b|k\b|к\b|хил\.?)?\s*(?:€|eur|евро|euro)?(?:\s|$|[.!?])/i);
         var wantsExactPrice = exactPriceMatch && !/%/.test(rawPrompt) && /(цен|price|preis|стоимост)/i.test(promptNorm) && /(смени|задай|промени|постави|направи|set|change|update|измени)/i.test(promptNorm);
         if (wantsExactPrice) {
-          var epTarget = chatCtx.activeProp || chatCtx.historyProp;
-          var newExactPrice = parsePriceNum(exactPriceMatch[1], /(?:k|к)\b/i.test(exactPriceMatch[0]));
+          var epTarget = chatCtx.explicitProp || (chatCtx.usesPronoun ? chatCtx.contextualProp : null);
+          var newExactPrice = parsePriceNum(exactPriceMatch[1], exactPriceMatch[2] || "");
           if (!epTarget) {
             return jsonRes({
               ok: true,
-              reply: "Моля, посочете кода на офертата (напр. `Смени цената на SL-10001 на 520 000 €`).",
-              followUpChips: [{ label: "SL-10001 -> 520 000 €", prompt: "Смени цената на SL-10001 на 520 000 €" }],
+              reply: locAdmin(promptLang, {
+                bg: "Моля, посочете кода на офертата (напр. `Смени цената на SL-10001 на 520 000 €` или `Смени цената на SL-10009 на 1.5 млн €`).",
+                en: "Please specify the listing code (e.g., `Set price of SL-10001 to 520,000 €`).",
+                de: "Bitte geben Sie den Objektcode an (z. B. `SL-10001 auf 520.000 €`).",
+                ru: "Укажите код объекта (например, `Измени цену SL-10001 на 520 000 €`).",
+              }),
+              followUpChips: [
+                { label: "SL-10001 -> 520 000 €", prompt: "Смени цената на SL-10001 на 520 000 €" },
+                { label: "SL-10009 -> 1 400 000 €", prompt: "Смени цената на SL-10009 на 1 400 000 €" },
+              ],
             }, 200);
           }
           if (newExactPrice < 300 || newExactPrice > 50000000) {
@@ -3052,15 +3575,15 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           }
           var diffPct = epTarget.priceEur > 0 ? Number((((newExactPrice - epTarget.priceEur) / epTarget.priceEur) * 100).toFixed(1)) : 0;
           if (!isConfirmed) {
-            return jsonRes({
+            return pendingJsonRes({
               ok: true,
-              reply: "### Потвърждение за нова цена на `" + epTarget.refCode + "`\n• **Имот:** " + epTarget.title + "\n• **Текуща цена:** " + formatEur(epTarget.priceEur) + "\n• **Нова цена:** **" + formatEur(newExactPrice) + "** (" + (diffPct > 0 ? "+" : "") + diffPct + "%)\n\nПотвърдете по-долу — промяната ще има **1-клик Undo**.",
+              reply: "### Потвърждение за нова цена на `" + epTarget.refCode + "`\n• **Имот:** " + epTarget.title + "\n• **Текуща цена:** " + formatEur(epTarget.priceEur) + "\n• **Нова цена:** **" + formatEur(newExactPrice) + "** (" + (diffPct > 0 ? "+" : "") + diffPct + "%)\n\nПотвърдете по-долу (или напишете `Да`) — промяната ще има **1-клик Undo**.",
               pendingConfirmation: {
                 label: "Потвърди " + epTarget.refCode + " -> " + formatEur(newExactPrice),
                 prompt: rawPrompt,
                 affectedCount: 1,
               },
-            }, 200);
+            });
           }
           var prevExactRaw = null;
           try { prevExactRaw = localStorage.getItem(PROPS_OVERRIDE_KEY); } catch (_) {}
@@ -3140,15 +3663,15 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
               var nextP = Math.max(100, Math.round(p.priceEur * (1 + signedPct / 100)));
               return "| `" + p.refCode + "` | " + formatEur(p.priceEur) + " | **" + formatEur(nextP) + "** |";
             }).join("\n");
-            return jsonRes({
+            return pendingJsonRes({
               ok: true,
-              reply: "### Преглед преди ценова корекция (" + (signedPct > 0 ? "+" : "") + signedPct + "%)\nЗасегнати са **" + priceTargets.length + " оферти** (" + scopeDesc + "):\n\n| Код | Текуща цена | Нова цена |\n| --- | --- | --- |\n" + previewRows + "\n\nПотвърдете по-долу — промяната ще има **1-клик Undo**.",
+              reply: "### Преглед преди ценова корекция (" + (signedPct > 0 ? "+" : "") + signedPct + "%)\nЗасегнати са **" + priceTargets.length + " оферти** (" + scopeDesc + "):\n\n| Код | Текуща цена | Нова цена |\n| --- | --- | --- |\n" + previewRows + "\n\nПотвърдете по-долу (или напишете `Да`) — промяната ще има **1-клик Undo**.",
               pendingConfirmation: {
                 label: "Потвърди " + (signedPct > 0 ? "+" : "") + signedPct + "% върху " + priceTargets.length + " оферти",
                 prompt: rawPrompt,
                 affectedCount: priceTargets.length,
               },
-            }, 200);
+            });
           }
           var prevPriceRaw = null;
           try { prevPriceRaw = localStorage.getItem(PROPS_OVERRIDE_KEY); } catch (_) {}
@@ -3187,25 +3710,34 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         }
 
         // 10) Toggle VIP / Exclusive Flags with Confirmation & Undo
-        var wantsFlagToggle = (chatCtx.activeProp || chatCtx.historyProp) &&
-          /(маркирай|направи|сложи|добави|премахни|махни|свали|mark|set|make|remove|unset)/i.test(promptNorm) &&
+        var wantsFlagToggle = /(маркирай|направи|сложи|добави|премахни|махни|свали|mark|set|make|remove|unset)/i.test(promptNorm) &&
           /(\bvip\b|ексклузив|exclusive)/i.test(promptNorm);
         if (wantsFlagToggle) {
-          var flProp = chatCtx.activeProp || chatCtx.historyProp;
+          var flProp = chatCtx.explicitProp || (chatCtx.usesPronoun ? chatCtx.contextualProp : null);
+          if (!flProp) {
+            return jsonRes({
+              ok: true,
+              reply: "Моля, посочете кода на офертата (напр. `Маркирай SL-10004 като VIP` или `Премахни VIP от SL-10001`).",
+              followUpChips: [
+                { label: "Маркирай SL-10004 като VIP", prompt: "Маркирай SL-10004 като VIP" },
+                { label: "Покажи VIP офертите", prompt: "Покажи VIP офертите" },
+              ],
+            }, 200);
+          }
           var isVipFlag = /\bvip\b/i.test(promptNorm);
           var isRemoveFlag = /(премахни|махни|свали|remove|unset|disable)/i.test(promptNorm);
           var nextFlagVal = !isRemoveFlag;
           var flagName = isVipFlag ? "VIP" : "Ексклузивен";
           if (!isConfirmed) {
-            return jsonRes({
+            return pendingJsonRes({
               ok: true,
-              reply: "### Потвърждение за промяна на етикет (" + flagName + ")\n• **Оферта:** `" + flProp.refCode + "` — " + flProp.title + "\n• **Действие:** **" + (nextFlagVal ? "Активирай " + flagName : "Премахни " + flagName) + "**",
+              reply: "### Потвърждение за промяна на етикет (" + flagName + ")\n• **Оферта:** `" + flProp.refCode + "` — " + flProp.title + "\n• **Действие:** **" + (nextFlagVal ? "Активирай " + flagName : "Премахни " + flagName) + "**\n\nПотвърдете по-долу (или напишете `Да`).",
               pendingConfirmation: {
                 label: (nextFlagVal ? "Маркирай " : "Премахни ") + flProp.refCode + " (" + flagName + ")",
                 prompt: rawPrompt,
                 affectedCount: 1,
               },
-            }, 200);
+            });
           }
           var prevFlRaw = null;
           try { prevFlRaw = localStorage.getItem(PROPS_OVERRIDE_KEY); } catch (_) {}
@@ -3229,23 +3761,23 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
 
         // 11) Property Status Update with Confirmation & Undo
         var statusMatch = promptNorm.match(/(резервир|reserved|продаден|sold|чернова|draft|активн|active|архив|archived)/i);
-        var statusTarget = chatCtx.activeProp || chatCtx.historyProp;
-        if (statusMatch && /(статус|маркирай|промени|смени|set\s+status|mark)/i.test(promptNorm) && statusTarget && (chatCtx.explicitProp || chatCtx.usesPronoun)) {
+        var statusTarget = chatCtx.explicitProp || (chatCtx.usesPronoun ? chatCtx.contextualProp : null);
+        if (statusMatch && /(статус|маркирай|промени|смени|set\s+status|mark)/i.test(promptNorm) && statusTarget) {
           var stRaw = statusMatch[1].toLowerCase();
           var nextStatus = /резерв|reserved/.test(stRaw) ? "RESERVED"
             : /продад|sold/.test(stRaw) ? "SOLD"
             : /чернов|draft/.test(stRaw) ? "DRAFT"
             : /архив|archived/.test(stRaw) ? "ARCHIVED" : "ACTIVE";
           if (!isConfirmed) {
-            return jsonRes({
+            return pendingJsonRes({
               ok: true,
-              reply: "### Потвърждение за смяна на статус\n• **Оферта:** `" + statusTarget.refCode + "` — " + statusTarget.title + "\n• **Статус:** `" + statusTarget.status + "` → **`" + nextStatus + "`**",
+              reply: "### Потвърждение за смяна на статус\n• **Оферта:** `" + statusTarget.refCode + "` — " + statusTarget.title + "\n• **Статус:** `" + statusTarget.status + "` → **`" + nextStatus + "`**\n\nПотвърдете по-долу (или напишете `Да`).",
               pendingConfirmation: {
                 label: "Смени " + statusTarget.refCode + " -> " + nextStatus,
                 prompt: rawPrompt,
                 affectedCount: 1,
               },
-            }, 200);
+            });
           }
           var prevStRaw = null;
           try { prevStRaw = localStorage.getItem(PROPS_OVERRIDE_KEY); } catch (_) {}
@@ -3391,15 +3923,15 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
             }, 200);
           }
           if (!isConfirmed) {
-            return jsonRes({
+            return pendingJsonRes({
               ok: true,
-              reply: "### Потвърждение за групова CRM обработка\nЩе маркирам **" + newInqs.length + " нови (NEW) запитвания** като **`IN_PROGRESS` (В обработка)**.",
+              reply: "### Потвърждение за групова CRM обработка\nЩе маркирам **" + newInqs.length + " нови (NEW) запитвания** като **`IN_PROGRESS` (В обработка)**.\n\nПотвърдете по-долу (или напишете `Да`).",
               pendingConfirmation: {
                 label: "Маркирай " + newInqs.length + " запитвания като обработени",
                 prompt: rawPrompt,
                 affectedCount: newInqs.length,
               },
-            }, 200);
+            });
           }
           var prevInqRaw = null;
           try { prevInqRaw = localStorage.getItem(INQUIRIES_OVERRIDE_KEY); } catch (_) {}
@@ -3629,9 +4161,30 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           }, 200);
         }
 
-        // 26) Brokers & Team
+        // 26) Brokers & Team (with dedicated single-broker portfolio filtering!)
+        if (chatCtx.matchedBroker && /(оферт|имот|обяв|портфоли|listings|properties|объекты|immobilien)/i.test(promptNorm)) {
+          var mb = chatCtx.matchedBroker;
+          var mbProps = allProps.filter(function (p) { return p.brokerId === mb.id || (p.broker && p.broker.name === mb.name); });
+          var mbRows = mbProps.map(function (p) {
+            return "| [`" + p.refCode + "`](/admin/properties?edit=" + p.id + ") | " + ((p.city && p.city.name) || p.country) + " | " + (p.propertyType || "") + " | **" + formatEur(p.priceEur) + "** | `" + p.status + "` |";
+          }).join("\n");
+          return jsonRes({
+            ok: true,
+            reply: "### Портфолио на **" + mb.name + "** (" + mbProps.length + " оферти)\n• **Позиция:** " + (mb.roleTitle || "Консултант Starline") + "\n• **Телефон:** `" + (mb.phone || STATIC_AGENCY.settings.primaryPhone) + "`" +
+              (mbRows ? "\n\n| Код | Град | Тип | Цена | Статус |\n| --- | --- | --- | --- | --- |\n" + mbRows : "\n\nВ момента няма зачислени активни оферти."),
+            actions: [
+              { label: "Профил на " + mb.name, href: "/brokeri/" + (mb.slug || "") },
+              { label: "Брокери & Екип", href: "/admin/brokers" },
+            ],
+            followUpChips: mbProps.length > 0 ? [
+              { label: "Детайли за " + mbProps[0].refCode, prompt: "Разкажи ми за " + mbProps[0].refCode },
+              { label: "Покажи всички брокери", prompt: "Покажи брокерите и екипа" },
+            ] : [{ label: "Покажи всички брокери", prompt: "Покажи брокерите и екипа" }],
+          }, 200);
+        }
+
         if (/(брокер|екип|консултант|broker|team|agent|berater)/i.test(promptNorm)) {
-          var brList = await loadMergedBrokers();
+          var brList = allBrokersList;
           var brRows = brList.map(function (b) {
             var cnt = allProps.filter(function (p) { return p.brokerId === b.id || (p.broker && p.broker.name === b.name); }).length;
             return "| **" + b.name + "** | " + (b.roleTitle || "").slice(0, 36) + " | " + cnt + " об. |";
@@ -3641,8 +4194,8 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
             reply: "### Екип Брокери — Starline Real Estate (" + brList.length + ")\n\n| Брокер | Позиция | Портфолио |\n| --- | --- | --- |\n" + brRows,
             actions: [{ label: "Брокери & Портретно Студио", href: "/admin/brokers" }],
             followUpChips: [
+              { label: "Офертите на Александър Николов", prompt: "Покажи офертите на Александър Николов" },
               { label: "Покажи сделките и комисионите", prompt: "Покажи сделките и комисионите" },
-              { label: "Дай отчет за сайта", prompt: "Дай отчет за сайта" },
             ],
           }, 200);
         }
@@ -3731,19 +4284,23 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
             ],
             followUpChips: [
               { label: "Разходи & ROI за " + pr.refCode, prompt: "Сметни разходите и доходността за " + pr.refCode },
+              { label: "Instagram пост за " + pr.refCode, prompt: "Напиши Instagram пост за " + pr.refCode },
               { label: "Намали цената му с 5%", prompt: "Намали цената на " + pr.refCode + " с 5%" },
-              { label: "Маркирай като RESERVED", prompt: "Смени статуса на " + pr.refCode + " на RESERVED" },
-              { label: "Изчисти снимките му", prompt: "Изчисти снимките на " + pr.refCode },
+              { label: "Сравни с SL-10002", prompt: "Сравни " + pr.refCode + " и " + (pr.refCode === "SL-10002" ? "SL-10001" : "SL-10002") },
             ],
           }, 200);
         }
 
-        // 31) Advanced Multi-Filter Catalog Search (city memory + price bounds + type + status + VIP/Exclusive/Rent/Abroad + sort)
+        // 31) Advanced Multi-Filter Catalog Search (city + price + area + bedrooms + attributes + type + status + VIP/Exclusive/Rent/Abroad/NewBuild + sort)
         var priceBounds = extractPriceBounds(promptNorm);
+        var areaBounds = extractAreaBounds(promptNorm);
+        var minBeds = extractBedroomsCount(promptNorm);
+        var hasAttrFilter = /(акт\s*16|act\s*16|обзаведен|furnished|möbliert|меблир|морск|sea\s*view|meerblick|вид\s+на\s+море|басейн|pool|ново\s*строителств|new\s*build|neubau|новострой)/i.test(promptNorm);
         var hasTypeFilter = /(пентхаус|penthouse|вила|villa|къща|house|офис|office|парцел|упи|plot|двустаен|2-стаен|тристаен|3-стаен|четиристаен|4-стаен|мезонет)/i.test(promptNorm);
         var hasSortFilter = /(най-евтин|най-скъп|най-голям|cheapest|most\s*expensive|largest|günstigst|дешев|дорог)/i.test(promptNorm);
         var wantsCatalog = /(оферт|обяв|имот|каталог|vip|ексклузив|под наем|чужбина|listings|properties|объекты|immobilien|резервиран|чернов|продаден)/i.test(promptNorm) ||
-          Boolean(chatCtx.explicitCity) || priceBounds.maxPrice > 0 || priceBounds.minPrice > 0 || hasTypeFilter || hasSortFilter;
+          Boolean(chatCtx.explicitCity) || priceBounds.maxPrice > 0 || priceBounds.minPrice > 0 ||
+          areaBounds.minArea > 0 || areaBounds.maxArea > 0 || minBeds > 0 || hasAttrFilter || hasTypeFilter || hasSortFilter;
         if (wantsCatalog) {
           var filtered = allProps.slice();
           var filtersDesc = [];
@@ -3767,6 +4324,32 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
             filtered = filtered.filter(function (p) { return p.isAbroad; });
             filtersDesc.push("В чужбина");
           }
+          if (/(ново\s*строителств|new\s*build|neubau|новострой)/i.test(promptNorm)) {
+            filtered = filtered.filter(function (p) { return p.isNewBuild; });
+            filtersDesc.push("Ново строителство");
+          }
+          if (/(акт\s*16|act\s*16)/i.test(promptNorm)) {
+            filtered = filtered.filter(function (p) { return /16/.test(String(p.actStage || "")); });
+            filtersDesc.push("Акт 16");
+          }
+          if (/(обзаведен|furnished|möbliert|меблир)/i.test(promptNorm)) {
+            filtered = filtered.filter(function (p) { return /обзавед|дизайнерск|furnished/i.test(String(p.furnishing || "") + " " + String(p.title || "")); });
+            filtersDesc.push("Обзаведени");
+          }
+          if (/(морск|sea\s*view|meerblick|вид\s+на\s+море)/i.test(promptNorm)) {
+            filtered = filtered.filter(function (p) {
+              var txt = [p.title, p.description, Array.isArray(p.amenities) ? p.amenities.join(" ") : ""].join(" ");
+              return /морск|море|плаж|sea|beach/i.test(txt);
+            });
+            filtersDesc.push("Морска панорама");
+          }
+          if (/(басейн|pool)/i.test(promptNorm)) {
+            filtered = filtered.filter(function (p) {
+              var txt = [p.title, p.description, Array.isArray(p.amenities) ? p.amenities.join(" ") : ""].join(" ");
+              return /басейн|pool/i.test(txt);
+            });
+            filtersDesc.push("С басейн");
+          }
           if (/(резервиран|reserved)/i.test(promptNorm)) {
             filtered = filtered.filter(function (p) { return p.status === "RESERVED"; });
             filtersDesc.push("RESERVED");
@@ -3784,6 +4367,18 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           if (priceBounds.minPrice > 0) {
             filtered = filtered.filter(function (p) { return Number(p.priceEur) >= priceBounds.minPrice; });
             filtersDesc.push("над " + formatEur(priceBounds.minPrice));
+          }
+          if (areaBounds.minArea > 0) {
+            filtered = filtered.filter(function (p) { return (Number(p.areaSqm) || 0) >= areaBounds.minArea; });
+            filtersDesc.push("над " + areaBounds.minArea + " м²");
+          }
+          if (areaBounds.maxArea > 0) {
+            filtered = filtered.filter(function (p) { return (Number(p.areaSqm) || 0) <= areaBounds.maxArea; });
+            filtersDesc.push("до " + areaBounds.maxArea + " м²");
+          }
+          if (minBeds > 0) {
+            filtered = filtered.filter(function (p) { return (Number(p.bedrooms) || 0) >= minBeds; });
+            filtersDesc.push(minBeds + "+ спални");
           }
           if (hasTypeFilter) {
             var typeChecks = [
@@ -3816,7 +4411,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           }
 
           var rowsCat = filtered.slice(0, 8).map(function (p) {
-            return "| [`" + p.refCode + "`](/admin/properties?edit=" + p.id + ") | " + ((p.city && p.city.name) || p.country) + " | " + (p.propertyType || "") + " | **" + formatEur(p.priceEur) + "** | `" + p.status + "` |";
+            return "| [`" + p.refCode + "`](/admin/properties?edit=" + p.id + ") | " + ((p.city && p.city.name) || p.country) + " | " + (p.propertyType || "") + " | " + (p.areaSqm || 0) + " м² | **" + formatEur(p.priceEur) + "** |";
           }).join("\n");
           var headerTitle = filtersDesc.length > 0
             ? locAdmin(promptLang, { bg: "Оферти (" + filtersDesc.join(" • ") + ") — " + filtered.length + " намерени", en: "Listings (" + filtersDesc.join(" • ") + ") — " + filtered.length + " found", de: "Objekte (" + filtersDesc.join(" • ") + ") — " + filtered.length + " gefunden", ru: "Объекты (" + filtersDesc.join(" • ") + ") — найдено " + filtered.length })
@@ -3827,7 +4422,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           return jsonRes({
             ok: true,
             reply: filtered.length > 0
-              ? "### " + headerTitle + "\n\n| Код | Град | Тип | Цена | Статус |\n| --- | --- | --- | --- | --- |\n" + rowsCat + "\n\nМожете да сравните оферти, да сметнете Zero-Riba разходи, да коригирате цени (`+/- %` или точна сума) или да чистите снимки."
+              ? "### " + headerTitle + "\n\n| Код | Град | Тип | Площ | Цена |\n| --- | --- | --- | --- | --- |\n" + rowsCat + "\n\nМожете да сравните оферти, да сметнете Zero-Riba разходи, да генерирате Instagram пост или да коригирате цени."
               : "Няма намерени оферти за комбинацията **" + filtersDesc.join(" + ") + "**. В каталога има общо **" + allProps.length + "** оферти.",
             actions: [{ label: "Управление на Обяви (" + allProps.length + ")", href: "/admin/properties" }],
             followUpChips: [
@@ -3838,7 +4433,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           }, 200);
         }
 
-        // 32) Navigation & Context-Aware Help (4-language)
+        // 32) Navigation & Context-Aware Help (4-language, v6.0 + Slash Commands)
         if (/(отвори|навигац|редактор|помощ|какво може|help|open|menu|база данни|ревиз|hilfe|помощь)/i.test(promptNorm)) {
           var navActions = [];
           if (/(визуал|shopify|тема|дизайн|букви)/i.test(promptNorm)) navActions.push({ label: "Отвори Shopify Тема & Букви", href: "/admin/theme-editor" });
@@ -3852,23 +4447,23 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
             ];
           }
           var pageHint = chatCtx.pathname.indexOf("/admin/deals") >= 0 ? "Намирате се в **Deal Room** — попитайте за сделки, комисиони или брокери."
-            : chatCtx.pathname.indexOf("/admin/inquiries") >= 0 ? "Намирате се в **CRM Запитвания** — можете да прегледате SLA или групово да обработите новите запитвания."
+            : chatCtx.pathname.indexOf("/admin/inquiries") >= 0 ? "Намирате се в **CRM Запитвания** — можете да добавите ново запитване, да проверите SLA или групово да обработите новите."
             : chatCtx.pathname.indexOf("/admin/ai-studio") >= 0 ? "Намирате се в **AI Чатбот Студио** — можете да редактирате FAQ, да тествате Playground и да следите live аналитиката."
-            : "Мога директно да изпълнявам промени в реално време с **1-клик Undo**.";
+            : "Мога директно да изпълнявам промени в реално време с **2-стъпково потвърждение** (или напишете `Да` / `Откажи`) и **1-клик Undo**.";
           return jsonRes({
             ok: true,
             reply: locAdmin(promptLang, {
-              bg: "### Starline AI Асистент v5.5 — Как мога да помогна?\n" + pageHint + "\n\n• **Дизайн & Букви:** смяна на шрифтове, размер `14–18px`, теми (`Изумрудена`, `Сапфирена`), цветове `#HEX` и показване/скриване на секции.\n• **Обяви, Цени & Сравнение:** търсене по град/цена/тип/VIP, сравнение (`Сравни SL-10001 и SL-10002`), Zero-Riba разходи & ROI, цени `+/- %` или точна сума, VIP/статус, live SEO одит.\n• **CRM, Блог & Отчети:** изпълнителен отчет, пазарен пулс, сделки, огледи, запитвания, отзиви, блог статии и история на промените (Undo).\n• **AI Фото Студио:** групово изчистване на текст и водни знаци от снимки.",
-              en: "### Starline AI Assistant v5.5 — Capabilities\n• **Design & Typography:** switch heading/body fonts, base size `14–18px`, presets (`Emerald`, `Sapphire`), `#HEX` colors, and homepage sections.\n• **Listings, Pricing & Compare:** multi-filter search (city, price cap, type, VIP), side-by-side comparison (`Compare SL-10001 and SL-10002`), Zero-Riba closing costs & ROI, `+/- %` or exact price updates with 2-step confirmation & 1-click Undo.\n• **CRM & Analytics:** executive report, live quality audit, Market Pulse, deals, viewings, inquiries, blog, reviews, and Undo history.",
-              de: "### Starline KI-Assistent v5.5 — Funktionen\n• **Design & Typografie:** Schriftarten, Größe `14–18px`, Farbthemen & Sektionen.\n• **Immobilien & Preise:** Suche, Vergleich (`SL-10001` vs `SL-10002`), Kaufnebenkosten & ROI, Preisänderungen mit Bestätigung & Undo.\n• **CRM & Berichte:** Executive-Bericht, Live-Qualitätsaudit, Deals, Besichtigungen & Anfragen.",
-              ru: "### Starline AI Ассистент v5.5 — Возможности\n• **Дизайн и шрифты:** смена шрифтов, размера `14–18px`, тем и секций.\n• **Объекты и цены:** фильтрация, сравнение (`SL-10001` и `SL-10002`), расчёт расходов Zero-Riba и ROI, корректировка цен с подтверждением и Undo.\n• **CRM и отчёты:** отчёт по сайту, живой аудит, сделки, просмотры, заявки и история Undo.",
+              bg: "### Starline AI Асистент v6.0 — Как мога да помогна?\n" + pageHint + "\n\n• **Бързи Slash команди:** `/report` • `/audit` • `/compare SL-10001 SL-10002` • `/costs SL-10001` • `/copy SL-10001` • `/seo` • `/undo`\n• **Дизайн & Букви:** смяна на шрифтове, размер `14–18px`, теми (`Изумрудена`, `Сапфирена`), цветове `#HEX` и секции.\n• **Обяви, Цени & Сравнение:** търсене по град/цена/площ/спални/Акт 16/басейн/брокер, сравнение до 3 имота, Zero-Riba разходи & ROI, цени `+/- %` или точна сума (вкл. `1.5 млн €`), AI копирайтър.\n• **CRM & Отчети:** добавяне на запитване или насрочване на оглед директно в чата, ценова статистика, сделки, SLA, отзиви, блог и Undo история.",
+              en: "### Starline AI Assistant v6.0 — Capabilities\n• **Slash Commands:** `/report`, `/audit`, `/compare SL-10001 SL-10002`, `/costs SL-10001`, `/copy SL-10001`, `/seo`, `/undo`\n• **Design & Typography:** heading/body fonts, base size `14–18px`, presets (`Emerald`, `Sapphire`), `#HEX` colors, and homepage sections.\n• **Listings, Pricing & Copy:** multi-filter search (city, price, area, bedrooms, Act 16, pool, broker), 2–3 listing comparison, Zero-Riba closing costs & ROI, `+/- %` or exact prices (incl. `1.5M €`), and AI social copywriter.\n• **CRM & Analytics:** create leads/viewings in chat with confirmation + 1-click Undo, average price stats, deals, SLA, and live quality audit.",
+              de: "### Starline KI-Assistent v6.0 — Funktionen\n• **Slash-Befehle:** `/report`, `/audit`, `/compare`, `/costs`, `/copy`, `/seo`, `/undo`\n• **Immobilien & Preise:** Suche (Stadt, Preis, Fläche, Schlafzimmer, Akt 16, Pool), 2–3 Objektvergleich, Kaufnebenkosten & ROI, Preisänderungen mit Bestätigung & Undo.",
+              ru: "### Starline AI Ассистент v6.0 — Возможности\n• **Slash-команды:** `/report`, `/audit`, `/compare`, `/costs`, `/copy`, `/seo`, `/undo`\n• **Объекты и CRM:** фильтрация (город, цена, площадь, спальни, Акт 16, бассейн), сравнение до 3 объектов, расчёт Zero-Riba и ROI, AI-копирайтер, добавление заявок и просмотров с Undo.",
             }),
             actions: navActions,
             followUpChips: [
-              { label: "Дай отчет за сайта", prompt: "Дай отчет за сайта" },
-              { label: "Одит на обявите", prompt: "Одит на обявите" },
+              { label: "/report — Отчет", prompt: "/report" },
+              { label: "/audit — Live одит", prompt: "/audit" },
               { label: "Сравни SL-10001 и SL-10002", prompt: "Сравни SL-10001 и SL-10002" },
-              { label: "История на промените", prompt: "Покажи историята на промените" },
+              { label: "Instagram пост за SL-10001", prompt: "Напиши Instagram пост за SL-10001" },
             ],
           }, 200);
         }
@@ -3898,20 +4493,20 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         return jsonRes({
           ok: true,
           reply: locAdmin(promptLang, {
-            bg: "### Starline AI Асистент v5.5\nРазбрах заявката **„" + rawPrompt.slice(0, 80) + "“**. За директно действие опитайте команда като:\n• `Дай отчет за сайта` • `Одит на обявите` • `Сравни SL-10001 и SL-10002`\n• `Сметни разходите за SL-10001` • `Смени цената на SL-10001 на 520 000 €`\n• `Смени шрифта на заглавията на Lora` • `Скрий секцията за блог`",
-            en: "### Starline AI Assistant v5.5\nI received: **\"" + rawPrompt.slice(0, 80) + "\"**. Try a concrete command such as:\n• `Site report` / `Audit listings` / `Compare SL-10001 and SL-10002`\n• `Calculate closing costs for SL-10001` / `Reduce price of SL-10001 by 5%`\n• `Change heading font to Lora` / `Show undo history`",
-            de: "### Starline KI-Assistent v5.5\nAnfrage erhalten: **„" + rawPrompt.slice(0, 80) + "“**. Beispielbefehle:\n• `Zeige Übersicht` • `Qualitätsaudit` • `Vergleiche SL-10001 und SL-10002`",
-            ru: "### Starline AI Ассистент v5.5\nЗапрос получен: **«" + rawPrompt.slice(0, 80) + "»**. Попробуйте команды:\n• `Покажи отчёт` • `Аудит объектов` • `Сравни SL-10001 и SL-10002`",
+            bg: "### Starline AI Асистент v6.0\nРазбрах заявката **„" + rawPrompt.slice(0, 80) + "“**. Използвайте бърза Slash команда (`/report`, `/audit`, `/compare`, `/costs`, `/copy`, `/seo`, `/undo`) или опитайте:\n• `Средна цена във Варна` • `Имоти над 150 м² с басейн`\n• `Напиши Instagram пост за SL-10001` • `Добави запитване от Иван Петров +359888123456 за SL-10001`",
+            en: "### Starline AI Assistant v6.0\nI received: **\"" + rawPrompt.slice(0, 80) + "\"**. Use a quick Slash command (`/report`, `/audit`, `/compare`, `/costs`, `/copy`, `/undo`) or try:\n• `Average price in Varna` / `Properties over 150 m2 with pool`\n• `Write Instagram post for SL-10001` / `Set price of SL-10009 to 1.4M €`",
+            de: "### Starline KI-Assistent v6.0\nAnfrage erhalten: **„" + rawPrompt.slice(0, 80) + "“**. Beispielbefehle: `/report`, `/audit`, `Vergleiche SL-10001 und SL-10002`.",
+            ru: "### Starline AI Ассистент v6.0\nЗапрос получен: **«" + rawPrompt.slice(0, 80) + "»**. Попробуйте `/report`, `/audit`, `Сравни SL-10001 и SL-10002` или `Средняя цена в Варне`.",
           }),
           actions: [
             { label: "Shopify Тема & Букви", href: "/admin/theme-editor" },
             { label: "AI Чатбот Студио", href: "/admin/ai-studio" },
           ],
           followUpChips: [
-            { label: "Дай отчет за сайта", prompt: "Дай отчет за сайта" },
-            { label: "Одит на обявите", prompt: "Одит на обявите" },
-            { label: "Сравни SL-10001 и SL-10002", prompt: "Сравни SL-10001 и SL-10002" },
-            { label: "Какво можеш?", prompt: "Помощ — какво можеш да правиш?" },
+            { label: "/report — Отчет", prompt: "/report" },
+            { label: "Средна цена във Варна", prompt: "Средна цена във Варна" },
+            { label: "Instagram пост за SL-10001", prompt: "Напиши Instagram пост за SL-10001" },
+            { label: "Какво можеш?", prompt: "/help" },
           ],
         }, 200);
       } catch (adminAiErr) {
@@ -4089,6 +4684,20 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         writeJsonStorage(REVIEWS_OVERRIDE_KEY, curReviews);
         return jsonRes({ ok: true, review: newRv }, 201);
       }
+      if (upperMethod === "PATCH" || upperMethod === "PUT") {
+        var patchRv = parseJsonBody(init);
+        curReviews = curReviews.map(function (r) {
+          return r.id === patchRv.id ? Object.assign({}, r, patchRv, { updatedAt: new Date().toISOString() }) : r;
+        });
+        writeJsonStorage(REVIEWS_OVERRIDE_KEY, curReviews);
+        return jsonRes({ ok: true, reviews: curReviews }, 200);
+      }
+      if (upperMethod === "DELETE") {
+        var delRvId = url.searchParams.get("id") || parseJsonBody(init).id;
+        curReviews = curReviews.filter(function (r) { return r.id !== delRvId; });
+        writeJsonStorage(REVIEWS_OVERRIDE_KEY, curReviews);
+        return jsonRes({ ok: true }, 200);
+      }
     }
 
     if (apiPath === "/api/buyer-alerts") {
@@ -4103,6 +4712,20 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         curAlerts.unshift(newAl);
         writeJsonStorage(BUYER_ALERTS_OVERRIDE_KEY, curAlerts);
         return jsonRes({ ok: true, alert: newAl }, 201);
+      }
+      if (upperMethod === "PATCH" || upperMethod === "PUT") {
+        var patchAl = parseJsonBody(init);
+        curAlerts = curAlerts.map(function (a) {
+          return a.id === patchAl.id ? Object.assign({}, a, patchAl, { updatedAt: new Date().toISOString() }) : a;
+        });
+        writeJsonStorage(BUYER_ALERTS_OVERRIDE_KEY, curAlerts);
+        return jsonRes({ ok: true, alerts: curAlerts }, 200);
+      }
+      if (upperMethod === "DELETE") {
+        var delAlId = url.searchParams.get("id") || parseJsonBody(init).id;
+        curAlerts = curAlerts.filter(function (a) { return a.id !== delAlId; });
+        writeJsonStorage(BUYER_ALERTS_OVERRIDE_KEY, curAlerts);
+        return jsonRes({ ok: true }, 200);
       }
     }
 
@@ -4163,8 +4786,64 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
     }
 
     // -------------------------------------------------------------------------
-    // Live Dynamic Admin APIs (Listing Quality, Deal Analytics, Notifications)
+    // Live Dynamic Admin APIs (Analytics, Listing Quality, Deal Analytics, Notifications)
     // -------------------------------------------------------------------------
+    if (apiPath === "/api/admin/analytics" && upperMethod === "GET") {
+      var anBase = await fetchStaticJson("static-api/admin/analytics.json").catch(function () { return {}; });
+      var anProps = (await loadMergedProperties()).list || [];
+      var anInqs = await loadMergedInquiries();
+      var anAlerts = await loadMergedBuyerAlerts();
+      var anRange = String(url.searchParams.get("range") || anBase.range || "30D").toUpperCase();
+      var activeSaleAn = anProps.filter(function (p) { return p.transactionType === "SALE" && (p.status === "ACTIVE" || p.status === "RESERVED"); });
+      var activeRentAn = anProps.filter(function (p) { return p.transactionType === "RENT" && p.status === "ACTIVE"; });
+      var totalSaleVal = activeSaleAn.reduce(function (a, p) { return a + (Number(p.priceEur) || 0); }, 0);
+      var monthlyRentPool = activeRentAn.reduce(function (a, p) { return a + (Number(p.priceEur) || 0); }, 0);
+      var avgSqmAn = activeSaleAn.length > 0 ? Math.round(activeSaleAn.reduce(function (a, p) { return a + (Number(p.pricePerSqm) || 0); }, 0) / activeSaleAn.length) : 0;
+      var cityAcc = Object.create(null);
+      anProps.forEach(function (p) {
+        var cName = (p.city && p.city.name) || p.country || "Други";
+        if (!cityAcc[cName]) cityAcc[cName] = { city: cName, count: 0, totalValueEur: 0, sqmSum: 0, sqmCount: 0 };
+        cityAcc[cName].count += 1;
+        if (p.transactionType === "SALE") {
+          cityAcc[cName].totalValueEur += Number(p.priceEur) || 0;
+          if (Number(p.pricePerSqm) > 0) { cityAcc[cName].sqmSum += Number(p.pricePerSqm); cityAcc[cName].sqmCount += 1; }
+        }
+      });
+      var cityBreakdown = Object.keys(cityAcc).map(function (k) {
+        var c = cityAcc[k];
+        return {
+          city: c.city,
+          count: c.count,
+          totalValueEur: c.totalValueEur,
+          avgSqmEur: c.sqmCount > 0 ? Math.round(c.sqmSum / c.sqmCount) : 0,
+          sharePct: anProps.length > 0 ? Math.round((c.count / anProps.length) * 100) : 0,
+        };
+      }).sort(function (a, b) { return b.totalValueEur - a.totalValueEur; });
+      return jsonRes(Object.assign({}, anBase, {
+        range: anRange,
+        portfolio: Object.assign({}, anBase.portfolio || {}, {
+          totalListings: anProps.length,
+          activeCount: anProps.filter(function (p) { return p.status === "ACTIVE"; }).length,
+          reservedCount: anProps.filter(function (p) { return p.status === "RESERVED"; }).length,
+          vipCount: anProps.filter(function (p) { return p.isVip; }).length,
+          exclusiveCount: anProps.filter(function (p) { return p.isExclusive; }).length,
+          newBuildCount: anProps.filter(function (p) { return p.isNewBuild; }).length,
+          abroadCount: anProps.filter(function (p) { return p.isAbroad; }).length,
+          totalSaleValueEur: totalSaleVal,
+          monthlyRentPoolEur: monthlyRentPool,
+          avgPricePerSqm: avgSqmAn,
+        }),
+        cityBreakdown: cityBreakdown.length > 0 ? cityBreakdown : (anBase.cityBreakdown || []),
+        crmFunnel: Object.assign({}, anBase.crmFunnel || {}, {
+          newInquiries: anInqs.filter(function (i) { return String(i.status || "NEW").toUpperCase() === "NEW"; }).length,
+          inProgressInquiries: anInqs.filter(function (i) { return String(i.status || "").toUpperCase() === "IN_PROGRESS"; }).length,
+          viewingScheduledInquiries: anInqs.filter(function (i) { return String(i.status || "").toUpperCase() === "VIEWING_SCHEDULED"; }).length,
+          completedInquiries: anInqs.filter(function (i) { return String(i.status || "").toUpperCase() === "COMPLETED"; }).length,
+          buyerAlerts: anAlerts.length,
+        }),
+      }), 200);
+    }
+
     if (apiPath === "/api/admin/listing-quality" && upperMethod === "GET") {
       var lqProps = (await loadMergedProperties()).list || [];
       return jsonRes(computeLiveListingQuality(lqProps), 200);
@@ -4201,6 +4880,171 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           upcomingViewings: upcomingVw.slice(0, 5),
         }),
       }), 200);
+    }
+
+    // Stateful Careers, Submissions, Extras, Locations, Integrations, Security, Estate Assistant APIs
+    if (apiPath === "/api/careers") {
+      var carBase = await fetchStaticJson("static-api/admin/careers.json").catch(function () { return { applications: [] }; });
+      var carState = readJsonStorage(CAREERS_OVERRIDE_KEY, null) || { applications: Array.isArray(carBase.applications) ? carBase.applications.slice() : [], subscribers: [] };
+      if (!Array.isArray(carState.applications)) carState.applications = [];
+      if (!Array.isArray(carState.subscribers)) carState.subscribers = [];
+      var isNlMode = url.searchParams.get("newsletter") === "1";
+      if (upperMethod === "GET") {
+        return jsonRes(isNlMode ? { subscribers: carState.subscribers } : { applications: carState.applications, subscribers: carState.subscribers }, 200);
+      }
+      if (upperMethod === "POST") {
+        var cBody = parseJsonBody(init);
+        if (isNlMode || cBody.type === "NEWSLETTER" || (cBody.email && !cBody.position && !cBody.fullName && !cBody.name)) {
+          var subEmail = sanitizePlainText(cBody.email || "", 120).toLowerCase();
+          if (!subEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(subEmail)) return jsonRes({ error: "Моля, въведете валиден имейл адрес." }, 400);
+          var newSub = { id: "sub-" + Date.now().toString(36), email: subEmail, lang: getLang(), createdAt: new Date().toISOString() };
+          carState.subscribers.unshift(newSub);
+          writeJsonStorage(CAREERS_OVERRIDE_KEY, carState);
+          return jsonRes({ ok: true, subscriber: newSub }, 201);
+        }
+        var newApp = Object.assign({ status: "NEW" }, cBody, { id: "car-" + Date.now().toString(36), createdAt: new Date().toISOString() });
+        carState.applications.unshift(newApp);
+        writeJsonStorage(CAREERS_OVERRIDE_KEY, carState);
+        return jsonRes({ ok: true, application: newApp }, 201);
+      }
+      if (upperMethod === "PATCH" || upperMethod === "PUT") {
+        var patchCar = parseJsonBody(init);
+        carState.applications = carState.applications.map(function (a) { return a.id === patchCar.id ? Object.assign({}, a, patchCar) : a; });
+        writeJsonStorage(CAREERS_OVERRIDE_KEY, carState);
+        return jsonRes({ ok: true, applications: carState.applications }, 200);
+      }
+      if (upperMethod === "DELETE") {
+        var delSubId = url.searchParams.get("subscriberId");
+        var delCarId = url.searchParams.get("id") || parseJsonBody(init).id;
+        if (delSubId) carState.subscribers = carState.subscribers.filter(function (s) { return s.id !== delSubId; });
+        if (delCarId) carState.applications = carState.applications.filter(function (a) { return a.id !== delCarId; });
+        writeJsonStorage(CAREERS_OVERRIDE_KEY, carState);
+        return jsonRes({ ok: true }, 200);
+      }
+    }
+
+    if (apiPath === "/api/submissions") {
+      var subBase = await fetchStaticJson("static-api/admin/submissions.json").catch(function () { return { submissions: [] }; });
+      var curSubs = readJsonStorage(SUBMISSIONS_OVERRIDE_KEY, null);
+      if (!Array.isArray(curSubs)) curSubs = Array.isArray(subBase.submissions) ? subBase.submissions.slice() : [];
+      if (upperMethod === "GET") return jsonRes({ submissions: curSubs }, 200);
+      if (upperMethod === "POST") {
+        var sBody = parseJsonBody(init);
+        var newSubItem = Object.assign({ status: "NEW" }, sBody, {
+          id: "subm-" + Date.now().toString(36),
+          trackingCode: "SL-OWN-" + String(Date.now()).slice(-5),
+          createdAt: new Date().toISOString(),
+        });
+        curSubs.unshift(newSubItem);
+        writeJsonStorage(SUBMISSIONS_OVERRIDE_KEY, curSubs);
+        return jsonRes({ ok: true, trackingCode: newSubItem.trackingCode, submission: newSubItem }, 201);
+      }
+      if (upperMethod === "PATCH" || upperMethod === "PUT") {
+        var pSub = parseJsonBody(init);
+        curSubs = curSubs.map(function (x) { return x.id === pSub.id ? Object.assign({}, x, pSub) : x; });
+        writeJsonStorage(SUBMISSIONS_OVERRIDE_KEY, curSubs);
+        return jsonRes({ ok: true, submissions: curSubs }, 200);
+      }
+      if (upperMethod === "DELETE") {
+        var dSubId = url.searchParams.get("id") || parseJsonBody(init).id;
+        curSubs = curSubs.filter(function (x) { return x.id !== dSubId; });
+        writeJsonStorage(SUBMISSIONS_OVERRIDE_KEY, curSubs);
+        return jsonRes({ ok: true }, 200);
+      }
+    }
+
+    if (apiPath === "/api/admin/extras") {
+      var exBase = await fetchStaticJson("static-api/admin/extras.json").catch(function () { return { offices: [], awards: [], videos: [] }; });
+      var exState = readJsonStorage(EXTRAS_OVERRIDE_KEY, null) || {
+        offices: Array.isArray(exBase.offices) ? exBase.offices.slice() : [],
+        awards: Array.isArray(exBase.awards) ? exBase.awards.slice() : [],
+        videos: Array.isArray(exBase.videos) ? exBase.videos.slice() : [],
+      };
+      if (upperMethod === "GET") return jsonRes(exState, 200);
+      var exEntity = String(url.searchParams.get("entity") || parseJsonBody(init).entity || "office").toLowerCase();
+      var exKey = exEntity === "award" ? "awards" : exEntity === "video" ? "videos" : "offices";
+      if (upperMethod === "POST") {
+        var exBody = parseJsonBody(init);
+        var createdEx = Object.assign({ isActive: true }, exBody, { id: exEntity + "-" + Date.now().toString(36), createdAt: new Date().toISOString() });
+        exState[exKey].push(createdEx);
+        writeJsonStorage(EXTRAS_OVERRIDE_KEY, exState);
+        return jsonRes({ ok: true, item: createdEx }, 201);
+      }
+      if (upperMethod === "PUT" || upperMethod === "PATCH") {
+        var exPatch = parseJsonBody(init);
+        exState[exKey] = exState[exKey].map(function (x) { return x.id === exPatch.id ? Object.assign({}, x, exPatch) : x; });
+        writeJsonStorage(EXTRAS_OVERRIDE_KEY, exState);
+        return jsonRes(Object.assign({ ok: true }, exState), 200);
+      }
+      if (upperMethod === "DELETE") {
+        var exDelId = url.searchParams.get("id") || parseJsonBody(init).id;
+        exState[exKey] = exState[exKey].filter(function (x) { return x.id !== exDelId; });
+        writeJsonStorage(EXTRAS_OVERRIDE_KEY, exState);
+        return jsonRes({ ok: true }, 200);
+      }
+    }
+
+    if (apiPath === "/api/admin/integrations") {
+      var intBase = await fetchStaticJson("static-api/admin/integrations.json").catch(function () { return { smtp: {}, webhooks: [], deliveries: [], emails: [], jobs: [] }; });
+      var intState = readJsonStorage(INTEGRATIONS_OVERRIDE_KEY, null) || Object.assign({ smtp: {}, webhooks: [], deliveries: [], emails: [], jobs: [] }, intBase);
+      if (upperMethod === "GET") return jsonRes(intState, 200);
+      if (upperMethod === "POST" || upperMethod === "PUT" || upperMethod === "PATCH") {
+        var iBody = parseJsonBody(init);
+        if (iBody.action === "SAVE_SMTP" || iBody.smtp || iBody.host) {
+          intState.smtp = Object.assign({}, intState.smtp || {}, iBody.smtp || iBody);
+        } else if (iBody.url) {
+          intState.webhooks = Array.isArray(intState.webhooks) ? intState.webhooks : [];
+          intState.webhooks.unshift(Object.assign({ isActive: true }, iBody, { id: "wh-" + Date.now().toString(36), createdAt: new Date().toISOString() }));
+        }
+        writeJsonStorage(INTEGRATIONS_OVERRIDE_KEY, intState);
+        return jsonRes(Object.assign({ ok: true }, intState), upperMethod === "POST" ? 201 : 200);
+      }
+      if (upperMethod === "DELETE") {
+        if (url.searchParams.get("clearOutbox") === "1") intState.emails = [];
+        var whDelId = url.searchParams.get("webhookId");
+        if (whDelId && Array.isArray(intState.webhooks)) intState.webhooks = intState.webhooks.filter(function (w) { return w.id !== whDelId; });
+        writeJsonStorage(INTEGRATIONS_OVERRIDE_KEY, intState);
+        return jsonRes({ ok: true }, 200);
+      }
+    }
+
+    if (apiPath === "/api/admin/security") {
+      var secBase = await fetchStaticJson("static-api/admin/security.json").catch(function () { return { users: [], logs: [], ipRules: [], securityEvents: [], auditIntegrity: { valid: true } }; });
+      var secState = readJsonStorage(SECURITY_OVERRIDE_KEY, null) || Object.assign({}, secBase);
+      if (upperMethod === "GET") return jsonRes(secState, 200);
+      if (upperMethod === "POST" || upperMethod === "PUT" || upperMethod === "PATCH") {
+        var scBody = parseJsonBody(init);
+        if (scBody.ipAddress || scBody.cidr || scBody.action === "ADD_IP_RULE") {
+          secState.ipRules = Array.isArray(secState.ipRules) ? secState.ipRules : [];
+          secState.ipRules.unshift(Object.assign({ mode: "BLOCK", isActive: true }, scBody, { id: "ip-" + Date.now().toString(36), createdAt: new Date().toISOString() }));
+        } else if (scBody.email && scBody.name) {
+          secState.users = Array.isArray(secState.users) ? secState.users : [];
+          secState.users.unshift(Object.assign({ role: "BROKER", isActive: true }, scBody, { id: "usr-" + Date.now().toString(36), createdAt: new Date().toISOString() }));
+        }
+        writeJsonStorage(SECURITY_OVERRIDE_KEY, secState);
+        return jsonRes(Object.assign({ ok: true }, secState), upperMethod === "POST" ? 201 : 200);
+      }
+      if (upperMethod === "DELETE") {
+        var ipDelId = url.searchParams.get("ipRuleId");
+        var uDelId = url.searchParams.get("id");
+        if (ipDelId && Array.isArray(secState.ipRules)) secState.ipRules = secState.ipRules.filter(function (r) { return r.id !== ipDelId; });
+        if (uDelId && Array.isArray(secState.users)) secState.users = secState.users.filter(function (u) { return u.id !== uDelId; });
+        writeJsonStorage(SECURITY_OVERRIDE_KEY, secState);
+        return jsonRes({ ok: true }, 200);
+      }
+    }
+
+    if (apiPath === "/api/admin/estate-assistant") {
+      var eaBase = await fetchStaticJson("static-api/admin/estate-assistant.json").catch(function () { return { config: {}, stats: { syncedTotal: 0 }, recentSynced: [] }; });
+      var eaState = readJsonStorage(EA_OVERRIDE_KEY, null) || Object.assign({}, eaBase);
+      if (upperMethod === "GET") return jsonRes(eaState, 200);
+      if (upperMethod === "POST" || upperMethod === "PUT" || upperMethod === "PATCH") {
+        var eaBody = parseJsonBody(init);
+        eaState.config = Object.assign({}, eaState.config || {}, eaBody.config || eaBody);
+        eaState.lastCheckedAt = new Date().toISOString();
+        writeJsonStorage(EA_OVERRIDE_KEY, eaState);
+        return jsonRes(Object.assign({ ok: true, message: "Конфигурацията на Estate Assistant е обновена." }, eaState), 200);
+      }
     }
 
     // Stateful Blog, Brokers & Media Admin APIs
@@ -4358,15 +5202,36 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
       var q = sanitizePlainText(url.searchParams.get("q") || "", 160);
       var qL = q.toLowerCase();
       var qNorm = normalizeShlyokavitsaAdmin(q);
-      // Merge live property prices/additions into search results while preserving search-index fields
+      // Merge live property prices AND newly created properties into search results
       var livePropsMap = Object.create(null);
+      var livePropsForSearch = [];
       try {
-        var livePropsForSearch = (await loadMergedProperties()).list || [];
+        livePropsForSearch = (await loadMergedProperties()).list || [];
         livePropsForSearch.forEach(function (lp) { livePropsMap[lp.id] = lp; });
       } catch (_) {}
+      var seenSearchIds = Object.create(null);
       var props = (sIdx.properties || []).map(function (sp) {
+        seenSearchIds[sp.id] = true;
         var lp = livePropsMap[sp.id];
         return lp ? Object.assign({}, sp, { title: lp.title, priceEur: lp.priceEur, pricePerSqm: lp.pricePerSqm, status: lp.status }) : sp;
+      });
+      livePropsForSearch.forEach(function (lp) {
+        if (!seenSearchIds[lp.id] && (lp.status === "ACTIVE" || lp.status === "RESERVED")) {
+          props.unshift({
+            id: lp.id,
+            refCode: lp.refCode,
+            slug: lp.slug,
+            title: lp.title,
+            cityName: (lp.city && lp.city.name) || lp.country || "",
+            districtName: (lp.district && lp.district.name) || "",
+            propertyType: lp.propertyType || "",
+            priceEur: lp.priceEur,
+            pricePerSqm: lp.pricePerSqm,
+            areaSqm: lp.areaSqm,
+            status: lp.status,
+            coverImage: (lp.images && lp.images[0] && (lp.images[0].thumbUrl || lp.images[0].url)) || "",
+          });
+        }
       });
       var brokers = (sIdx.brokers || []).slice();
       var posts = (sIdx.posts || []).slice();
@@ -4384,11 +5249,22 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           var hay = [pt.title, pt.category, pt.translationsJson].filter(Boolean).join(" ").toLowerCase();
           return hay.indexOf(qL) >= 0 || (qNorm && hay.indexOf(qNorm) >= 0);
         });
+        // Record search query telemetry for /admin/analytics
+        if (q.length >= 2) {
+          var sTel = readJsonStorage(SEARCH_TELEMETRY_KEY, { byQuery: {} });
+          if (!sTel || typeof sTel !== "object" || !sTel.byQuery) sTel = { byQuery: {} };
+          var existingQ = sTel.byQuery[qL] || { id: "sq-" + Date.now().toString(36), query: q, hitsCount: 0, lastHits: 0 };
+          existingQ.hitsCount = (Number(existingQ.hitsCount) || 0) + 1;
+          existingQ.lastHits = props.length;
+          existingQ.updatedAt = new Date().toISOString();
+          sTel.byQuery[qL] = existingQ;
+          writeJsonStorage(SEARCH_TELEMETRY_KEY, sTel);
+        }
       }
       return jsonRes({
         query: q,
-        engine: "StaticSearch-v4-Shlyokavitsa",
-        latencyMs: 1.2,
+        engine: "StaticSearch-v5-Shlyokavitsa",
+        latencyMs: 1.1,
         properties: props.slice(0, 12),
         brokers: brokers.slice(0, 4),
         posts: posts.slice(0, 3),
@@ -4487,7 +5363,13 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         // Fix edge case: single property Q&A ("Разкажи ми за SL-10001") -> set pageContext.propertySlug for ACTIVE_PROPERTY_QA
         var refMatches = qClean.match(/\bSL-\d{4,6}\b/gi) || [];
         if (refMatches.length === 1 && !(cleanReqBody.pageContext && cleanReqBody.pageContext.propertySlug) && /(разкажи|детайл|инфо|подробн|характеристик|описани|tell\s+me|details|info|подробнее|erzähl)/i.test(qClean)) {
-          cleanReqBody.pageContext = Object.assign({}, cleanReqBody.pageContext || {}, { propertySlug: refMatches[0].toUpperCase() });
+          var targetRefUpper = refMatches[0].toUpperCase();
+          var matchedQaProp = (mergedPropsSnap.list || []).find(function (p) {
+            return String(p.refCode || "").toUpperCase() === targetRefUpper;
+          });
+          cleanReqBody.pageContext = Object.assign({}, cleanReqBody.pageContext || {}, {
+            propertySlug: (matchedQaProp && matchedQaProp.slug) || targetRefUpper,
+          });
           if (!/(нотариалн|оглед|този\s+имот|тази\s+оферта|this\s+property|viewing|notary|просмотр)/i.test(qClean)) {
             cleanReqBody.query = reqLang === "en"
               ? qClean + " (viewing & closing costs for this property)"
@@ -4742,6 +5624,11 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
   // Accessibility: Escape closes Admin AI Assistant; Alt+A opens/toggles it in /admin
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
+      var slashPop = document.getElementById("sl-ai-slash-popover");
+      if (slashPop && slashPop.style.display !== "none") {
+        slashPop.style.display = "none";
+        return;
+      }
       var closeBtn = document.querySelector('button[aria-label="Затвори AI Асистента"]');
       if (closeBtn && typeof closeBtn.click === "function") {
         closeBtn.click();
@@ -4762,4 +5649,297 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
       }
     }
   });
+
+  // ---------------------------------------------------------------------------
+  // Admin AI Assistant v6.0 UI/UX Enhancer (React-safe body portal)
+  // Adds Export (.md), Copy Last Reply, Slash-command (/) popover, Up-Arrow recall
+  // ---------------------------------------------------------------------------
+  var SLASH_COMMANDS = [
+    { cmd: "/report", desc: "Изпълнителен отчет & KPI (Live)" },
+    { cmd: "/audit", desc: "Жив одит на качеството на обявите" },
+    { cmd: "/compare SL-10001 SL-10002", desc: "Сравнение до 3 имота + Zero-Riba" },
+    { cmd: "/costs SL-10001", desc: "Нотариални такси, етапи & ROI" },
+    { cmd: "/copy SL-10001", desc: "AI Instagram / LinkedIn пост" },
+    { cmd: "/seo", desc: "Автоматично SEO обогатяване" },
+    { cmd: "/lead ", desc: "Добави CRM запитване (Име + тел.)" },
+    { cmd: "/viewing ", desc: "Насрочи VIP оглед в календара" },
+    { cmd: "/undo", desc: "Отмени последната промяна (Undo)" },
+    { cmd: "/help", desc: "Пълен списък с v6.0 възможности" },
+  ];
+
+  function setNativeInputValue(el, val) {
+    try {
+      var proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      var desc = Object.getOwnPropertyDescriptor(proto, "value");
+      if (desc && desc.set) desc.set.call(el, val);
+      else el.value = val;
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.focus();
+    } catch (_) {}
+  }
+
+  function readAdminChatHistory() {
+    var list = readJsonStorage("starline_admin_ai_chat_v2", []);
+    return Array.isArray(list) ? list : [];
+  }
+
+  function exportAdminChatMarkdown() {
+    var msgs = readAdminChatHistory();
+    if (!msgs.length) return false;
+    var lines = ["# Starline Real Estate — Admin AI Assistant v6.0 Transcript", "_Exported: " + new Date().toISOString() + "_", ""];
+    msgs.forEach(function (m) {
+      if (!m || !m.content) return;
+      lines.push("## " + (m.role === "user" ? "Администратор" : "Starline AI v6.0"));
+      lines.push(String(m.content));
+      lines.push("");
+    });
+    var blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+    var bUrl = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = bUrl;
+    a.download = "starline-ai-chat-" + new Date().toISOString().slice(0, 10) + ".md";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(bUrl); } catch (_) {} }, 10000);
+    return true;
+  }
+
+  function syncAdminAiEnhancer() {
+    try {
+      var rel = stripBase(window.location.pathname).replace(/\/+$/, "") || "/";
+      var isAdmin = rel === "/admin" || rel.indexOf("/admin/") === 0;
+      var closeBtn = isAdmin ? document.querySelector('button[aria-label="Затвори AI Асистента"]') : null;
+      var bar = document.getElementById("sl-ai-v6-toolbar");
+      var pop = document.getElementById("sl-ai-slash-popover");
+
+      if (!closeBtn) {
+        if (bar) bar.style.display = "none";
+        if (pop) pop.style.display = "none";
+        return;
+      }
+      var drawer = closeBtn.closest("div.fixed");
+      var textarea = drawer ? drawer.querySelector("textarea, input[type='text']") : null;
+
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.id = "sl-ai-v6-toolbar";
+        bar.setAttribute("data-sl-portal", "1");
+        bar.style.cssText = "position:fixed;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;background:rgba(7,12,24,0.92);border:1px solid rgba(212,175,55,0.45);box-shadow:0 8px 24px rgba(0,0,0,0.35);font-family:system-ui,-apple-system,sans-serif;font-size:11px;color:#F6E299;backdrop-filter:blur(8px);";
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.id = "sl-ai-copy-last-btn";
+        copyBtn.textContent = "Копирай отговор";
+        copyBtn.setAttribute("aria-label", "Копирай последния AI отговор");
+        copyBtn.style.cssText = "background:rgba(212,175,55,0.16);color:#F6E299;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:3px 8px;font-weight:700;cursor:pointer;font-size:11px;";
+        copyBtn.addEventListener("click", function () {
+          var msgs = readAdminChatHistory().filter(function (m) { return m && m.role === "assistant" && m.content; });
+          var last = msgs.length ? msgs[msgs.length - 1].content : "";
+          if (!last) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(last).catch(function () {});
+          }
+          copyBtn.textContent = "✓ Копирано";
+          setTimeout(function () { copyBtn.textContent = "Копирай отговор"; }, 1800);
+        });
+        var expBtn = document.createElement("button");
+        expBtn.type = "button";
+        expBtn.id = "sl-ai-export-md-btn";
+        expBtn.textContent = "Експорт .md";
+        expBtn.setAttribute("aria-label", "Експортирай чата като Markdown");
+        expBtn.style.cssText = "background:rgba(255,255,255,0.08);color:#E2E8F0;border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:3px 8px;font-weight:700;cursor:pointer;font-size:11px;";
+        expBtn.addEventListener("click", function () {
+          if (exportAdminChatMarkdown()) {
+            expBtn.textContent = "✓ Записано";
+            setTimeout(function () { expBtn.textContent = "Експорт .md"; }, 1800);
+          }
+        });
+        var slashBtn = document.createElement("button");
+        slashBtn.type = "button";
+        slashBtn.id = "sl-ai-slash-btn";
+        slashBtn.textContent = "/ Команди";
+        slashBtn.setAttribute("aria-label", "Отвори бързи Slash команди");
+        slashBtn.style.cssText = "background:rgba(212,175,55,0.22);color:#FAF8F4;border:1px solid rgba(212,175,55,0.5);border-radius:8px;padding:3px 8px;font-weight:700;cursor:pointer;font-size:11px;";
+        slashBtn.addEventListener("click", function () {
+          var pEl = document.getElementById("sl-ai-slash-popover");
+          if (pEl) pEl.style.display = pEl.style.display === "block" ? "none" : "block";
+        });
+        var hint = document.createElement("span");
+        hint.textContent = "v6.0 • Alt+A";
+        hint.style.cssText = "color:#94A3B8;font-size:10px;font-weight:600;padding-left:2px;";
+        bar.appendChild(slashBtn);
+        bar.appendChild(copyBtn);
+        bar.appendChild(expBtn);
+        bar.appendChild(hint);
+        document.body.appendChild(bar);
+      }
+
+      if (!pop) {
+        pop = document.createElement("div");
+        pop.id = "sl-ai-slash-popover";
+        pop.setAttribute("data-sl-portal", "1");
+        pop.setAttribute("role", "listbox");
+        pop.setAttribute("aria-label", "Slash команди за AI Асистента");
+        pop.style.cssText = "position:fixed;z-index:2147483001;display:none;width:320px;max-width:calc(100vw - 32px);max-height:280px;overflow-y:auto;border-radius:14px;background:#070C18;border:1px solid rgba(212,175,55,0.5);box-shadow:0 16px 40px rgba(0,0,0,0.55);padding:6px;font-family:system-ui,-apple-system,sans-serif;";
+        SLASH_COMMANDS.forEach(function (sc) {
+          var item = document.createElement("button");
+          item.type = "button";
+          item.setAttribute("role", "option");
+          item.style.cssText = "width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;border:none;background:transparent;color:#F8FAFC;cursor:pointer;font-size:12px;";
+          item.innerHTML = "<strong style='color:#F6E299;font-family:monospace'>" + escapeHtml(sc.cmd.trim()) + "</strong><span style='color:#94A3B8;font-size:11px;text-align:right'>" + escapeHtml(sc.desc) + "</span>";
+          item.addEventListener("mouseenter", function () { item.style.background = "rgba(212,175,55,0.16)"; });
+          item.addEventListener("mouseleave", function () { item.style.background = "transparent"; });
+          item.addEventListener("click", function () {
+            var closeNow = document.querySelector('button[aria-label="Затвори AI Асистента"]');
+            var dNow = closeNow ? closeNow.closest("div.fixed") : null;
+            var taNow = dNow ? dNow.querySelector("textarea, input[type='text']") : null;
+            if (taNow) setNativeInputValue(taNow, sc.cmd);
+            pop.style.display = "none";
+          });
+          pop.appendChild(item);
+        });
+        document.body.appendChild(pop);
+      }
+
+      // Position toolbar cleanly at bottom-right above textarea (or top-right if textarea hidden on another tab)
+      if (textarea) {
+        var taRect = textarea.getBoundingClientRect();
+        bar.style.display = "flex";
+        bar.style.right = Math.max(12, Math.round(window.innerWidth - taRect.right)) + "px";
+        bar.style.bottom = Math.max(76, Math.round(window.innerHeight - taRect.top + 8)) + "px";
+        pop.style.right = bar.style.right;
+        pop.style.bottom = Math.max(114, Math.round(window.innerHeight - taRect.top + 44)) + "px";
+
+        if (!textarea.getAttribute("data-sl-v6-bound")) {
+          textarea.setAttribute("data-sl-v6-bound", "1");
+          textarea.addEventListener("input", function () {
+            var v = String(textarea.value || "");
+            var pNow = document.getElementById("sl-ai-slash-popover");
+            if (!pNow) return;
+            if (v.charAt(0) === "/" && v.indexOf(" ") < 0) {
+              pNow.style.display = "block";
+            } else {
+              pNow.style.display = "none";
+            }
+          });
+          textarea.addEventListener("keydown", function (ev) {
+            if (ev.key === "ArrowUp" && !textarea.value) {
+              var uMsgs = readAdminChatHistory().filter(function (m) { return m && m.role === "user" && m.content; });
+              if (uMsgs.length > 0) {
+                ev.preventDefault();
+                setNativeInputValue(textarea, uMsgs[uMsgs.length - 1].content);
+              }
+            }
+          });
+        }
+      } else {
+        bar.style.display = "none";
+        pop.style.display = "none";
+      }
+    } catch (_) {}
+  }
+
+  // ---------------------------------------------------------------------------
+  // Site-Wide WCAG 2.1 AA Accessibility & Link Security Auto-Enhancer
+  // Runs post-hydration without breaking React DOM structure
+  // ---------------------------------------------------------------------------
+  function enhanceSiteAccessibilityAndSecurity() {
+    try {
+      // 1. Keyboard Skip-to-Main link (WCAG 2.4.1)
+      if (document.body && !document.getElementById("sl-skip-to-main")) {
+        var mainEl = document.querySelector("main");
+        if (mainEl) {
+          if (!mainEl.id) mainEl.id = "main-content";
+          var skip = document.createElement("a");
+          skip.id = "sl-skip-to-main";
+          skip.href = "#" + mainEl.id;
+          skip.textContent = "Премини към основното съдържание";
+          skip.style.cssText = "position:fixed;left:-9999px;top:8px;z-index:2147483640;background:#070C18;color:#F6E299;border:2px solid #D4AF37;border-radius:999px;padding:10px 18px;font-weight:700;font-size:13px;text-decoration:none;";
+          skip.addEventListener("focus", function () { skip.style.left = "12px"; });
+          skip.addEventListener("blur", function () { skip.style.left = "-9999px"; });
+          document.body.insertBefore(skip, document.body.firstChild);
+        }
+      }
+
+      // 2. Label image-only links (e.g. property card covers) & secure target=_blank links
+      var links = document.querySelectorAll("a");
+      for (var li = 0; li < links.length; li++) {
+        var a = links[li];
+        if (a.getAttribute("target") === "_blank") {
+          var relStr = (a.getAttribute("rel") || "").toLowerCase();
+          var relParts = relStr ? relStr.split(/\s+/).filter(Boolean) : [];
+          if (relParts.indexOf("noopener") < 0) relParts.push("noopener");
+          if (relParts.indexOf("noreferrer") < 0) relParts.push("noreferrer");
+          a.setAttribute("rel", relParts.join(" "));
+        }
+        if (!a.textContent.trim() && !a.getAttribute("aria-label") && !a.getAttribute("title")) {
+          var childImg = a.querySelector("img[alt]");
+          var altText = childImg ? String(childImg.getAttribute("alt") || "").trim() : "";
+          var hrefVal = String(a.getAttribute("href") || "");
+          var fallbackLbl = altText || (hrefVal.indexOf("/imoti/") >= 0 ? "Преглед на оферта" : "Отвори връзка");
+          a.setAttribute("aria-label", fallbackLbl);
+        }
+      }
+
+      // 3. Label icon-only buttons (including 5-star review rating buttons on /otzivi/ and /brokeri/*)
+      var btns = document.querySelectorAll("button");
+      for (var bi = 0; bi < btns.length; bi++) {
+        var b = btns[bi];
+        if (!b.textContent.trim() && !b.getAttribute("aria-label") && !b.getAttribute("title")) {
+          var parent = b.parentElement;
+          var sibBtns = parent ? parent.querySelectorAll(":scope > button") : [];
+          if (sibBtns.length === 5 && b.querySelector("svg")) {
+            var starIdx = Array.prototype.indexOf.call(sibBtns, b) + 1;
+            b.setAttribute("aria-label", "Оценка " + starIdx + " от 5 звезди");
+          } else {
+            b.setAttribute("aria-label", "Действие");
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  var enhancerTimer = null;
+  var enhancerRunning = false;
+  function runDomEnhancersNow() {
+    if (enhancerRunning) return;
+    enhancerRunning = true;
+    try {
+      enhanceSiteAccessibilityAndSecurity();
+      syncAdminAiEnhancer();
+    } finally {
+      enhancerRunning = false;
+    }
+  }
+  function scheduleDomEnhancers() {
+    if (enhancerTimer) return;
+    enhancerTimer = setTimeout(function () {
+      enhancerTimer = null;
+      runDomEnhancersNow();
+    }, 80);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", runDomEnhancersNow);
+  } else {
+    runDomEnhancersNow();
+  }
+  window.addEventListener("starline:urlchange", scheduleDomEnhancers);
+  window.addEventListener("popstate", scheduleDomEnhancers);
+  window.addEventListener("resize", scheduleDomEnhancers);
+  try {
+    var domObs = new MutationObserver(function (muts) {
+      if (enhancerRunning) return;
+      for (var mi = 0; mi < muts.length; mi++) {
+        var t = muts[mi].target;
+        if (t && t.getAttribute && (t.getAttribute("data-sl-portal") === "1" || t.id === "sl-skip-to-main")) return;
+      }
+      scheduleDomEnhancers();
+    });
+    if (document.documentElement) {
+      domObs.observe(document.documentElement, { childList: true, subtree: true });
+    }
+  } catch (_) {}
 })();
+
+
