@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070C18" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>Офлайн режим | Starline Real Estate</title>
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,6 +53,12 @@
         color: #cbd5e1;
         margin-bottom: 24px;
       }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+      }
       .btn {
         display: inline-block;
         padding: 12px 26px;
@@ -65,6 +73,20 @@
         border: none;
         cursor: pointer;
       }
+      .btn-secondary {
+        background: transparent;
+        color: #f6e299;
+        border: 1px solid rgba(212, 175, 55, 0.5);
+      }
+      .btn:focus-visible {
+        outline: 2px solid #f6e299;
+        outline-offset: 3px;
+      }
+      .status {
+        margin-top: 18px;
+        font-size: 12px;
+        color: #94a3b8;
+      }
     </style>
   </head>
   <body>
@@ -74,9 +96,24 @@
       <p>
         В момента устройството Ви няма активна мрежова връзка (например при оглед на обект или подземен гараж). Веднага щом връзката се възстанови, страницата ще се зареди автоматично.
       </p>
-      <button type="button" class="btn" onclick="window.location.reload()">
-        Опитай отново
-      </button>
+      <div class="actions">
+        <button type="button" class="btn" onclick="window.location.reload()">
+          Опитай отново
+        </button>
+        <a class="btn btn-secondary" href="/starline-real-estate-site/">
+          Начална страница
+        </a>
+      </div>
+      <p class="status" id="net-status" role="status" aria-live="polite">
+        Изчакване на мрежова връзка...
+      </p>
     </main>
+    <script>
+      window.addEventListener("online", function () {
+        var el = document.getElementById("net-status");
+        if (el) el.textContent = "Връзката е възстановена — презареждане...";
+        setTimeout(function () { window.location.reload(); }, 400);
+      });
+    </script>
   </body>
 </html>
