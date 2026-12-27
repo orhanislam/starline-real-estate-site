@@ -4000,7 +4000,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         }
 
         // 19) Executive Site Report (4-language, 100% live metrics!)
-        if (/(отчет|отчёт|резюме|статистик|обобщен|report|summary|overview|kpi|übersicht)/i.test(promptNorm)) {
+        if (/(отчет|отчёт|резюме|статистик|обобщен|аналитик|статус на систем|статус на сайт|здраве|табло|report|summary|overview|kpi|analytics|system status|status|health|briefing|dashboard|übersicht|аналитика)/i.test(promptNorm)) {
           var repDiag = await fetchStaticJson("static-api/admin/diagnostics.json").catch(function () { return { scorePct: 100 }; });
           var repLiveLq = computeLiveListingQuality(allProps);
           var repInqs = await loadMergedInquiries();
@@ -5801,14 +5801,22 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         document.body.appendChild(pop);
       }
 
-      // Position toolbar cleanly at bottom-right above textarea (or top-right if textarea hidden on another tab)
+      // Position toolbar cleanly above the quick-prompt chips strip (zero overlap with chips or input)
       if (textarea) {
-        var taRect = textarea.getBoundingClientRect();
+        var formEl = textarea.closest("form");
+        var chipsEl = formEl && formEl.previousElementSibling ? formEl.previousElementSibling : null;
+        var msgsEl = chipsEl && chipsEl.previousElementSibling ? chipsEl.previousElementSibling : null;
+        if (msgsEl && msgsEl.style && msgsEl.style.paddingBottom !== "52px") {
+          msgsEl.style.paddingBottom = "52px";
+        }
+        var anchorRect = (chipsEl || formEl || textarea).getBoundingClientRect();
+        var toolbarBottom = Math.max(124, Math.round(window.innerHeight - anchorRect.top + 8));
+        var toolbarRight = Math.max(14, Math.round(window.innerWidth - anchorRect.right + 12));
         bar.style.display = "flex";
-        bar.style.right = Math.max(12, Math.round(window.innerWidth - taRect.right)) + "px";
-        bar.style.bottom = Math.max(76, Math.round(window.innerHeight - taRect.top + 8)) + "px";
-        pop.style.right = bar.style.right;
-        pop.style.bottom = Math.max(114, Math.round(window.innerHeight - taRect.top + 44)) + "px";
+        bar.style.right = toolbarRight + "px";
+        bar.style.bottom = toolbarBottom + "px";
+        pop.style.right = toolbarRight + "px";
+        pop.style.bottom = (toolbarBottom + 36) + "px";
 
         if (!textarea.getAttribute("data-sl-v6-bound")) {
           textarea.setAttribute("data-sl-v6-bound", "1");
@@ -5840,11 +5848,31 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
   }
 
   // ---------------------------------------------------------------------------
-  // Site-Wide WCAG 2.1 AA Accessibility & Link Security Auto-Enhancer
+  // Site-Wide WCAG 2.1 AA Accessibility, SEO Title & Responsive UI Auto-Enhancer
   // Runs post-hydration without breaking React DOM structure
   // ---------------------------------------------------------------------------
   function enhanceSiteAccessibilityAndSecurity() {
     try {
+      // 0. Responsive UI polish stylesheet (prevents 1280px KPI clipping & tight admin header spacing)
+      if (document.head && !document.getElementById("sl-ui-polish")) {
+        var st = document.createElement("style");
+        st.id = "sl-ui-polish";
+        st.textContent =
+          ".luxury-glass-dark p.gold-gradient-text.whitespace-nowrap{font-size:clamp(0.95rem,1.2vw,1.25rem)!important;font-variant-numeric:tabular-nums;}" +
+          "header h1{margin-right:0.75rem;}";
+        document.head.appendChild(st);
+      }
+
+      // 0b. Normalize any double-branded document.title after React hydration / client nav
+      if (document.title) {
+        var normTitle = document.title
+          .replace(/\s*\|\s*Starline(?:\s+International)?\s*\|\s*STARLINE REAL ESTATE\s*$/i, " | Starline Real Estate")
+          .replace(/^Starline Real Estate\s*\|\s*Недвижими имоти в България и чужбина\s*\|\s*STARLINE REAL ESTATE\s*$/i, "Starline Real Estate | Луксозни недвижими имоти в България и чужбина");
+        if (normTitle !== document.title) {
+          document.title = normTitle;
+        }
+      }
+
       // 1. Keyboard Skip-to-Main link (WCAG 2.4.1)
       if (document.body && !document.getElementById("sl-skip-to-main")) {
         var mainEl = document.querySelector("main");
