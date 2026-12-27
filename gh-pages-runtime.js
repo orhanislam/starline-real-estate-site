@@ -5721,11 +5721,24 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
       var drawer = closeBtn.closest("div.fixed");
       var textarea = drawer ? drawer.querySelector("textarea, input[type='text']") : null;
 
+      // Ensure cached chunk text reflects v6.0 consistently
+      if (drawer) {
+        var badges = drawer.querySelectorAll("span, strong, p");
+        for (var vi = 0; vi < badges.length; vi++) {
+          var el = badges[vi];
+          if (el.children.length === 0 && el.textContent) {
+            if (el.textContent.trim() === "LOCAL v5.5") el.textContent = "LOCAL v6.0";
+            else if (el.textContent.indexOf("AI Асистент v4.0") >= 0) el.textContent = el.textContent.replace("AI Асистент v4.0", "AI Асистент v6.0");
+            else if (el.textContent.indexOf("AI двигател v5.5") >= 0) el.textContent = el.textContent.replace("AI двигател v5.5", "AI двигател v6.0");
+          }
+        }
+      }
+
       if (!bar) {
         bar = document.createElement("div");
         bar.id = "sl-ai-v6-toolbar";
         bar.setAttribute("data-sl-portal", "1");
-        bar.style.cssText = "position:fixed;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;background:rgba(7,12,24,0.92);border:1px solid rgba(212,175,55,0.45);box-shadow:0 8px 24px rgba(0,0,0,0.35);font-family:system-ui,-apple-system,sans-serif;font-size:11px;color:#F6E299;backdrop-filter:blur(8px);";
+        bar.style.cssText = "position:fixed;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;background:rgba(7,12,24,0.94);border:1px solid rgba(212,175,55,0.45);box-shadow:0 8px 24px rgba(0,0,0,0.35);font-family:system-ui,-apple-system,sans-serif;font-size:11px;color:#F6E299;backdrop-filter:blur(8px);";
         var copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.id = "sl-ai-copy-last-btn";
@@ -5806,17 +5819,17 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         var formEl = textarea.closest("form");
         var chipsEl = formEl && formEl.previousElementSibling ? formEl.previousElementSibling : null;
         var msgsEl = chipsEl && chipsEl.previousElementSibling ? chipsEl.previousElementSibling : null;
-        if (msgsEl && msgsEl.style && msgsEl.style.paddingBottom !== "52px") {
-          msgsEl.style.paddingBottom = "52px";
+        if (msgsEl && msgsEl.style && msgsEl.style.paddingBottom !== "56px") {
+          msgsEl.style.paddingBottom = "56px";
         }
         var anchorRect = (chipsEl || formEl || textarea).getBoundingClientRect();
-        var toolbarBottom = Math.max(124, Math.round(window.innerHeight - anchorRect.top + 8));
+        var toolbarBottom = Math.max(128, Math.round(window.innerHeight - anchorRect.top + 8));
         var toolbarRight = Math.max(14, Math.round(window.innerWidth - anchorRect.right + 12));
         bar.style.display = "flex";
         bar.style.right = toolbarRight + "px";
         bar.style.bottom = toolbarBottom + "px";
         pop.style.right = toolbarRight + "px";
-        pop.style.bottom = (toolbarBottom + 36) + "px";
+        pop.style.bottom = (toolbarBottom + 38) + "px";
 
         if (!textarea.getAttribute("data-sl-v6-bound")) {
           textarea.setAttribute("data-sl-v6-bound", "1");
