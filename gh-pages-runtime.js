@@ -859,6 +859,34 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
     return { propertyId: propertyId || "demo", days: days };
   }
 
+  function normalizeCmaCityKey(raw) {
+    var s = String(raw || "")
+      .toLowerCase()
+      .replace(/^(?:гр\.?|с\.?|кв\.?|обл\.?|м-т|ж\.?к\.?|city of)\s+/gi, "")
+      .replace(/[,.;:()]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    var aliases = [
+      { re: /варн|varna|warna/, key: "варна", label: "Варна" },
+      { re: /софи|sofia|sofiya|sofiq/, key: "софия", label: "София" },
+      { re: /пловдив|марков|plovdiv|markovo/, key: "пловдив", label: "Пловдив" },
+      { re: /бургас|burgas|bourgas/, key: "бургас", label: "Бургас" },
+      { re: /свети\s*влас|sveti\s*vlas|st\.?\s*vlas/, key: "свети влас", label: "Свети Влас" },
+      { re: /слънчев\s*бряг|sunny\s*beach|sonnenstrand/, key: "слънчев бряг", label: "Слънчев бряг" },
+      { re: /балчик|balchik/, key: "балчик", label: "Балчик" },
+      { re: /несебър|nesebar|nessebar/, key: "несебър", label: "Несебър" },
+      { re: /созопол|sozopol/, key: "созопол", label: "Созопол" },
+      { re: /банско|bansko/, key: "банско", label: "Банско" },
+      { re: /марбе[яй]|marbella|nueva\s*andaluc/, key: "марбея", label: "Марбея" },
+      { re: /дубай|dubai/, key: "дубай", label: "Дубай" },
+      { re: /халкидик|касандр|halkidiki|chalkidiki|kassandra/, key: "халкидики", label: "Халкидики" },
+    ];
+    for (var i = 0; i < aliases.length; i++) {
+      if (aliases[i].re.test(s)) return aliases[i];
+    }
+    return { key: s, label: String(raw || "Варна").trim() || "Варна" };
+  }
+
   function computeCmaValuation(body, propsData) {
     var cityBench = {
       "варна": { sqm: 2290, yieldPct: 5.4, grade: "A+" },
@@ -873,52 +901,142 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
       "банско": { sqm: 1590, yieldPct: 6.0, grade: "A-" },
       "марбея": { sqm: 4650, yieldPct: 5.8, grade: "AAA" },
       "дубай": { sqm: 5300, yieldPct: 6.8, grade: "AAA" },
+      "халкидики": { sqm: 3450, yieldPct: 6.1, grade: "AA" },
     };
-    var city = String((body && body.city) || "Варна").trim();
+    var rawCity = String((body && body.city) || "Варна").trim();
+    var normCity = normalizeCmaCityKey(rawCity);
+    var city = normCity.label;
     var district = String((body && body.district) || "").trim();
     var propertyType = String((body && body.propertyType) || "Тристаен").trim();
+    var constructionType = String((body && body.constructionType) || "").trim();
+    var transactionType = String((body && body.transactionType) || "SALE").toUpperCase() === "RENT" ? "RENT" : "SALE";
     var areaSqm = Math.max(15, Number((body && body.areaSqm) || 100));
-    var b = cityBench[city.toLowerCase()] || { sqm: 2250, yieldPct: 5.4, grade: "A" };
-    var actStage = String((body && body.actStage) || "Акт 16");
-    var cond = String((body && body.conditionState) || "");
-    var furn = String((body && body.furnishing) || "");
+    var b = cityBench[normCity.key] || { sqm: 2250, yieldPct: 5.4, grade: "A" };
+    var actStage = String((body && body.actStage) || "Акт 16").trim();
+    var cond = String((body && body.conditionState) || "").trim();
+    var furn = String((body && body.furnishing) || "").trim();
+    var floorVal = String((body && body.floor) || "").trim();
+
     var adj = 0;
-    if (actStage.indexOf("16") >= 0) adj += 6;
-    if (cond.indexOf("Лукс") >= 0 || cond.indexOf("нов") >= 0) adj += 8;
-    if (furn.indexOf("Обзаведен") >= 0) adj += 5;
-    if (district.toLowerCase().indexOf("градина") >= 0 || district.toLowerCase().indexOf("център") >= 0) adj += 10;
-    var avgSqmEur = Math.round(b.sqm * (1 + adj / 100));
+    var factorAdjustments = [];
+    function addFactor(key, factor, value, impactPct) {
+      if (!impactPct) return;
+      adj += impactPct;
+      factorAdjustments.push({ key: key, factor: factor, value: value, impactPct: impactPct });
+    }
+
+    var dLow = district.toLowerCase();
+    if (/докторски|бояна|драгалевци|изгрев|изток|лозенец|морска\s*градина|гръцка|nueva|marina/.test(dLow)) {
+      addFactor("district", "Микрорайон", district, 12);
+    } else if (/бриз|чайка|лазур|център|траката|първа\s*линия|center|centre/.test(dLow)) {
+      addFactor("district", "Микрорайон", district, 8);
+    }
+
+    var ptLow = propertyType.toLowerCase();
+    if (/пентхаус|penthouse/.test(ptLow)) addFactor("type", "Вид имот", propertyType, 14);
+    else if (/къща|вила|house|villa|резиденция/.test(ptLow)) addFactor("type", "Вид имот", propertyType, 8);
+    else if (/мезонет|maisonette|duplex/.test(ptLow)) addFactor("type", "Вид имот", propertyType, 6);
+    else if (/парцел|упи|land|plot/.test(ptLow)) addFactor("type", "Вид имот", propertyType, -42);
+    else if (/офис|office/.test(ptLow)) addFactor("type", "Вид имот", propertyType, 5);
+
+    var ctLow = constructionType.toLowerCase();
+    if (/тухла|ново|brick|new/.test(ctLow)) addFactor("construction", "Строителство", constructionType, 4);
+    else if (/епк|epk/.test(ctLow)) addFactor("construction", "Строителство", constructionType, -4);
+    else if (/панел|panel/.test(ctLow)) addFactor("construction", "Строителство", constructionType, -12);
+
+    if (/16/.test(actStage)) addFactor("act", "Етап", actStage, 6);
+    else if (/14/.test(actStage)) addFactor("act", "Етап", actStage, -7);
+    else if (/зелено|off-plan|разрешение/.test(actStage.toLowerCase())) addFactor("act", "Етап", actStage, -12);
+
+    var condLow = cond.toLowerCase();
+    if (/лукс|дизайнер|luxury|премиум/.test(condLow)) addFactor("condition", "Състояние", cond, 8);
+    else if (/нов|след\s*ремонт|renovated/.test(condLow)) addFactor("condition", "Състояние", cond, 4);
+    else if (/ремонт|needs/.test(condLow)) addFactor("condition", "Състояние", cond, -12);
+
+    var furnLow = furn.toLowerCase();
+    if (/напълно|дизайнер|обзаведен|furnished/.test(furnLow) && !/необзаведен|unfurnished|полу|частично/.test(furnLow)) {
+      addFactor("furnishing", "Обзавеждане", furn, 5);
+    } else if (/полу|частично|semi/.test(furnLow)) {
+      addFactor("furnishing", "Обзавеждане", furn, 2);
+    }
+
+    var flLow = floorVal.toLowerCase();
+    if (/панорам|последен|penthouse|морска/.test(flLow)) addFactor("floor", "Етаж / Гледка", floorVal, 5);
+    else if (/партер|сутерен|ground/.test(flLow)) addFactor("floor", "Етаж / Гледка", floorVal, -5);
+
+    var avgSqmEur = Math.max(450, Math.round(b.sqm * (1 + adj / 100)));
     var midEur = Math.round(avgSqmEur * areaSqm);
     var lowEur = Math.round(midEur * 0.92);
     var highEur = Math.round(midEur * 1.09);
     var rate = 1.95583;
     var allProps = (propsData && propsData.properties) || [];
-    var comps = allProps
-      .filter(function (p) {
+
+    var reqCat = /къща|вила|house|villa/.test(ptLow)
+      ? "HOUSE"
+      : /парцел|упи|land/.test(ptLow)
+      ? "LAND"
+      : /офис|търгов|office|commercial/.test(ptLow)
+      ? "COMMERCIAL"
+      : "APARTMENT";
+
+    var pool = allProps.filter(function (p) {
+      return p.transactionType === transactionType;
+    });
+    if (!pool.length) {
+      pool = allProps.filter(function (p) {
         return p.transactionType === "SALE";
-      })
-      .slice(0, 4)
-      .map(function (p, i) {
-        return {
-          anonId: "CMA-" + (i + 1),
-          maskedRefCode: p.refCode,
-          city: (p.city && p.city.name) || city,
-          district: (p.district && p.district.name) || district || "Център",
-          propertyType: p.propertyType,
-          category: p.category || "APARTMENT",
-          status: p.status === "RESERVED" ? "RESERVED" : "ACTIVE",
-          areaSqm: p.areaSqm,
-          priceEur: p.priceEur,
-          priceBgn: Math.round(p.priceEur * rate),
-          pricePerSqmEur: p.pricePerSqm,
-          pricePerSqmBgn: Math.round(p.pricePerSqm * rate),
-          constructionType: p.constructionType || "Тухла",
-          actStage: p.actStage || "Акт 16",
-          conditionState: null,
-          furnishing: p.furnishing || null,
-          similarityScore: Math.max(76, 95 - i * 4),
-        };
       });
+    }
+
+    var scored = pool
+      .map(function (p) {
+        var pCityNorm = normalizeCmaCityKey((p.city && p.city.name) || p.country || "");
+        var sameCity = pCityNorm.key === normCity.key;
+        var pDist = String((p.district && p.district.name) || "").toLowerCase();
+        var sameDistrict = Boolean(dLow && pDist && (pDist.indexOf(dLow) >= 0 || dLow.indexOf(pDist) >= 0));
+        var sameCat = String(p.category || "APARTMENT").toUpperCase() === reqCat;
+        var areaDiffRatio = Math.abs(Number(p.areaSqm || 100) - areaSqm) / Math.max(areaSqm, 40);
+        var areaScore = Math.max(0, Math.round(16 * (1 - Math.min(1, areaDiffRatio))));
+        var sim = 56 + (sameCity ? 24 : 0) + (sameDistrict ? 8 : 0) + (sameCat ? 8 : 0) + Math.round(areaScore * 0.4);
+        var rankScore = (sameCity ? 100 : 0) + (sameDistrict ? 35 : 0) + (sameCat ? 22 : 0) + areaScore;
+        return {
+          prop: p,
+          sameCity: sameCity,
+          rankScore: rankScore,
+          sim: Math.min(97, Math.max(68, sim)),
+        };
+      })
+      .sort(function (a, bItem) {
+        return bItem.rankScore - a.rankScore;
+      });
+
+    var exactCityCount = scored.filter(function (sItem) { return sItem.sameCity; }).length;
+    var topScored = scored.slice(0, 4);
+    var comps = topScored.map(function (item, i) {
+      var p = item.prop;
+      return {
+        anonId: "CMA-" + (i + 1),
+        maskedRefCode: p.refCode,
+        city: (p.city && p.city.name) || city,
+        district: (p.district && p.district.name) || district || "Център",
+        propertyType: p.propertyType,
+        category: p.category || "APARTMENT",
+        status: p.status === "RESERVED" ? "RESERVED" : "ACTIVE",
+        areaSqm: p.areaSqm,
+        priceEur: p.priceEur,
+        priceBgn: Math.round(p.priceEur * rate),
+        pricePerSqmEur: p.pricePerSqm,
+        pricePerSqmBgn: Math.round(p.pricePerSqm * rate),
+        constructionType: p.constructionType || "Тухла",
+        actStage: p.actStage || "Акт 16",
+        conditionState: null,
+        furnishing: p.furnishing || null,
+        similarityScore: item.sim,
+      };
+    });
+
+    var confidenceScore = exactCityCount >= 2 ? 93 : exactCityCount === 1 ? 88 : 82;
+    var confidenceLabel = confidenceScore >= 90 ? "Висока точност" : confidenceScore >= 85 ? "Добра точност" : "Ориентировъчна оценка";
     var monthlyRent = Math.round((midEur * (b.yieldPct / 100)) / 12);
     return {
       ok: true,
@@ -932,6 +1050,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         benchmarkSqmEur: b.sqm,
         benchmarkSqmBgn: Math.round(b.sqm * rate),
         netAdjustmentPct: adj,
+        factorAdjustments: factorAdjustments,
         lowEur: lowEur,
         midEur: midEur,
         medianEur: midEur,
@@ -942,10 +1061,10 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         medianBgn: Math.round(midEur * rate),
         highBgn: Math.round(highEur * rate),
         comparablesCount: comps.length || 3,
-        exactMatchesCount: comps.length || 2,
-        soldOrReservedCount: 1,
-        confidenceScore: 91,
-        confidenceLabel: "Висока точност",
+        exactMatchesCount: exactCityCount,
+        soldOrReservedCount: comps.filter(function (c) { return c.status === "RESERVED"; }).length || 1,
+        confidenceScore: confidenceScore,
+        confidenceLabel: confidenceLabel,
         liquidityGrade: b.grade,
         grossYieldPct: b.yieldPct,
         netYieldPct: Number((b.yieldPct * 0.82).toFixed(1)),
@@ -3148,7 +3267,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
             return (Number(cur.pricePerSqm) || 999999) < (Number(best.pricePerSqm) || 999999) ? cur : best;
           }, cmpProps[0]);
           var cmpHeader = "| " + locAdmin(promptLang, { bg: "Показател", en: "Metric", de: "Kennzahl", ru: "Показатель" }) + " | " +
-            cmpProps.map(function (p) { return "[`" + p.refCode + "`](/admin/properties?edit=" + p.id + ")"; }).join(" | ") + " |\n" +
+            cmpProps.map(function (p) { return "[" + p.refCode + "](/admin/properties?edit=" + p.id + ")"; }).join(" | ") + " |\n" +
             "| --- | " + cmpProps.map(function () { return "---"; }).join(" | ") + " |";
           var cmpRows = [
             "| **" + locAdmin(promptLang, { bg: "Локация", en: "Location", de: "Standort", ru: "Локация" }) + "** | " + cmpProps.map(function (p) { return (p.city && p.city.name) || p.country || "—"; }).join(" | ") + " |",
@@ -3980,7 +4099,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           var liveLq = computeLiveListingQuality(allProps);
           var rowsLq = liveLq.items.slice(0, 6).map(function (it) {
             var topIssue = (it.missingChecks && it.missingChecks[0]) ? it.missingChecks[0].slice(0, 48) : "Отлично";
-            return "| [`" + it.refCode + "`](/admin/properties?edit=" + it.id + ") | **" + it.score + "/100** (" + it.grade + ") | " + topIssue + " |";
+            return "| [" + it.refCode + "](/admin/properties?edit=" + it.id + ") | **" + it.score + "/100** (" + it.grade + ") | " + topIssue + " |";
           }).join("\n");
           return jsonRes({
             ok: true,
@@ -4058,7 +4177,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           var dropped = allProps.filter(function (p) { return p.isPriceDropped || (p.oldPriceEur && p.oldPriceEur > p.priceEur); });
           var dropRows = dropped.map(function (p) {
             var diff = p.oldPriceEur ? (p.oldPriceEur - p.priceEur) : (p.priceDropEur || 0);
-            return "| [`" + p.refCode + "`](/admin/properties?edit=" + p.id + ") | " + ((p.city && p.city.name) || p.country) + " | " + formatEur(p.oldPriceEur || (p.priceEur + diff)) + " → **" + formatEur(p.priceEur) + "** | -" + formatEur(diff) + " |";
+            return "| [" + p.refCode + "](/admin/properties?edit=" + p.id + ") | " + ((p.city && p.city.name) || p.country) + " | " + formatEur(p.oldPriceEur || (p.priceEur + diff)) + " → **" + formatEur(p.priceEur) + "** | -" + formatEur(diff) + " |";
           }).join("\n");
           return jsonRes({
             ok: true,
@@ -4166,7 +4285,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           var mb = chatCtx.matchedBroker;
           var mbProps = allProps.filter(function (p) { return p.brokerId === mb.id || (p.broker && p.broker.name === mb.name); });
           var mbRows = mbProps.map(function (p) {
-            return "| [`" + p.refCode + "`](/admin/properties?edit=" + p.id + ") | " + ((p.city && p.city.name) || p.country) + " | " + (p.propertyType || "") + " | **" + formatEur(p.priceEur) + "** | `" + p.status + "` |";
+            return "| [" + p.refCode + "](/admin/properties?edit=" + p.id + ") | " + ((p.city && p.city.name) || p.country) + " | " + (p.propertyType || "") + " | **" + formatEur(p.priceEur) + "** | `" + p.status + "` |";
           }).join("\n");
           return jsonRes({
             ok: true,
@@ -4411,7 +4530,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           }
 
           var rowsCat = filtered.slice(0, 8).map(function (p) {
-            return "| [`" + p.refCode + "`](/admin/properties?edit=" + p.id + ") | " + ((p.city && p.city.name) || p.country) + " | " + (p.propertyType || "") + " | " + (p.areaSqm || 0) + " м² | **" + formatEur(p.priceEur) + "** |";
+            return "| [" + p.refCode + "](/admin/properties?edit=" + p.id + ") | " + ((p.city && p.city.name) || p.country) + " | " + (p.propertyType || "") + " | " + (p.areaSqm || 0) + " м² | **" + formatEur(p.priceEur) + "** |";
           }).join("\n");
           var headerTitle = filtersDesc.length > 0
             ? locAdmin(promptLang, { bg: "Оферти (" + filtersDesc.join(" • ") + ") — " + filtered.length + " намерени", en: "Listings (" + filtersDesc.join(" • ") + ") — " + filtered.length + " found", de: "Objekte (" + filtersDesc.join(" • ") + ") — " + filtered.length + " gefunden", ru: "Объекты (" + filtersDesc.join(" • ") + ") — найдено " + filtered.length })
@@ -4476,7 +4595,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         }).slice(0, 4) : [];
         if (fuzzyProps.length > 0) {
           var fRows = fuzzyProps.map(function (p) {
-            return "| [`" + p.refCode + "`](/admin/properties?edit=" + p.id + ") | " + ((p.city && p.city.name) || p.country) + " | **" + formatEur(p.priceEur) + "** |";
+            return "| [" + p.refCode + "](/admin/properties?edit=" + p.id + ") | " + ((p.city && p.city.name) || p.country) + " | **" + formatEur(p.priceEur) + "** |";
           }).join("\n");
           return jsonRes({
             ok: true,
@@ -5380,13 +5499,73 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
               : qClean + " (разходи и оглед за този имот)";
           }
         }
-        var conciergeOut = await conciergeLib.respondStaticConcierge(cleanReqBody, {
+        // Smart context reset: prevent stale budget/category filters from leaking into an independent new search
+        var hadPrevCriteria = Boolean(
+          cleanReqBody.previousCriteria &&
+          typeof cleanReqBody.previousCriteria === "object" &&
+          Object.keys(cleanReqBody.previousCriteria).length > 0
+        );
+        if (hadPrevCriteria && qClean) {
+          var qNorm = qClean.toLowerCase();
+          var prevCityKey = cleanReqBody.previousCriteria.cityHint
+            ? normalizeCmaCityKey(cleanReqBody.previousCriteria.cityHint).key
+            : "";
+          var newCityHit = extractCityFromText(qClean);
+          var switchedCity = Boolean(newCityHit && prevCityKey && newCityHit.key !== prevCityKey);
+          var hasFreshSearchVerb = /(?:^|\s)(?:търся|искам|покажи|дай\s+ми|намери|tarsq|tursq|tarsya|iskam|pokaji|looking\s+for|find\s+me|show\s+me|suche|zeige|ищу|покажи)(?:\s|$)/i.test(qNorm);
+          var explicitlyMentionsBudget = /(?:\bдо\b|\bнад\b|\bот\b|under|below|above|max|min|budget|бюджет|евро|eur|€|\d{2,3}\s*[kк]\b|\d{5,})/i.test(qNorm);
+          var isRefinementCue = /^(?:а\s+|и\s+|но\s+|само\s+|с\s+|със\s+|без\s+|по-|още|добави|also|and\s+|but\s+|with\s+|cheaper|smaller|bigger|nur\s+|mit\s+|еще)/i.test(qNorm.trim());
+
+          if ((switchedCity && !explicitlyMentionsBudget && !isRefinementCue) || (hasFreshSearchVerb && !isRefinementCue && (switchedCity || !explicitlyMentionsBudget))) {
+            cleanReqBody.previousCriteria = null;
+          }
+        }
+
+        var conciergeOpts = {
           fallbackLang: reqLang,
           properties: mergedPropsSnap.list || [],
           chatbotConfig: staticBotCfg,
           agency: STATIC_AGENCY,
           calc: STATIC_CALC,
-        });
+        };
+        var conciergeOut = await conciergeLib.respondStaticConcierge(cleanReqBody, conciergeOpts);
+
+        // Safety net: if inherited previousCriteria caused a relaxed fallback (0 exact matches), retry cleanly as a fresh query
+        if (
+          hadPrevCriteria &&
+          cleanReqBody.previousCriteria &&
+          conciergeOut &&
+          conciergeOut.status === 200 &&
+          conciergeOut.body &&
+          conciergeOut.body.usedRelaxedFallback
+        ) {
+          var freshReqBody = Object.assign({}, cleanReqBody, { previousCriteria: null });
+          var freshOut = await conciergeLib.respondStaticConcierge(freshReqBody, conciergeOpts);
+          if (
+            freshOut &&
+            freshOut.status === 200 &&
+            freshOut.body &&
+            !freshOut.body.usedRelaxedFallback &&
+            Array.isArray(freshOut.body.properties) &&
+            freshOut.body.properties.length > 0
+          ) {
+            conciergeOut = freshOut;
+          }
+        }
+
+        // Polish Bulgarian preposition agreement ("в Варна" / "в **Варна**" -> "във Варна" / "във **Варна**")
+        if (
+          conciergeOut &&
+          conciergeOut.status === 200 &&
+          conciergeOut.body &&
+          typeof conciergeOut.body.reply === "string" &&
+          (conciergeOut.body.lang || reqLang) === "bg"
+        ) {
+          conciergeOut.body.reply = conciergeOut.body.reply
+            .replace(/(^|[\s(„"•—–-])в\s+((?:\*\*|\*|__|["„«])?[ВвФф][А-Яа-яЁё]+)/g, "$1във $2")
+            .replace(/(^|[\s(„"•—–-])В\s+((?:\*\*|\*|__|["„«])?[ВвФф][А-Яа-яЁё]+)/g, "$1Във $2");
+        }
+
         if (conciergeOut && conciergeOut.status === 200 && conciergeOut.body && qClean) {
           recordConciergeQueryAnalytics(
             qClean,
@@ -5721,8 +5900,11 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
       var drawer = closeBtn.closest("div.fixed");
       var textarea = drawer ? drawer.querySelector("textarea, input[type='text']") : null;
 
-      // Ensure cached chunk text reflects v6.0 consistently
+      // Ensure cached chunk text reflects v6.0 consistently & tag drawer for responsive table/mobile styling
       if (drawer) {
+        if (!drawer.getAttribute("data-sl-admin-ai-drawer")) {
+          drawer.setAttribute("data-sl-admin-ai-drawer", "1");
+        }
         var badges = drawer.querySelectorAll("span, strong, p");
         for (var vi = 0; vi < badges.length; vi++) {
           var el = badges[vi];
@@ -5738,13 +5920,13 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         bar = document.createElement("div");
         bar.id = "sl-ai-v6-toolbar";
         bar.setAttribute("data-sl-portal", "1");
-        bar.style.cssText = "position:fixed;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;background:rgba(7,12,24,0.94);border:1px solid rgba(212,175,55,0.45);box-shadow:0 8px 24px rgba(0,0,0,0.35);font-family:system-ui,-apple-system,sans-serif;font-size:11px;color:#F6E299;backdrop-filter:blur(8px);";
+        bar.style.cssText = "position:fixed;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;background:rgba(7,12,24,0.94);border:1px solid rgba(212,175,55,0.45);box-shadow:0 8px 24px rgba(0,0,0,0.35);font-family:system-ui,-apple-system,sans-serif;font-size:11px;color:#F6E299;backdrop-filter:blur(8px);max-width:calc(100vw - 24px);";
         var copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.id = "sl-ai-copy-last-btn";
         copyBtn.textContent = "Копирай отговор";
         copyBtn.setAttribute("aria-label", "Копирай последния AI отговор");
-        copyBtn.style.cssText = "background:rgba(212,175,55,0.16);color:#F6E299;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:3px 8px;font-weight:700;cursor:pointer;font-size:11px;";
+        copyBtn.style.cssText = "background:rgba(212,175,55,0.16);color:#F6E299;border:1px solid rgba(212,175,55,0.4);border-radius:8px;padding:3px 8px;font-weight:700;cursor:pointer;font-size:11px;white-space:nowrap;";
         copyBtn.addEventListener("click", function () {
           var msgs = readAdminChatHistory().filter(function (m) { return m && m.role === "assistant" && m.content; });
           var last = msgs.length ? msgs[msgs.length - 1].content : "";
@@ -5760,7 +5942,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         expBtn.id = "sl-ai-export-md-btn";
         expBtn.textContent = "Експорт .md";
         expBtn.setAttribute("aria-label", "Експортирай чата като Markdown");
-        expBtn.style.cssText = "background:rgba(255,255,255,0.08);color:#E2E8F0;border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:3px 8px;font-weight:700;cursor:pointer;font-size:11px;";
+        expBtn.style.cssText = "background:rgba(255,255,255,0.08);color:#E2E8F0;border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:3px 8px;font-weight:700;cursor:pointer;font-size:11px;white-space:nowrap;";
         expBtn.addEventListener("click", function () {
           if (exportAdminChatMarkdown()) {
             expBtn.textContent = "✓ Записано";
@@ -5772,14 +5954,15 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         slashBtn.id = "sl-ai-slash-btn";
         slashBtn.textContent = "/ Команди";
         slashBtn.setAttribute("aria-label", "Отвори бързи Slash команди");
-        slashBtn.style.cssText = "background:rgba(212,175,55,0.22);color:#FAF8F4;border:1px solid rgba(212,175,55,0.5);border-radius:8px;padding:3px 8px;font-weight:700;cursor:pointer;font-size:11px;";
+        slashBtn.style.cssText = "background:rgba(212,175,55,0.22);color:#FAF8F4;border:1px solid rgba(212,175,55,0.5);border-radius:8px;padding:3px 8px;font-weight:700;cursor:pointer;font-size:11px;white-space:nowrap;";
         slashBtn.addEventListener("click", function () {
           var pEl = document.getElementById("sl-ai-slash-popover");
           if (pEl) pEl.style.display = pEl.style.display === "block" ? "none" : "block";
         });
         var hint = document.createElement("span");
+        hint.className = "sl-ai-v6-hint";
         hint.textContent = "v6.0 • Alt+A";
-        hint.style.cssText = "color:#94A3B8;font-size:10px;font-weight:600;padding-left:2px;";
+        hint.style.cssText = "color:#94A3B8;font-size:10px;font-weight:600;padding-left:2px;white-space:nowrap;";
         bar.appendChild(slashBtn);
         bar.appendChild(copyBtn);
         bar.appendChild(expBtn);
@@ -5824,7 +6007,7 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
         }
         var anchorRect = (chipsEl || formEl || textarea).getBoundingClientRect();
         var toolbarBottom = Math.max(128, Math.round(window.innerHeight - anchorRect.top + 8));
-        var toolbarRight = Math.max(14, Math.round(window.innerWidth - anchorRect.right + 12));
+        var toolbarRight = Math.max(12, Math.round(window.innerWidth - anchorRect.right + 12));
         bar.style.display = "flex";
         bar.style.right = toolbarRight + "px";
         bar.style.bottom = toolbarBottom + "px";
@@ -5864,25 +6047,143 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
   // Site-Wide WCAG 2.1 AA Accessibility, SEO Title & Responsive UI Auto-Enhancer
   // Runs post-hydration without breaking React DOM structure
   // ---------------------------------------------------------------------------
+  function normalizeDocumentTitleNow() {
+    try {
+      if (!document.title) return;
+      var normTitle = document.title
+        .replace(/\s*\|\s*Starline(?:\s+International)?\s*\|\s*STARLINE REAL ESTATE\s*$/i, " | Starline Real Estate")
+        .replace(/\s*\|\s*Starline Real Estate\s*\|\s*STARLINE REAL ESTATE\s*$/i, " | Starline Real Estate")
+        .replace(/^Starline Real Estate\s*\|\s*Недвижими имоти в България и чужбина\s*\|\s*STARLINE REAL ESTATE\s*$/i, "Starline Real Estate | Луксозни недвижими имоти в България и чужбина");
+      if (normTitle !== document.title) {
+        document.title = normTitle;
+      }
+    } catch (_) {}
+  }
+
+  var titleObsAttached = false;
+  function ensureTitleObserver() {
+    if (titleObsAttached || !document.head) return;
+    titleObsAttached = true;
+    try {
+      var tObs = new MutationObserver(function () {
+        normalizeDocumentTitleNow();
+      });
+      tObs.observe(document.head, { childList: true, subtree: true, characterData: true });
+    } catch (_) {}
+  }
+
   function enhanceSiteAccessibilityAndSecurity() {
     try {
-      // 0. Responsive UI polish stylesheet (prevents 1280px KPI clipping & tight admin header spacing)
+      // 0. Responsive UI polish stylesheet (KPIs, mobile cookie stacking, Admin AI tables, forecast & Halal stage cards)
       if (document.head && !document.getElementById("sl-ui-polish")) {
         var st = document.createElement("style");
         st.id = "sl-ui-polish";
         st.textContent =
           ".luxury-glass-dark p.gold-gradient-text.whitespace-nowrap{font-size:clamp(0.95rem,1.2vw,1.25rem)!important;font-variant-numeric:tabular-nums;}" +
-          "header h1{margin-right:0.75rem;}";
+          "header h1{margin-right:0.5rem;}" +
+          /* Mobile Cookie Banner: never truncate GDPR link, and shift floating AI trigger cleanly above banner */
+          "@media (max-width:767px){" +
+            'div[role="region"][aria-label="Privacy & Cookies"]{z-index:45!important;padding:10px 12px!important;}' +
+            'div[role="region"][aria-label="Privacy & Cookies"] .line-clamp-2{-webkit-line-clamp:unset!important;display:inline!important;overflow:visible!important;}' +
+            'html.sl-cookie-open div.fixed.bottom-20[class*="md:hidden"]{bottom:calc(var(--sl-cookie-h,112px) + 78px)!important;transition:bottom .2s ease;}' +
+            'header h1{font-size:clamp(0.92rem,3.6vw,1.1rem)!important;line-height:1.25!important;}' +
+          "}" +
+          /* Prevent duplicate ⌘ ⌘K icon on narrow admin headers */
+          "@media (max-width:1023px){" +
+            '[data-sl-cmd-btn="1"] svg{display:none!important;}' +
+          "}" +
+          /* Admin AI Drawer: horizontally scrollable Markdown tables + crisp mobile toolbar */
+          '[data-sl-admin-ai-drawer="1"] table{display:block!important;width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;border-collapse:collapse;}' +
+          '[data-sl-admin-ai-drawer="1"] th,[data-sl-admin-ai-drawer="1"] td{white-space:nowrap;padding:5px 8px;}' +
+          "@media (max-width:480px){" +
+            "#sl-ai-v6-toolbar{gap:4px!important;padding:4px 6px!important;}" +
+            "#sl-ai-v6-toolbar button{font-size:10px!important;padding:3px 6px!important;}" +
+            "#sl-ai-v6-toolbar .sl-ai-v6-hint{display:none!important;}" +
+          "}" +
+          /* Property Detail: 5-year forecast non-colliding headers & Halal stage full readability */
+          '[data-sl-forecast-row="1"]{flex-wrap:wrap!important;gap:2px 6px!important;}' +
+          '[data-sl-forecast-row="1"] > span{white-space:nowrap!important;}' +
+          '[data-sl-stage-card="1"] span.truncate{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25!important;}' +
+          '[data-sl-no-trunc="1"]{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25!important;}' +
+          /* Prevent 3D tilt hit-test shift on interactive CTA cards (e.g. CMA Transfer button) */
+          '[data-sl-no-tilt="1"]{transform:none!important;}';
         document.head.appendChild(st);
       }
 
-      // 0b. Normalize any double-branded document.title after React hydration / client nav
-      if (document.title) {
-        var normTitle = document.title
-          .replace(/\s*\|\s*Starline(?:\s+International)?\s*\|\s*STARLINE REAL ESTATE\s*$/i, " | Starline Real Estate")
-          .replace(/^Starline Real Estate\s*\|\s*Недвижими имоти в България и чужбина\s*\|\s*STARLINE REAL ESTATE\s*$/i, "Starline Real Estate | Луксозни недвижими имоти в България и чужбина");
-        if (normTitle !== document.title) {
-          document.title = normTitle;
+      // 0b. Normalize any double-branded document.title after React hydration / client nav + keep observer active
+      normalizeDocumentTitleNow();
+      ensureTitleObserver();
+
+      // 0c. Measure visible cookie banner height so mobile floating AI button never overlaps it
+      var cookieBanner = document.querySelector('div[role="region"][aria-label="Privacy & Cookies"]');
+      if (cookieBanner && cookieBanner.offsetHeight > 0) {
+        var cRect = cookieBanner.getBoundingClientRect();
+        if (cRect.height > 20) {
+          document.documentElement.style.setProperty("--sl-cookie-h", Math.ceil(cRect.height) + "px");
+          document.documentElement.classList.add("sl-cookie-open");
+        }
+      } else {
+        document.documentElement.classList.remove("sl-cookie-open");
+      }
+
+      // 0d. UI Polish tagging: Halal stage cards, 5-year forecast rows, duplicate % labels, Admin ⌘K button, CMA Transfer 3D card
+      var allButtons = document.querySelectorAll("button");
+      for (var kb = 0; kb < allButtons.length; kb++) {
+        var btnEl = allButtons[kb];
+        var bTxt = (btnEl.textContent || "").trim();
+        if (bTxt.indexOf("⌘K") >= 0 && btnEl.querySelector("svg") && !btnEl.getAttribute("data-sl-cmd-btn")) {
+          btnEl.setAttribute("data-sl-cmd-btn", "1");
+        }
+        if (/LIVE Видео|LIVE Video/i.test(bTxt) && !btnEl.getAttribute("data-sl-no-trunc")) {
+          btnEl.setAttribute("data-sl-no-trunc", "1");
+        }
+        if (/Прехвърли параметрите|Prefill Details|Expertenbewertung übernehmen|Перенести параметры/i.test(bTxt)) {
+          var tiltParent = btnEl.closest("div.rounded-3xl");
+          if (tiltParent && tiltParent.parentElement && tiltParent.parentElement.classList && tiltParent.parentElement.classList.contains("rounded-3xl")) {
+            tiltParent = tiltParent.parentElement;
+          }
+          if (tiltParent && !tiltParent.getAttribute("data-sl-no-tilt")) {
+            tiltParent.setAttribute("data-sl-no-tilt", "1");
+          }
+        }
+      }
+
+      // Tag Halal stage cards (Act 14 / Act 15 / Act 16 / Preliminary) so labels don't truncate identically
+      var stageSpans = document.querySelectorAll("p > span.truncate");
+      for (var ss = 0; ss < stageSpans.length; ss++) {
+        var stText = (stageSpans[ss].textContent || "").trim();
+        if (/^(Предв\.|Етап Акт|Нотариален|Stage Act|Title Deed|Rohbau Akt|Ausbau Akt|Notar Akt|Этап Акт|Нотариус Акт)/i.test(stText)) {
+          var cardParent = stageSpans[ss].closest("div");
+          if (cardParent && !cardParent.getAttribute("data-sl-stage-card")) {
+            cardParent.setAttribute("data-sl-stage-card", "1");
+          }
+        }
+      }
+
+      // Tag 5-year forecast header rows ("Година 1" / "Year 1" + "+58 487 €") so they never collide across lines
+      var fcSpans = document.querySelectorAll("div.flex.items-center.justify-between > span.font-bold");
+      for (var fi = 0; fi < fcSpans.length; fi++) {
+        var fText = (fcSpans[fi].textContent || "").trim();
+        if (/^(Година|Year|Jahr|Год)\s+[1-5]$/i.test(fText)) {
+          var rowParent = fcSpans[fi].parentElement;
+          if (rowParent && !rowParent.getAttribute("data-sl-forecast-row")) {
+            rowParent.setAttribute("data-sl-forecast-row", "1");
+          }
+        }
+      }
+
+      // Clean duplicate percentage labels in Halal calculator ("(~3%) (3.0%)" -> "(3.0%)", "(0.1%) (0.1%)" -> "(0.1%)") safely on static first text node
+      var calcSpans = document.querySelectorAll("div.flex.justify-between > span");
+      for (var ci = 0; ci < calcSpans.length; ci++) {
+        var cSpan = calcSpans[ci];
+        if (cSpan.firstChild && cSpan.firstChild.nodeType === 3) {
+          var fullTxt = cSpan.textContent || "";
+          var firstTxt = cSpan.firstChild.nodeValue || "";
+          if (firstTxt.indexOf("(~3%)") >= 0 && /\(\d+\.\d+%\)/.test(fullTxt.slice(firstTxt.length))) {
+            cSpan.firstChild.nodeValue = firstTxt.replace(/\s*\(~3%\)\s*$/, "");
+          } else if (firstTxt.indexOf("(0.1%)") >= 0 && /\(0\.1%\)/.test(fullTxt.slice(firstTxt.length))) {
+            cSpan.firstChild.nodeValue = firstTxt.replace(/\s*\(0\.1%\)\s*$/, "");
+          }
         }
       }
 
@@ -5913,19 +6214,37 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           if (relParts.indexOf("noreferrer") < 0) relParts.push("noreferrer");
           a.setAttribute("rel", relParts.join(" "));
         }
-        if (!a.textContent.trim() && !a.getAttribute("aria-label") && !a.getAttribute("title")) {
+        var curAria = String(a.getAttribute("aria-label") || "").trim();
+        if ((!a.textContent.trim() && !curAria && !a.getAttribute("title")) || curAria === "Отвори връзка") {
           var childImg = a.querySelector("img[alt]");
           var altText = childImg ? String(childImg.getAttribute("alt") || "").trim() : "";
+          var innerText = (a.textContent || "").replace(/\s+/g, " ").trim();
+          var cardHeading = a.parentElement ? a.parentElement.querySelector("h2, h3, h4, p.font-serif") : null;
+          var headingText = cardHeading ? String(cardHeading.textContent || "").replace(/\s+/g, " ").trim() : "";
           var hrefVal = String(a.getAttribute("href") || "");
-          var fallbackLbl = altText || (hrefVal.indexOf("/imoti/") >= 0 ? "Преглед на оферта" : "Отвори връзка");
-          a.setAttribute("aria-label", fallbackLbl);
+          var routeHint = hrefVal.indexOf("category=LAND") >= 0
+            ? "Парцели и Земя"
+            : hrefVal.indexOf("category=HOUSE") >= 0
+            ? "Къщи и Вили"
+            : hrefVal.indexOf("category=APARTMENT") >= 0
+            ? "Апартаменти"
+            : hrefVal.indexOf("category=COMMERCIAL") >= 0
+            ? "Търговски имоти и Офиси"
+            : hrefVal.indexOf("/imoti/") >= 0
+            ? "Преглед на оферта"
+            : "";
+          var fallbackLbl = innerText || altText || headingText || routeHint || "Преглед на страница";
+          if (innerText) {
+            if (curAria === "Отвори връзка") a.removeAttribute("aria-label");
+          } else {
+            a.setAttribute("aria-label", fallbackLbl);
+          }
         }
       }
 
       // 3. Label icon-only buttons (including 5-star review rating buttons on /otzivi/ and /brokeri/*)
-      var btns = document.querySelectorAll("button");
-      for (var bi = 0; bi < btns.length; bi++) {
-        var b = btns[bi];
+      for (var bi = 0; bi < allButtons.length; bi++) {
+        var b = allButtons[bi];
         if (!b.textContent.trim() && !b.getAttribute("aria-label") && !b.getAttribute("title")) {
           var parent = b.parentElement;
           var sibBtns = parent ? parent.querySelectorAll(":scope > button") : [];
@@ -5937,8 +6256,61 @@ Vor jeder Anzahlung pr\xFCfen unsere Juristen:
           }
         }
       }
+
+      // 4. WCAG 1.3.1 / 4.1.2: Associate unlabeled <select>, <input>, <textarea> controls with their adjacent <label>
+      var formControls = document.querySelectorAll("select, input:not([type='hidden']):not([type='submit']):not([type='button']):not([type='checkbox']):not([type='radio']), textarea");
+      for (var fc = 0; fc < formControls.length; fc++) {
+        var ctrl = formControls[fc];
+        if (ctrl.getAttribute("aria-label") || ctrl.getAttribute("aria-labelledby")) continue;
+        var ctrlId = ctrl.getAttribute("id");
+        if (ctrlId && document.querySelector('label[for="' + ctrlId.replace(/"/g, '\\"') + '"]')) continue;
+        if (ctrl.closest("label")) continue;
+        var wrap = ctrl.parentElement;
+        var nearLabel = wrap ? wrap.querySelector(":scope > label") : null;
+        if (!nearLabel && wrap && wrap.parentElement) {
+          nearLabel = wrap.parentElement.querySelector(":scope > label");
+        }
+        var lblText = nearLabel ? String(nearLabel.textContent || "").replace(/\s+/g, " ").trim() : "";
+        if (!lblText) {
+          lblText = String(ctrl.getAttribute("placeholder") || "").trim();
+        }
+        if (lblText) {
+          ctrl.setAttribute("aria-label", lblText);
+          if (nearLabel && !nearLabel.getAttribute("for")) {
+            if (!ctrlId) {
+              ctrlId = "sl-ctrl-" + fc + "-" + Math.abs(lblText.length * 31 + fc);
+              ctrl.setAttribute("id", ctrlId);
+            }
+            nearLabel.setAttribute("for", ctrlId);
+          }
+        }
+      }
     } catch (_) {}
   }
+
+  // Fallback bridge for CMA 3D widget -> owner submission form transfer (guarantees City & Area sync)
+  window.addEventListener("starline:prefill-valuation-form", function (ev) {
+    try {
+      var detail = ev && ev.detail;
+      if (!detail) return;
+      setTimeout(function () {
+        var formWrap = document.getElementById("owner-submission-form");
+        if (!formWrap) return;
+        if (detail.city) {
+          var cityInput = formWrap.querySelector('input[placeholder*="Варна"], input[placeholder*="София"], input[placeholder*="Varna"]');
+          if (cityInput && !String(cityInput.value || "").trim()) {
+            setNativeInputValue(cityInput, String(detail.city));
+          }
+        }
+        if (detail.areaSqm) {
+          var areaInput = formWrap.querySelector('input[type="number"][placeholder="95"], input[placeholder="95"]');
+          if (areaInput && !String(areaInput.value || "").trim()) {
+            setNativeInputValue(areaInput, String(detail.areaSqm));
+          }
+        }
+      }, 120);
+    } catch (_) {}
+  });
 
   var enhancerTimer = null;
   var enhancerRunning = false;
